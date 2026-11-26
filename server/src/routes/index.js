@@ -8,6 +8,8 @@ import * as users from '../controllers/userController.js'
 import * as admin from '../controllers/adminController.js'
 import * as projects from '../controllers/projectController.js'
 import * as social from '../controllers/socialController.js'
+import * as verification from '../controllers/verificationController.js'
+import { identityUpload } from '../middlewares/upload.js'
 
 const router = Router()
 
@@ -40,6 +42,14 @@ router.get('/auth/me', requireAuth, auth.me)
 router.patch('/users/me', requireAuth, ...profileFields, body('subscriptionPlan').optional().isIn(PLANS).withMessage('plan'), body('acceptRules').optional().isBoolean().toBoolean(), validate, asyncH(users.updateMe))
 router.patch('/users/me/password', requireAuth, body('currentPassword').isString().notEmpty().withMessage('required'), password('newPassword'), validate, asyncH(users.changePassword))
 
+// ---- identity documents, companies (RNE), files ----
+const rneLimiter = rateLimit({ windowMs: 60 * 1000, limit: 40, standardHeaders: true, legacyHeaders: false, message: { code: 'TOO_MANY_REQUESTS' } })
+router.get('/me/identity', requireAuth, requireRole('owner', 'investor'), asyncH(verification.myIdentity))
+router.post('/me/identity', requireAuth, requireRole('owner', 'investor'), identityUpload, asyncH(verification.uploadIdentity))
+router.get('/companies/rne-available', requireAuth, requireRole('owner', 'investor'), rneLimiter, asyncH(verification.rneAvailable))
+router.get('/admin/files/:id', asyncH(verification.adminFile)) // admin-only check inside: 403 for anyone else, token or not
+router.get('/logos/:key', param('key').matches(/^[a-f0-9]{32}\.(png|jpg|webp)$/), validate, asyncH(verification.logo))
+
 // ---- projects, ratings, investors (v3: business data from MySQL) ----
 const owner = [requireAuth, requireRole('owner')]
 const investor = [requireAuth, requireRole('investor')]
@@ -56,9 +66,10 @@ router.post(
   body('tagline').optional().isString().isLength({ max: 160 }),
   body('sector').isString().isLength({ min: 2, max: 30 }), body('governorate').isIn(GOVERNORATES).withMessage('governorate'), body('stage').isString().isLength({ min: 2, max: 30 }),
   body('amountNeeded').isInt({ min: 1000, max: 100000000 }).withMessage('amount').toInt(),
-  body('rne').optional({ values: 'falsy' }).isString().isLength({ max: 8 }),
+  body('rne').optional({ values: 'falsy' }).isString().isLength({ max: 12 }),
+  body('company').isObject().withMessage('required'),
   body('team').optional().isArray({ max: 10 }),
-  body('logoDataUrl').optional({ values: 'null' }).isString().isLength({ max: 900000 }).matches(/^data:image\/(png|jpeg|webp|svg\+xml);base64,/).withMessage('logo'),
+  body('logoDataUrl').optional({ values: 'null' }).isString().isLength({ max: 700000 }).matches(/^data:image\/(png|jpeg|webp);base64,/).withMessage('logo'),
   validate, asyncH(projects.launch),
 )
 router.patch('/projects/:id', ...owner, pid, validate, asyncH(projects.resubmit))

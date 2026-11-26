@@ -45,11 +45,11 @@ export const projectService = {
 
   favorites: () => allProjects().then((all) => ({ liked: all.filter((p) => p.liked), rated: all.filter((p) => p.myRating).sort((a, b) => b.myRating - a.myRating) })),
 
-  /** Launch pad: the new project starts as pending. Identity files are never sent with the project. */
+  /** Launch pad: company (RNE) + project; the project starts as pending. Identity files go separately (verificationService). */
   launch(draft) {
-    const { name, tagline, pitch, problem, solution, useOfFunds, sector, governorate, stage, amountNeeded, rne, team, logoDataUrl } = draft
+    const { name, tagline, pitch, problem, solution, useOfFunds, sector, governorate, stage, amountNeeded, rne, team, logoDataUrl, company } = draft
     return api
-      .post('/projects', { name, tagline, pitch, problem, solution, useOfFunds, sector, governorate, stage, amountNeeded: Number(amountNeeded), rne, team: (team || []).filter((m) => m.name), logoDataUrl: logoDataUrl || null })
+      .post('/projects', { name, tagline, pitch, problem, solution, useOfFunds, sector, governorate, stage, amountNeeded: Number(amountNeeded), rne, company, team: (team || []).filter((m) => m.name), logoDataUrl: logoDataUrl || null })
       .then((r) => (invalidateProjects(), r.data.project))
   },
 

@@ -32,9 +32,14 @@ API = Express + Sequelize on Railway · DB = Railway MySQL.
    | `JWT_EXPIRES_IN` | `7d` |
    | `CLIENT_ORIGIN` | `http://127.0.0.1:5500,https://<your-netlify-site>.netlify.app` |
    | `SEED_ADMIN_PASSWORD`, `SEED_DEMO_PASSWORD` | strong values (not the README demo ones) |
+   | `API_PUBLIC_URL` | `https://<api>.up.railway.app/api` (logo links) |
+   | `STORAGE_DIR` | `/app/storage` (the Volume below) |
+   | `ID_RETENTION_DAYS` | `30` |
    `PORT` is injected by Railway — do not set it.
-5. Settings → Networking → **Generate Domain** → note `https://<api>.up.railway.app`
-6. Migrations run on every `npm start`. Seed once: Railway service → **Shell** (or `railway run npm run seed`)
+5. **Volume (required):** API service → **Volumes** → New Volume, mount path `/app/storage`. ID documents and logos live there;
+   without a Volume they are **lost on every redeploy**. ID files are served only through `/api/admin/files/:id` (admin token).
+6. Settings → Networking → **Generate Domain** → note `https://<api>.up.railway.app`
+7. Migrations run on every `npm start`. Seed once: Railway service → **Shell** (or `railway run npm run seed`)
 
 ## D. Deploy + smoke test
 - [ ] `https://<api>.up.railway.app/api/health` → `{"status":"ok"}`

@@ -66,7 +66,12 @@
     "TOO_MANY_REQUESTS": "Too many attempts. Try again in a few minutes.",
     "NETWORK_ERROR": "The server isn't responding. Check your connection.",
     "SERVER_ERROR": "Something went wrong on the server. Try again.",
-    "WRONG_PASSWORD": "Your current password is wrong."
+    "WRONG_PASSWORD": "Your current password is wrong.",
+    "RNE_TAKEN": "This RNE number is already registered on Fekrti. If you think this is a mistake, contact us.",
+    "FILE_TOO_LARGE": "This file is larger than 5 MB.",
+    "ALREADY_VERIFIED": "Your identity is already verified.",
+    "CONFLICT": "This information already exists.",
+    "REASON_REQUIRED": "Give a reason."
   },
   "pages": {
     "landing": {

@@ -2,6 +2,17 @@ import { ApiError } from '../middlewares/index.js'
 import { Project, Like, Report, Rating, Investment, InvestorProfile, User } from '../models/index.js'
 import { loadProjects, PUBLIC_PROJECT, ratingStats, projectsById } from '../services/views.js'
 import { notify, audit, track } from '../services/record.js'
+import { storage } from '../services/storage.js'
+import { imageFromDataUrl } from '../services/files.js'
+import { companyFor } from './verificationController.js'
+
+/** Logo data URL from the Launch pad -> public file key (null when absent). */
+async function saveLogo(dataUrl) {
+  if (!dataUrl) return null
+  const img = imageFromDataUrl(dataUrl)
+  if (!img) throw new ApiError(422, 'VALIDATION_ERROR', { logoDataUrl: 'logo' })
+  return storage.put('public', img.buffer, img.ext)
+}
 
 const text = (v) => (typeof v === 'string' ? { fr: v, en: v, ar: v } : v)
 const TEXT_FIELDS = ['tagline', 'pitch', 'problem', 'solution', 'useOfFunds']
@@ -31,21 +42,23 @@ export async function stats(_req, res) {
   res.json({ launched, raised: raised || 0, activeInvestors })
 }
 
-/** Launch pad submit. ID files are never part of this payload. */
+/** Launch pad submit: company (RNE) + project. ID files are never part of this payload (see POST /me/identity). */
 export async function launch(req, res) {
   const d = req.body
   const me = req.user
+  const company = await companyFor(me, { ...d.company, rne: d.rne ?? d.company?.rne, governorate: d.company?.governorate || d.governorate })
+  const logoKey = await saveLogo(d.logoDataUrl)
   const project = await Project.create({
     id: `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`,
     ownerId: me.id,
     name: d.name,
     tagline: text(d.tagline || d.pitch.slice(0, 60)),
     pitch: text(d.pitch), problem: text(d.problem), solution: text(d.solution), useOfFunds: text(d.useOfFunds),
-    sector: d.sector, governorate: d.governorate, stage: d.stage, amountNeeded: Number(d.amountNeeded), rne: d.rne,
+    sector: d.sector, governorate: d.governorate, stage: d.stage, amountNeeded: Number(d.amountNeeded), rne: company.rne, companyId: company.id,
     status: 'pending',
     team: [{ name: me.fullName, role: text('Fondateur·rice') }, ...(d.team || []).filter((m) => m?.name).map((m) => ({ name: String(m.name).slice(0, 120), role: text(String(m.role || '').slice(0, 80)) }))],
     logo: { shape: 'spark', tone: 'terracotta' },
-    logoDataUrl: d.logoDataUrl || null, // ponytail: logo as a data URL in the row; Phase 3 moves logos to the public file endpoint
+    logoKey,
     documents: [{ name: 'Business plan.pdf', size: '—' }],
   })
   await audit(me.id, 'project.submitted', 'project', project.id)
@@ -60,8 +73,17 @@ export async function resubmit(req, res) {
   const patch = {}
   for (const [k, v] of Object.entries(req.body)) {
     if (TEXT_FIELDS.includes(k)) patch[k] = text(v)
-    else if (['name', 'sector', 'governorate', 'stage', 'rne', 'logoDataUrl'].includes(k)) patch[k] = v
+    else if (['name', 'sector', 'governorate', 'stage'].includes(k)) patch[k] = v
     else if (k === 'amountNeeded') patch[k] = Number(v)
+  }
+  if (req.body.logoDataUrl) {
+    const old = p.logoKey
+    patch.logoKey = await saveLogo(req.body.logoDataUrl)
+    if (old) await storage.remove('public', old)
+  }
+  if (req.body.rne || req.body.company) {
+    const company = await companyFor(req.user, { ...req.body.company, rne: req.body.rne ?? req.body.company?.rne })
+    Object.assign(patch, { rne: company.rne, companyId: company.id })
   }
   await p.update({ ...patch, status: 'pending', rejectionReason: null })
   await audit(req.user.id, 'project.resubmitted', 'project', p.id)

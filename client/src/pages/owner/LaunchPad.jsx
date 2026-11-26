@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import confetti from 'canvas-confetti'
 import {
-  Rocket, ScrollText, IdCard, BookUser, Upload, Trash2, ShieldCheck, Info, Check, ChevronLeft, ChevronRight, Plus, X, CreditCard, PenLine, CloudCheck, Landmark, Clock3,
+  Rocket, ScrollText, IdCard, BookUser, Upload, Trash2, ShieldCheck, Info, Check, ChevronLeft, ChevronRight, Plus, X, CreditCard, PenLine, CloudCheck, Landmark, Clock3, FileText, LoaderCircle, CircleAlert,
 } from 'lucide-react'
 import tw from '../../../tailwind.config.js'
 import { useAuth } from '../../context/AuthContext'
@@ -12,34 +12,67 @@ import { useToast } from '../../context/ToastContext'
 import ProjectLogo from '../../components/ProjectLogo'
 import { governorateLabel, sectorLabel, useDocumentTitle } from '../../components/owner/kit'
 import { projectService, referenceData } from '../../services/projectService'
+import { verificationService } from '../../services/verificationService'
 import { planById, launchFee, launchBaseFee } from '../../services/planService'
 import { formatTND, pick } from '../../services/format'
 
 const STEPS = [1, 2, 3, 4, 5]
 const LIMITS = { name: [2, 60], pitch: [40, 600], problem: [20, 400], solution: [20, 400], useOfFunds: [20, 400] }
 const STEP_FIELDS = {
-  1: ['cinFront', 'cinBack', 'passport'],
-  2: ['rne', 'logoDataUrl'],
+  1: ['cinFront', 'cinBack', 'passport', 'documentNumber', 'fullNameOnId', 'birthDate', 'expiryDate'],
+  2: ['rne', 'legalName', 'legalForm', 'matriculeFiscal', 'creationDate', 'logoDataUrl'],
   3: ['name', 'sector', 'governorate', 'pitch', 'problem', 'solution'],
   4: ['amountNeeded', 'useOfFunds', 'stage'],
   5: [],
 }
-const EMPTY = { idType: 'cin', cinFront: null, cinBack: null, passport: null, rne: '', logoDataUrl: null, name: '', sector: '', governorate: '', pitch: '', problem: '', solution: '', amountNeeded: '', useOfFunds: '', stage: '', team: [] }
+const ID_FIELDS = ['documentNumber', 'fullNameOnId', 'birthDate', 'expiryDate']
+const COMPANY_FIELDS = ['legalName', 'legalForm', 'matriculeFiscal', 'address', 'creationDate', 'managerName', 'activity']
+const LEGAL_FORMS = ['sarl', 'suarl', 'sa', 'snc', 'sole', 'other']
+const EMPTY = {
+  idType: 'cin', cinFront: null, cinBack: null, passport: null, documentNumber: '', fullNameOnId: '', birthDate: '', expiryDate: '',
+  rne: '', legalName: '', legalForm: '', matriculeFiscal: '', address: '', creationDate: '', managerName: '', activity: '',
+  logoDataUrl: null, name: '', sector: '', governorate: '', pitch: '', problem: '', solution: '', amountNeeded: '', useOfFunds: '', stage: '', team: [],
+}
+const NO_ID = { cinFront: null, cinBack: null, passport: null, documentNumber: '', birthDate: '', expiryDate: '' }
 const RNE_EXAMPLE = '0000120H'
 const c = tw.theme.extend.colors
 const CONFETTI = [c.terracotta[500], c.emerald[400], c.gold[400], c.navy[700], c.sand[300]]
 
 // TODO RNE: real verification against the Registre National des Entreprises API is coming soon
-const isValidRne = (v) => /^\d{7}[A-Z]$/.test(v)
+// Format only here (7 digits + a control letter, never I, O or U); the server re-checks format, consistency and uniqueness.
+const isValidRne = (v) => /^\d{7}[A-HJ-NP-TV-Z]$/.test(v)
+const today = () => new Date().toISOString().slice(0, 10)
+const isAdult = (iso) => {
+  const b = new Date(iso)
+  const limit = new Date()
+  limit.setFullYear(limit.getFullYear() - 18)
+  return b <= limit
+}
 
-/** One validation source for every step: field -> translated message. */
-function validate(d, t) {
+/** One validation source for every step: field -> translated message. ctx = { idDone, rneTaken }. */
+function validate(d, t, { idDone, rneTaken }) {
   const e = {}
-  if (d.idType === 'cin') {
-    if (!d.cinFront) e.cinFront = t('owner.errors.required')
-    if (!d.cinBack) e.cinBack = t('owner.errors.required')
-  } else if (!d.passport) e.passport = t('owner.errors.required')
+  if (!idDone) {
+    if (d.idType === 'cin') {
+      if (!d.cinFront) e.cinFront = t('owner.errors.required')
+      if (!d.cinBack) e.cinBack = t('owner.errors.required')
+      if (!/^\d{8}$/.test(d.documentNumber)) e.documentNumber = d.documentNumber ? t('owner.errors.cin') : t('owner.errors.required')
+    } else {
+      if (!d.passport) e.passport = t('owner.errors.required')
+      if (!/^[A-Z0-9]{6,9}$/i.test(d.documentNumber)) e.documentNumber = d.documentNumber ? t('owner.errors.passportNumber') : t('owner.errors.required')
+      if (!d.expiryDate) e.expiryDate = t('owner.errors.required')
+      else if (d.expiryDate <= today()) e.expiryDate = t('owner.errors.expired')
+    }
+    if (d.fullNameOnId.trim().length < 2) e.fullNameOnId = t('owner.errors.required')
+    if (!d.birthDate) e.birthDate = t('owner.errors.required')
+    else if (!isAdult(d.birthDate)) e.birthDate = t('owner.errors.adult')
+  }
   if (!isValidRne(d.rne)) e.rne = d.rne ? t('owner.errors.rne') : t('owner.errors.required')
+  else if (rneTaken) e.rne = t('owner.launch.company.taken')
+  if (d.legalName.trim().length < 2) e.legalName = t('owner.errors.required')
+  if (!d.legalForm) e.legalForm = t('owner.errors.choose')
+  if (d.matriculeFiscal && d.matriculeFiscal.replace(/[^0-9A-Z]/gi, '').toUpperCase().slice(0, 8) !== d.rne) e.matriculeFiscal = t('owner.errors.matricule')
+  if (d.creationDate && d.creationDate > today()) e.creationDate = t('owner.errors.future')
   if (!d.logoDataUrl) e.logoDataUrl = t('owner.errors.required')
   for (const [k, [min, max]] of Object.entries(LIMITS)) {
     const len = d[k].trim().length
@@ -54,7 +87,18 @@ function validate(d, t) {
   return e
 }
 
-/** Reads an image in the browser and downsizes it so the draft fits in localStorage. Nothing is uploaded. */
+/** A PDF is kept as is (5 MB max); the server checks its real type. */
+function readPdf(file) {
+  return new Promise((resolve, reject) => {
+    if (file.type !== 'application/pdf' || file.size > 5 * 1024 * 1024) return reject(new Error('file'))
+    const reader = new FileReader()
+    reader.onerror = reject
+    reader.onload = () => resolve(reader.result)
+    reader.readAsDataURL(file)
+  })
+}
+
+/** Reads an image in the browser and downsizes it (re-encoding also drops photo metadata). */
 function readImage(file, maxSide, type = 'image/jpeg') {
   return new Promise((resolve, reject) => {
     if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size > 8 * 1024 * 1024) return reject(new Error('file'))
@@ -136,7 +180,7 @@ function FileDrop({ id, label, value, onChange, error, onError, alt }) {
     e.target.value = ''
     if (!file) return
     try {
-      onChange(await readImage(file, 1100))
+      onChange(file.type === 'application/pdf' ? await readPdf(file) : await readImage(file, 1600))
       onError(null)
     } catch {
       onError(t('owner.errors.file'))
@@ -145,10 +189,17 @@ function FileDrop({ id, label, value, onChange, error, onError, alt }) {
   return (
     <div>
       <p className="label" id={`${id}-label`}>{label}</p>
-      <input id={id} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={pickFile} aria-labelledby={`${id}-label`} aria-describedby={error ? `${id}-err` : undefined} />
+      <input id={id} type="file" accept="image/jpeg,image/png,image/webp,application/pdf" className="sr-only" onChange={pickFile} aria-labelledby={`${id}-label`} aria-describedby={error ? `${id}-err` : undefined} />
       {value ? (
         <div className="overflow-hidden rounded-2xl ring-1 ring-sand-200">
-          <img src={value} alt={t('owner.launch.identity.previewAlt', { name: alt })} className="aspect-[1.6] w-full bg-sand-100 object-cover" />
+          {value.startsWith('data:application/pdf') ? (
+            <div className="flex aspect-[1.6] w-full flex-col items-center justify-center gap-2 bg-sand-100 text-navy-900">
+              <FileText className="h-10 w-10 text-terracotta-600" aria-hidden />
+              <span className="text-sm font-semibold">{t('owner.launch.identity.pdf')}</span>
+            </div>
+          ) : (
+            <img src={value} alt={t('owner.launch.identity.previewAlt', { name: alt })} className="aspect-[1.6] w-full bg-sand-100 object-cover" />
+          )}
           <div className="flex gap-2 bg-white p-2">
             <label htmlFor={id} className="btn-ghost flex-1 cursor-pointer">
               <Upload className="h-4 w-4" aria-hidden />
@@ -181,7 +232,27 @@ export default function LaunchPad() {
   const [params, setParams] = useSearchParams()
   useDocumentTitle(t('owner.titles.launch'))
 
-  const [draft, setDraft] = useState(() => ({ ...EMPTY, governorate: user.governorate || '', ...(projectService.getDraft() || {}) }))
+  const [draft, setDraft] = useState(() => ({ ...EMPTY, governorate: user.governorate || '', fullNameOnId: user.fullName, managerName: user.fullName, ...(projectService.getDraft() || {}) }))
+  // ID already with the Fekrti team (pending review or verified): step 1 shows the status instead of asking again.
+  const [identity, setIdentity] = useState(null)
+  useEffect(() => {
+    verificationService.myIdentity().then(setIdentity, () => {})
+  }, [])
+  const idDone = user.isVerified || (['pending', 'verified'].includes(identity?.status) && identity.filesReceived)
+  // Live RNE availability: null | 'checking' | 'available' | 'taken'
+  const [rneState, setRneState] = useState(null)
+  useEffect(() => {
+    if (!isValidRne(draft.rne)) return setRneState(null)
+    setRneState('checking')
+    let live = true
+    const id = setTimeout(() => {
+      verificationService.rneAvailable(draft.rne).then((ok) => live && setRneState(ok ? 'available' : 'taken'), () => live && setRneState(null))
+    }, 350)
+    return () => {
+      live = false
+      clearTimeout(id)
+    }
+  }, [draft.rne])
   const [touched, setTouched] = useState({})
   const [fileErrors, setFileErrors] = useState({})
   const [saved, setSaved] = useState(null) // 'ok' | 'partial'
@@ -190,7 +261,7 @@ export default function LaunchPad() {
   const headingRef = useRef(null)
   const done = useRef(false)
 
-  const errors = useMemo(() => validate(draft, t), [draft, t])
+  const errors = useMemo(() => validate(draft, t, { idDone, rneTaken: rneState === 'taken' }), [draft, t, idDone, rneState])
   const stepErrors = (s) => STEP_FIELDS[s].filter((f) => errors[f])
   const reachable = STEPS.find((s) => s < 5 && stepErrors(s).length) || 5
   const step = Math.min(Math.max(Number(params.get('step')) || 1, 1), 5)
@@ -205,12 +276,12 @@ export default function LaunchPad() {
     if (done.current) return
     const id = setTimeout(() => {
       try {
-        // Identity photos stay in memory only: never persist ID documents in localStorage.
-        projectService.saveDraft({ ...draft, cinFront: null, cinBack: null, passport: null })
+        // ID photos and ID numbers stay in memory only: never persisted in localStorage.
+        projectService.saveDraft({ ...draft, ...NO_ID })
         setSaved('ok')
       } catch {
         try {
-          projectService.saveDraft({ ...draft, cinFront: null, cinBack: null, passport: null, logoDataUrl: null })
+          projectService.saveDraft({ ...draft, ...NO_ID, logoDataUrl: null })
         } catch {
           /* storage unavailable: keep the draft in memory */
         }
@@ -233,16 +304,27 @@ export default function LaunchPad() {
     if (Object.keys(errors).length) return
     setLaunching(true)
     try {
-      // Identity files (CIN / passport) stay in the browser: they are not part of the launch payload.
+      // 1. The ID goes to private storage (admin eyes only), never with the project.
+      if (!idDone) {
+        const files = draft.idType === 'cin' ? { cinFront: draft.cinFront, cinBack: draft.cinBack } : { passport: draft.passport }
+        const id = Object.fromEntries(ID_FIELDS.map((k) => [k, draft[k]]))
+        setIdentity(await verificationService.uploadIdentity({ ...id, type: draft.idType, expiryDate: draft.idType === 'passport' ? draft.expiryDate : '', files }))
+      }
+      // 2. Company (RNE) + project.
       const fields = ['name', 'pitch', 'problem', 'solution', 'useOfFunds', 'sector', 'governorate', 'stage', 'amountNeeded', 'rne', 'logoDataUrl']
       const payload = Object.fromEntries(fields.map((k) => [k, draft[k]]))
-      const project = await projectService.launch({ ...payload, team: draft.team.filter((m) => m.name.trim()) })
+      const company = Object.fromEntries(COMPANY_FIELDS.map((k) => [k, draft[k] || undefined]))
+      const project = await projectService.launch({ ...payload, company, team: draft.team.filter((m) => m.name.trim()) })
       done.current = true
       projectService.clearDraft()
       setLaunched(project)
       if (!reduce) confetti({ particleCount: 160, spread: 80, origin: { y: 0.55 }, colors: CONFETTI, disableForReducedMotion: true })
-    } catch {
-      toast(t('owner.launch.failed'), 'error')
+    } catch (err) {
+      if (err.code === 'RNE_TAKEN') {
+        setRneState('taken')
+        go(2)
+      }
+      toast(['RNE_TAKEN', 'FILE_TOO_LARGE', 'ALREADY_VERIFIED', 'TOO_MANY_REQUESTS', 'NETWORK_ERROR'].includes(err.code) ? t(`errors.${err.code}`) : t('owner.launch.failed'), 'error')
     } finally {
       setLaunching(false)
     }
@@ -290,11 +372,30 @@ export default function LaunchPad() {
     </div>
   )
 
+  const field = (k, label, hint = '', props = {}) => (
+    <div>
+      <label htmlFor={`lp-${k}`} className="label">{label}</label>
+      <input {...aria(k)} value={draft[k]} onChange={(e) => set(k, e.target.value)} onBlur={() => touch(k)} className={inputCls(k)} {...props} />
+      {hint && <p id={`lp-${k}-hint`} className="mt-1 text-xs text-ink-500">{hint}</p>}
+      {err(k)}
+    </div>
+  )
+
   const plan = user.subscriptionPlan || 'basic'
   const previewProject = { name: draft.name || t('owner.launch.company.previewName'), logoDataUrl: draft.logoDataUrl, logo: { shape: 'spark', tone: 'terracotta' } }
 
   const body = {
-    1: (
+    1: idDone ? (
+      <div className="flex items-start gap-3 rounded-2xl bg-emerald-50 p-4 text-emerald-900 ring-1 ring-emerald-200" role="status">
+        <ShieldCheck className="mt-0.5 h-6 w-6 shrink-0" aria-hidden />
+        <div>
+          <p className="font-semibold">{t('owner.launch.identity.received')}</p>
+          <p className="mt-1 text-sm">
+            {user.isVerified || identity?.status === 'verified' ? t('owner.launch.identity.verifiedText') : t('owner.launch.identity.receivedText', { status: t(`owner.launch.identity.status.${identity?.status || 'pending'}`) })}
+          </p>
+        </div>
+      </div>
+    ) : (
       <>
         <p className="text-ink-600">{t('owner.launch.identity.text')}</p>
         <div role="radiogroup" aria-label={t('owner.launch.identity.type')} className="mt-5 inline-flex rounded-full bg-sand-100 p-1">
@@ -317,6 +418,15 @@ export default function LaunchPad() {
             const label = t(`owner.launch.identity.${k === 'cinFront' ? 'front' : k === 'cinBack' ? 'back' : 'passportPage'}`)
             return <FileDrop key={k} id={`lp-${k}`} label={label} alt={label} value={draft[k]} onChange={(v) => set(k, v)} error={fileErrors[k]} onError={(m) => setFileErrors((f) => ({ ...f, [k]: m }))} />
           })}
+        </div>
+        <div className="mt-5 grid gap-5 sm:grid-cols-2">
+          {field('documentNumber', t('owner.launch.identity.number'), t(`owner.launch.identity.${draft.idType === 'cin' ? 'numberHintCin' : 'numberHintPassport'}`), {
+            dir: 'ltr', autoComplete: 'off', inputMode: draft.idType === 'cin' ? 'numeric' : 'text', maxLength: draft.idType === 'cin' ? 8 : 9, className: `${inputCls('documentNumber')} tabular-nums tracking-wider`,
+            onChange: (e) => set('documentNumber', e.target.value.toUpperCase().replace(draft.idType === 'cin' ? /\D/g : /[^0-9A-Z]/g, '')),
+          })}
+          {field('fullNameOnId', t('owner.launch.identity.nameOnId'), t('owner.launch.identity.nameOnIdHint'), { autoComplete: 'name' })}
+          {field('birthDate', t('owner.launch.identity.birthDate'), '', { type: 'date', max: today(), autoComplete: 'bday' })}
+          {draft.idType === 'passport' && field('expiryDate', t('owner.launch.identity.expiryDate'), '', { type: 'date', min: today() })}
         </div>
         <p className="mt-5 flex items-start gap-2 rounded-2xl bg-emerald-50 p-3 text-sm text-emerald-900">
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
@@ -341,9 +451,17 @@ export default function LaunchPad() {
             className={`${inputCls('rne')} max-w-xs text-lg font-semibold tracking-[0.2em] tabular-nums`}
           />
           <p id="lp-rne-hint" className="mt-1 text-xs text-ink-500">{t('owner.launch.company.rneHint')}</p>
-          {err('rne')}
-          {isValidRne(draft.rne) && (
-            <p className="mt-1.5 flex items-center gap-1.5 text-sm font-medium text-emerald-700" role="status"><Check className="h-4 w-4" aria-hidden />{t('owner.launch.company.valid')}</p>
+          {/* The taken message is shown once touched or not, so the owner sees it while typing. */}
+          {rneState === 'taken' ? (
+            <p id="lp-rne-err" className="field-error flex items-start gap-1.5" role="alert"><CircleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />{t('owner.launch.company.taken')}</p>
+          ) : (
+            err('rne')
+          )}
+          {rneState === 'checking' && (
+            <p className="mt-1.5 flex items-center gap-1.5 text-sm text-ink-600" role="status"><LoaderCircle className="h-4 w-4 animate-spin" aria-hidden />{t('owner.launch.company.checking')}</p>
+          )}
+          {rneState === 'available' && (
+            <p className="mt-1.5 flex items-center gap-1.5 text-sm font-medium text-emerald-700" role="status"><Check className="h-4 w-4" aria-hidden />{t('owner.launch.company.available')}</p>
           )}
 
           <figure className="mt-5 rounded-2xl bg-sand-50 p-4 ring-1 ring-sand-200">
@@ -375,6 +493,24 @@ export default function LaunchPad() {
             </Link>
           </figure>
         </div>
+
+        <fieldset className="grid gap-5 sm:grid-cols-2">
+          <legend className="mb-3 text-lg font-semibold text-navy-900">{t('owner.launch.company.details')}</legend>
+          {field('legalName', t('owner.launch.company.legalName'), '', { autoComplete: 'organization' })}
+          <div>
+            <label htmlFor="lp-legalForm" className="label">{t('owner.launch.company.legalForm')}</label>
+            <select {...aria('legalForm')} value={draft.legalForm} onChange={(e) => (set('legalForm', e.target.value), touch('legalForm'))} onBlur={() => touch('legalForm')} className={inputCls('legalForm')}>
+              <option value="">{t('owner.launch.project.choose')}</option>
+              {LEGAL_FORMS.map((f) => <option key={f} value={f}>{t(`owner.launch.company.forms.${f}`)}</option>)}
+            </select>
+            {err('legalForm')}
+          </div>
+          {field('matriculeFiscal', t('owner.launch.company.matricule'), t('owner.launch.company.matriculeHint'), { dir: 'ltr', autoComplete: 'off', maxLength: 20, placeholder: `${draft.rne || RNE_EXAMPLE}/A/M/000` })}
+          {field('creationDate', t('owner.launch.company.creationDate'), '', { type: 'date', max: today() })}
+          {field('address', t('owner.launch.company.address'), '', { autoComplete: 'street-address', maxLength: 255 })}
+          {field('managerName', t('owner.launch.company.manager'), t('owner.launch.company.managerHint'), { maxLength: 120 })}
+          <div className="sm:col-span-2">{field('activity', t('owner.launch.company.activity'), '', { maxLength: 160 })}</div>
+        </fieldset>
 
         <div className="grid gap-5 sm:grid-cols-2 sm:items-start">
           <div>
@@ -494,8 +630,8 @@ export default function LaunchPad() {
 
   const discount = planById(plan).discount
   const summary = [
-    [1, [[t('owner.launch.identity.type'), draft.idType === 'cin' ? t('owner.launch.review.idCin') : t('owner.launch.review.idPassport')]]],
-    [2, [[t('owner.launch.company.rne'), <span key="rne" dir="ltr" className="tabular-nums">{draft.rne}</span>], [t('owner.launch.company.logo'), draft.logoDataUrl ? <ProjectLogo key="logo" project={previewProject} size="xs" /> : '—']]],
+    [1, idDone ? [[t('owner.launch.identity.type'), t('owner.launch.review.idReceived')]] : [[t('owner.launch.identity.type'), draft.idType === 'cin' ? t('owner.launch.review.idCin') : t('owner.launch.review.idPassport')], [t('owner.launch.identity.number'), <span key="num" dir="ltr" className="tabular-nums">{draft.documentNumber}</span>], [t('owner.launch.identity.nameOnId'), draft.fullNameOnId]]],
+    [2, [[t('owner.launch.company.rne'), <span key="rne" dir="ltr" className="tabular-nums">{draft.rne}</span>], [t('owner.launch.company.legalName'), draft.legalName], [t('owner.launch.company.legalForm'), draft.legalForm && t(`owner.launch.company.forms.${draft.legalForm}`)], [t('owner.launch.company.matricule'), draft.matriculeFiscal && <span key="mf" dir="ltr">{draft.matriculeFiscal}</span>], [t('owner.launch.company.manager'), draft.managerName], [t('owner.launch.company.logo'), draft.logoDataUrl ? <ProjectLogo key="logo" project={previewProject} size="xs" /> : '—']]],
     [3, [[t('owner.launch.project.name'), draft.name], [t('owner.launch.project.sector'), draft.sector && sectorLabel(draft.sector)], [t('owner.launch.project.governorate'), draft.governorate && governorateLabel(draft.governorate)], [t('owner.launch.project.pitch'), draft.pitch], [t('owner.launch.project.problem'), draft.problem], [t('owner.launch.project.solution'), draft.solution]]],
     [4, [[t('owner.launch.funding.amount'), Number(draft.amountNeeded) ? formatTND(Number(draft.amountNeeded)) : '—'], [t('owner.launch.funding.useOfFunds'), draft.useOfFunds], [t('owner.launch.funding.stage'), pick(referenceData.STAGES.find((s) => s.id === draft.stage)?.label)], [t('owner.launch.review.team'), draft.team.filter((m) => m.name.trim()).map((m) => `${m.name}${m.role ? ` (${m.role})` : ''}`).join(', ') || t('owner.launch.review.teamOnlyYou')]]],
   ]

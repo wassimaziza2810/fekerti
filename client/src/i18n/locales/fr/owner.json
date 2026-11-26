@@ -106,9 +106,16 @@
     "minLength": "Entrez au moins {{count}} caractères.",
     "maxLength": "{{count}} caractères maximum.",
     "amount": "Entrez un montant entre 1 000 et 10 000 000 TND.",
-    "rne": "Format attendu : 7 chiffres puis 1 lettre, par exemple 0000120H.",
-    "file": "Choisissez une image (JPG, PNG ou WebP) de moins de 8 Mo.",
-    "choose": "Faites un choix dans la liste."
+    "rne": "Format attendu : 7 chiffres puis 1 lettre (sauf I, O et U), par exemple 0000120H.",
+    "file": "Choisissez une image JPG ou PNG, ou un PDF, de moins de 5 Mo.",
+    "choose": "Faites un choix dans la liste.",
+    "cin": "Entrez les 8 chiffres de la CIN.",
+    "passportNumber": "Entrez 6 à 9 lettres ou chiffres.",
+    "adult": "Vous devez avoir au moins 18 ans.",
+    "expired": "Ce passeport est expiré.",
+    "date": "Entrez une date valide.",
+    "future": "La date ne peut pas être dans le futur.",
+    "matricule": "Le matricule fiscal doit commencer par votre identifiant RNE."
   },
   "charte": {
     "title": "Charte Fekrti",
@@ -274,19 +281,36 @@
     },
     "identity": {
       "title": "Votre identité",
-      "text": "Les investisseurs veulent savoir qui porte le projet. Choisissez votre pièce d'identité.",
+      "text": "Les investisseurs veulent savoir qui porte le projet. Ajoutez votre pièce d'identité : seule l'équipe Fekrti la verra.",
       "type": "Type de pièce",
       "cin": "CIN",
       "passport": "Passeport",
       "front": "Recto de la CIN",
       "back": "Verso de la CIN",
       "passportPage": "Page photo du passeport",
-      "drop": "Choisir une photo",
-      "dropHint": "JPG, PNG ou WebP, 8 Mo maximum",
+      "drop": "Choisir un fichier",
+      "dropHint": "JPG, PNG ou PDF, 5 Mo maximum",
       "replace": "Remplacer",
       "remove": "Retirer",
       "previewAlt": "Aperçu : {{name}}",
-      "privacy": "Vos pièces restent dans ce navigateur. Rien n'est envoyé à nos serveurs."
+      "privacy": "Vos pièces sont rangées dans un espace privé. Seul l'administrateur de Fekrti peut les ouvrir, et elles sont supprimées 30 jours après sa décision.",
+      "number": "Numéro de la pièce",
+      "numberHintCin": "Les 8 chiffres de votre CIN.",
+      "numberHintPassport": "6 à 9 lettres ou chiffres, sans espace.",
+      "nameOnId": "Nom complet sur la pièce",
+      "nameOnIdHint": "Tel qu'il est écrit sur la pièce.",
+      "birthDate": "Date de naissance",
+      "expiryDate": "Date d'expiration du passeport",
+      "pdf": "Document PDF",
+      "received": "Pièce reçue",
+      "receivedText": "Votre pièce d'identité est entre les mains de l'équipe Fekrti. Statut : {{status}}.",
+      "verifiedText": "Votre identité est vérifiée. Rien à ajouter ici.",
+      "status": {
+        "pending": "en cours de vérification",
+        "verified": "vérifiée",
+        "rejected": "refusée",
+        "changes_requested": "à corriger"
+      }
     },
     "company": {
       "title": "Votre entreprise",
@@ -301,7 +325,28 @@
       "logo": "Logo du projet",
       "logoHint": "Carré de préférence, PNG ou JPG.",
       "preview": "Aperçu sur une fiche projet",
-      "previewName": "Votre projet"
+      "previewName": "Votre projet",
+      "details": "Informations de l'entreprise",
+      "legalName": "Raison sociale",
+      "legalForm": "Forme juridique",
+      "forms": {
+        "sarl": "SARL",
+        "suarl": "SUARL",
+        "sa": "SA",
+        "snc": "SNC",
+        "sole": "Entreprise individuelle",
+        "other": "Autre"
+      },
+      "matricule": "Matricule fiscal (facultatif)",
+      "matriculeHint": "Il commence par votre identifiant RNE.",
+      "address": "Adresse du siège",
+      "creationDate": "Date de création",
+      "manager": "Nom du gérant",
+      "managerHint": "Il doit correspondre à la personne de la pièce d'identité.",
+      "activity": "Activité principale",
+      "checking": "Vérification de la disponibilité…",
+      "available": "Format valide et identifiant disponible.",
+      "taken": "Cet identifiant RNE est déjà enregistré sur Fekrti. Si vous pensez que c'est une erreur, contactez-nous."
     },
     "project": {
       "title": "Votre projet",
@@ -350,7 +395,9 @@
       "payNote": "Vous pouvez lancer dès maintenant : les frais seront réglés quand le paiement en ligne ouvrira.",
       "launch": "Lancer le projet",
       "launching": "Lancement…",
-      "missing": "Il manque des informations : revenez aux étapes signalées."
+      "missing": "Il manque des informations : revenez aux étapes signalées.",
+      "idReceived": "Pièce déjà reçue",
+      "company": "Entreprise"
     },
     "success": {
       "title": "Décollage réussi",

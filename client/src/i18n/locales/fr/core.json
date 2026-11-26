@@ -66,7 +66,12 @@
     "TOO_MANY_REQUESTS": "Trop de tentatives. Réessayez dans quelques minutes.",
     "NETWORK_ERROR": "Le serveur ne répond pas. Vérifiez votre connexion.",
     "SERVER_ERROR": "Une erreur est survenue côté serveur. Réessayez.",
-    "WRONG_PASSWORD": "Le mot de passe actuel est incorrect."
+    "WRONG_PASSWORD": "Le mot de passe actuel est incorrect.",
+    "RNE_TAKEN": "Cet identifiant RNE est déjà enregistré sur Fekrti. Si vous pensez que c'est une erreur, contactez-nous.",
+    "FILE_TOO_LARGE": "Ce fichier dépasse 5 Mo.",
+    "ALREADY_VERIFIED": "Votre identité est déjà vérifiée.",
+    "CONFLICT": "Cette information existe déjà.",
+    "REASON_REQUIRED": "Indiquez une raison."
   },
   "pages": {
     "landing": {

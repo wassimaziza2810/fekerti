@@ -106,9 +106,16 @@
     "minLength": "Enter at least {{count}} characters.",
     "maxLength": "{{count}} characters maximum.",
     "amount": "Enter an amount between 1,000 and 10,000,000 TND.",
-    "rne": "Expected format: 7 digits then 1 letter, for example 0000120H.",
-    "file": "Choose an image (JPG, PNG or WebP) under 8 MB.",
-    "choose": "Pick an option from the list."
+    "rne": "Expected format: 7 digits then 1 letter (not I, O or U), for example 0000120H.",
+    "file": "Choose a JPG or PNG image, or a PDF, under 5 MB.",
+    "choose": "Pick an option from the list.",
+    "cin": "Enter the 8 digits of the CIN.",
+    "passportNumber": "Enter 6 to 9 letters or digits.",
+    "adult": "You must be at least 18.",
+    "expired": "This passport has expired.",
+    "date": "Enter a valid date.",
+    "future": "The date cannot be in the future.",
+    "matricule": "The tax ID must start with your RNE identifier."
   },
   "charte": {
     "title": "Fekrti Charter",
@@ -274,19 +281,36 @@
     },
     "identity": {
       "title": "Your identity",
-      "text": "Investors want to know who's behind the project. Choose your ID document.",
+      "text": "Investors want to know who is behind the project. Add your ID: only the Fekrti team will see it.",
       "type": "Document type",
       "cin": "ID card (CIN)",
       "passport": "Passport",
       "front": "Front of the ID card",
       "back": "Back of the ID card",
       "passportPage": "Passport photo page",
-      "drop": "Choose a photo",
-      "dropHint": "JPG, PNG or WebP, 8 MB max",
+      "drop": "Choose a file",
+      "dropHint": "JPG, PNG or PDF, 5 MB max",
       "replace": "Replace",
       "remove": "Remove",
       "previewAlt": "Preview: {{name}}",
-      "privacy": "Your documents stay in this browser. Nothing is sent to our servers."
+      "privacy": "Your documents are kept in a private space. Only the Fekrti administrator can open them, and they are deleted 30 days after the decision.",
+      "number": "Document number",
+      "numberHintCin": "The 8 digits of your CIN.",
+      "numberHintPassport": "6 to 9 letters or digits, no spaces.",
+      "nameOnId": "Full name on the document",
+      "nameOnIdHint": "Exactly as written on the document.",
+      "birthDate": "Date of birth",
+      "expiryDate": "Passport expiry date",
+      "pdf": "PDF document",
+      "received": "Document received",
+      "receivedText": "Your ID is with the Fekrti team. Status: {{status}}.",
+      "verifiedText": "Your identity is verified. Nothing to add here.",
+      "status": {
+        "pending": "being checked",
+        "verified": "verified",
+        "rejected": "rejected",
+        "changes_requested": "needs changes"
+      }
     },
     "company": {
       "title": "Your company",
@@ -301,7 +325,28 @@
       "logo": "Project logo",
       "logoHint": "Square works best, PNG or JPG.",
       "preview": "Preview on a project card",
-      "previewName": "Your project"
+      "previewName": "Your project",
+      "details": "Company details",
+      "legalName": "Legal name",
+      "legalForm": "Legal form",
+      "forms": {
+        "sarl": "SARL (LLC)",
+        "suarl": "SUARL (single-member LLC)",
+        "sa": "SA (public limited company)",
+        "snc": "SNC (general partnership)",
+        "sole": "Sole proprietorship",
+        "other": "Other"
+      },
+      "matricule": "Tax ID (matricule fiscal, optional)",
+      "matriculeHint": "It starts with your RNE identifier.",
+      "address": "Registered address",
+      "creationDate": "Creation date",
+      "manager": "Manager name",
+      "managerHint": "It must match the person on the ID.",
+      "activity": "Main activity",
+      "checking": "Checking availability…",
+      "available": "Valid format and identifier available.",
+      "taken": "This RNE number is already registered on Fekrti. If you think this is a mistake, contact us."
     },
     "project": {
       "title": "Your project",
@@ -350,7 +395,9 @@
       "payNote": "You can launch right now: the fee will be settled once online payment opens.",
       "launch": "Launch the project",
       "launching": "Launching…",
-      "missing": "Some information is missing: go back to the flagged steps."
+      "missing": "Some information is missing: go back to the flagged steps.",
+      "idReceived": "ID already received",
+      "company": "Company"
     },
     "success": {
       "title": "Liftoff",

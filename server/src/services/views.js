@@ -2,6 +2,9 @@
 import { Op, fn, col } from 'sequelize'
 import { Project, User, InvestorProfile, Like, Rating, Investment } from '../models/index.js'
 
+const API_PUBLIC_URL = (process.env.API_PUBLIC_URL || `http://localhost:${process.env.PORT || 5000}/api`).replace(/\/$/, '')
+export const logoUrl = (key) => `${API_PUBLIC_URL}/logos/${key}`
+
 const OWNER_ATTRS = ['id', 'fullName', 'email', 'subscriptionPlan', 'isVerified']
 
 /** A project is public only when it is active AND its owner is verified (brief v3 §3.1). */
@@ -55,7 +58,7 @@ export async function serializeProjects(rows, viewer) {
     return {
       id: p.id, name: p.name, tagline: p.tagline, pitch: p.pitch, problem: p.problem, solution: p.solution, useOfFunds: p.useOfFunds,
       sector: p.sector, governorate: p.governorate, stage: p.stage, amountNeeded: p.amountNeeded, amountRaised: inv.reduce((s, i) => s + i.amount, 0),
-      rne: p.rne, status: p.status, rejectionReason: p.rejectionReason, team: p.team || [], logo: p.logo, logoDataUrl: p.logoDataUrl, documents: p.documents || [],
+      rne: p.rne, status: p.status, rejectionReason: p.rejectionReason, team: p.team || [], logo: p.logo, logoDataUrl: p.logoKey ? logoUrl(p.logoKey) : p.logoDataUrl, companyId: p.companyId, documents: p.documents || [],
       createdAt: p.createdAt, publishedAt: p.publishedAt, fundingDeadline: p.fundingDeadline,
       ownerId: p.ownerId, ownerName: p.owner?.fullName, ownerPlan: p.owner?.subscriptionPlan || 'basic', ownerVerified: Boolean(p.owner?.isVerified),
       ownerEmail: own ? p.owner?.email : null, // emails stay private: only the owner and the admin see it

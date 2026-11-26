@@ -23,6 +23,8 @@ export const Project = define('Project', 'projects', {
   seedRatings: json,
   publishedAt: T.DATE,
   fundingDeadline: T.DATE,
+  companyId: T.INTEGER.UNSIGNED,
+  logoKey: T.STRING(48), // public logo file (GET /api/logos/:key)
 })
 
 export const Company = define('Company', 'companies', {
@@ -31,6 +33,10 @@ export const Company = define('Company', 'companies', {
   matriculeFiscal: T.STRING(20), address: T.STRING(255), governorate: T.STRING(30), creationDate: T.DATEONLY,
   managerName: T.STRING(120), activity: T.STRING(160),
   rneStatus: { type: T.STRING(20), defaultValue: 'not_checked' }, rneNote: T.TEXT, rneCheckedAt: T.DATE, rneCheckedBy: T.INTEGER.UNSIGNED,
+})
+
+export const RneConflict = define('RneConflict', 'rne_conflicts', {
+  rne: T.STRING(8), attemptedBy: T.INTEGER.UNSIGNED, existingCompanyId: T.INTEGER.UNSIGNED, status: { type: T.STRING(12), defaultValue: 'open' }, note: T.TEXT,
 })
 
 export const InvestorProfile = define('InvestorProfile', 'investor_profiles', {
@@ -124,5 +130,9 @@ Conversation.hasMany(Message, { as: 'messages', foreignKey: 'conversationId' })
 Rating.belongsTo(User, { as: 'investor', foreignKey: 'investorId' })
 Investment.belongsTo(User, { as: 'investor', foreignKey: 'investorId' })
 Report.belongsTo(Project, { as: 'project', foreignKey: 'projectId' })
+Project.belongsTo(Company, { as: 'company', foreignKey: 'companyId' })
+IdentityDocument.belongsTo(User, { as: 'user', foreignKey: 'userId' })
+RneConflict.belongsTo(User, { as: 'attempter', foreignKey: 'attemptedBy' })
+RneConflict.belongsTo(Company, { as: 'existingCompany', foreignKey: 'existingCompanyId' })
 
 export { User, sequelize }
