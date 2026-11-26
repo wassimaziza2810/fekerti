@@ -9,6 +9,7 @@ import Avatar from '../../components/Avatar'
 import { useToast } from '../../context/ToastContext'
 import { projectService } from '../../services/projectService'
 import { pick, formatTND } from '../../services/format'
+import { RecordInvestment } from '../../components/Investments'
 import { Khatam, ProjectTags, InterestAction, useProjectActions, useTitle } from '../../components/investor/shared'
 
 const REASONS = ['misleading', 'duplicate', 'inappropriate', 'fraud']
@@ -232,6 +233,7 @@ function ProjectView({ project }) {
           </Reveal>
 
           <Documents project={project} status={a.status} />
+          {a.status === 'accepted' && <RecordInvestment project={project} />}
         </div>
 
         <aside className="space-y-6 lg:sticky lg:top-20 lg:self-start">

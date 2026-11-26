@@ -9,7 +9,10 @@ import { userService } from '../../services/userService'
 import api from '../../services/api'
 import { LANGS } from '../../i18n'
 import PlanCards from '../../components/Plans'
-import { VerifiedBadge } from '../../components/ui'
+import { VerifiedBadge, useAsync } from '../../components/ui'
+import { usePlanSelect } from '../../components/owner/usePlanSelect'
+import { paymentService, tnd } from '../../services/paymentService'
+import { formatDate, formatTND } from '../../services/format'
 import { PageHead, useTitle } from '../../components/shared/SharedUI'
 
 // ponytail: userService has no changePassword yet; this local call can move there later.
@@ -172,32 +175,48 @@ function PasswordSection() {
 
 function PlanSection({ user }) {
   const { t } = useTranslation()
-  const { updateUser } = useAuth()
-  const toast = useToast()
-  const [busy, setBusy] = useState(false)
-
-  async function select(planId) {
-    if (planId === user.subscriptionPlan) return
-    setBusy(true)
-    try {
-      updateUser(await userService.updateMe({ subscriptionPlan: planId }))
-      toast(t('shared.settings.plan.saved', { plan: t(`ui.plans.${planId}.name`) }), 'success')
-    } catch (err) {
-      toast(t(`errors.${err.code || 'SERVER_ERROR'}`), 'error')
-    } finally {
-      setBusy(false)
-    }
-  }
+  const { select, busy } = usePlanSelect()
+  const payments = useAsync(() => (user.role === 'admin' ? Promise.resolve([]) : paymentService.mine()), [user.id])
+  const STATUS_TONE = { success: 'bg-emerald-100 text-emerald-800', pending: 'bg-ink-100 text-ink-700', failed: 'bg-terracotta-100 text-terracotta-800', refund_due: 'bg-gold-100 text-sand-900', refunded: 'bg-navy-50 text-navy-800', partially_refunded: 'bg-navy-50 text-navy-800' }
 
   return (
     <Section id="plan" icon={CreditCard} title={t('shared.settings.plan.title')} text={user.role === 'owner' ? t('shared.settings.plan.text') : undefined}>
       {user.role === 'owner' ? (
         <>
           <PlanCards currentPlan={user.subscriptionPlan || 'basic'} onSelect={select} busy={busy} />
-          <p className="mt-2 rounded-xl bg-sand-100 px-4 py-3 text-sm text-sand-900">{t('shared.settings.plan.paymentSoon')}</p>
+          <p className="mt-2 rounded-xl bg-sand-100 px-4 py-3 text-sm text-sand-900">
+            {user.planExpiresAt && user.subscriptionPlan !== 'basic' ? t('shared.settings.plan.until', { date: formatDate(user.planExpiresAt) }) : t('shared.settings.plan.howPaid')}
+          </p>
         </>
       ) : (
         <p className="text-ink-700">{t(user.role === 'admin' ? 'shared.settings.plan.adminNote' : 'shared.settings.plan.investorNote')}</p>
+      )}
+      {payments.data?.length > 0 && (
+        <div className="mt-6">
+          <h3 className="text-base">{t('shared.settings.payments.title')}</h3>
+          <div className="mt-2 overflow-x-auto">
+            <table className="w-full min-w-[32rem] text-start text-sm">
+              <thead className="text-xs text-ink-500">
+                <tr>
+                  <th scope="col" className="py-2 pe-3 text-start font-medium">{t('shared.settings.payments.date')}</th>
+                  <th scope="col" className="py-2 pe-3 text-start font-medium">{t('shared.settings.payments.what')}</th>
+                  <th scope="col" className="py-2 pe-3 text-end font-medium">{t('shared.settings.payments.amount')}</th>
+                  <th scope="col" className="py-2 text-start font-medium">{t('shared.settings.payments.status')}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-ink-100">
+                {payments.data.map((p) => (
+                  <tr key={p.id}>
+                    <td className="py-2 pe-3 tabular-nums">{formatDate(p.createdAt)}</td>
+                    <td className="py-2 pe-3">{t(`ui.payment.purpose.${p.purpose}`, { plan: p.plan && t(`ui.plans.${p.plan}.name`), project: p.projectName || '' })}</td>
+                    <td className="py-2 pe-3 text-end tabular-nums">{formatTND(tnd(p.amount), { decimals: 3 })}</td>
+                    <td className="py-2"><span className={`pill ${STATUS_TONE[p.status] || STATUS_TONE.pending}`}>{t(`ui.payment.status.${p.status}`)}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
       )}
     </Section>
   )

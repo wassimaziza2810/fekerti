@@ -1,13 +1,24 @@
-// Launch fee base depends on the plan; the plan discount then applies (payment is "coming soon"). Change amounts here only.
-export const LAUNCH_FEE_TND = 150 // lowest base, shown as "from" on public pages
+// Plans and fees (brief v3 §7). Same constants as server/src/services/pricing.js — the server always recomputes amounts.
+export const PLAN_PRICES_TND = { basic: 0, pro: 29, proplus: 59 } // per month, paid through Flouci
+export const FEE_RATE = 0.0001 // 0.01% of the amount asked
+export const FEE_MIN_TND = 25
+export const FUNDING_WINDOW_DAYS = 90
 
 export const PLANS = [
-  { id: 'basic', baseFee: 150, discount: 10, topRank: 50, newsletter: true, priorityReview: false, noAds: false, offers: false },
-  { id: 'pro', baseFee: 200, discount: 20, topRank: 20, newsletter: true, priorityReview: true, noAds: true, offers: false, popular: true },
-  { id: 'proplus', baseFee: 250, discount: 30, topRank: 10, newsletter: true, priorityReview: true, noAds: true, offers: true },
+  { id: 'basic', price: 0, discount: 10, topRank: 50, newsletter: true, priorityReview: false, noAds: false, offers: false },
+  { id: 'pro', price: 29, discount: 20, topRank: 20, newsletter: true, priorityReview: true, noAds: true, offers: false, popular: true },
+  { id: 'proplus', price: 59, discount: 30, topRank: 10, newsletter: true, priorityReview: true, noAds: true, offers: true },
 ]
 
 export const planById = (id) => PLANS.find((p) => p.id === id) || PLANS[0]
-export const launchBaseFee = (planId) => planById(planId).baseFee
-export const launchFee = (planId) => Math.round(launchBaseFee(planId) * (1 - planById(planId).discount / 100)) // 135 / 160 / 175
+
+/** Project fee breakdown in TND: max(minimum, amount × 0.01%) then the plan discount (millimes rounding like the server). */
+export function feeFor(amountNeeded, planId = 'basic') {
+  const byRate = Math.round(Number(amountNeeded || 0) * 1000 * FEE_RATE) / 1000
+  const base = Math.max(FEE_MIN_TND, byRate)
+  const discount = planById(planId).discount
+  const total = Math.round(base * (100 - discount) * 10) / 1000
+  return { amount: Number(amountNeeded || 0), byRate, min: FEE_MIN_TND, base, discount, discountAmount: Math.round((base - total) * 1000) / 1000, total, usesMin: byRate < FEE_MIN_TND }
+}
+
 export const showsAds = (user) => user?.role === 'owner' && (user.subscriptionPlan || 'basic') === 'basic'

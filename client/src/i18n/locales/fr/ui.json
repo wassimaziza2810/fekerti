@@ -33,7 +33,10 @@
       "noAds": "Sans publicité",
       "offers": "Offres spéciales",
       "priorityReview": "Examen prioritaire de vos dossiers"
-    }
+    },
+    "free": "Gratuit",
+    "month": "/ mois",
+    "perMonth": "{{amount}} / mois"
   },
   "contact": {
     "title": "Besoin d'un coup de main ?",
@@ -63,5 +66,45 @@
     "launched": "Lancé",
     "growth": "Croissance"
   },
-  "rank": "Rang"
+  "rank": "Rang",
+  "fee": {
+    "amount": "Montant demandé",
+    "rate": "Frais 0,01 % (minimum {{min}})",
+    "minApplied": "0,01 % = {{byRate}} : le minimum s’applique.",
+    "discount": "Remise {{plan}} (−{{value}} %)",
+    "total": "À payer",
+    "rule": "Frais du projet : 0,01 % du montant demandé, avec un minimum de {{min}}, moins la remise de votre formule. Payés une fois, à la soumission.",
+    "refundRule": "Si aucun investisseur ne finance le projet dans les {{days}} jours après sa publication, ou s'il est refusé, 50 % des frais vous sont remboursés."
+  },
+  "payment": {
+    "title": "Paiement",
+    "verifying": "Vérification de votre paiement auprès de Flouci…",
+    "successTitle": "Paiement confirmé",
+    "planActive": "Vous êtes maintenant en formule {{plan}} pour 30 jours.",
+    "feePaid": "Les frais sont payés : votre projet passe en examen.",
+    "continue": "Continuer",
+    "failedTitle": "Paiement non abouti",
+    "failedText": "Le paiement a été annulé ou refusé. Rien n'a été débité par Fekrti.",
+    "pendingTitle": "Paiement en attente",
+    "pendingText": "Flouci n’a pas encore confirmé le paiement. Revenez dans quelques minutes.",
+    "tryAgain": "Réessayer",
+    "back": "Retour à l'accueil",
+    "mockTitle": "Paiement de test",
+    "mockBanner": "Mode test : aucun argent réel n'est débité.",
+    "mockPay": "Payer (test)",
+    "mockCancel": "Annuler",
+    "purpose": {
+      "plan": "Formule {{plan}}",
+      "projectFee": "Frais du projet {{project}}",
+      "refund": "Remboursement 50 % {{project}}"
+    },
+    "status": {
+      "pending": "En attente",
+      "success": "Payé",
+      "failed": "Échoué",
+      "refunded": "Remboursé",
+      "partially_refunded": "Remboursé à 50 %",
+      "refund_due": "Remboursement en cours"
+    }
+  }
 }

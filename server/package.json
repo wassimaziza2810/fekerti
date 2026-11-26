@@ -8,7 +8,8 @@
     "start": "npm run migrate && node src/server.js",
     "seed": "node src/seeders/seed.js",
     "migrate": "sequelize-cli db:migrate --config src/config/cli.cjs --migrations-path src/migrations",
-    "migrate:undo": "sequelize-cli db:migrate:undo --config src/config/cli.cjs --migrations-path src/migrations"
+    "migrate:undo": "sequelize-cli db:migrate:undo --config src/config/cli.cjs --migrations-path src/migrations",
+    "selfcheck": "node src/selfcheck.js"
   },
   "keywords": [],
   "type": "module",

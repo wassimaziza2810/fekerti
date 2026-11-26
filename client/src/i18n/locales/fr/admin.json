@@ -359,5 +359,16 @@
       "refund_due": "Remboursement à effectuer",
       "refund_done": "Remboursement effectué"
     }
+  },
+  "payments": {
+    "title": "Paiements",
+    "intro": "Paiements Flouci et remboursements de 50 % à effectuer à la main (Flouci ne rembourse qu’en totalité).",
+    "filter": "Filtrer par statut",
+    "all": "Tous",
+    "emptyTitle": "Rien ici",
+    "emptyText": "Aucun paiement avec ce statut.",
+    "note": "Note (virement, date…)",
+    "markRefunded": "Marquer comme remboursé",
+    "refunded": "Remboursement enregistré."
   }
 }

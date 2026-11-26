@@ -1,8 +1,11 @@
 import { useTranslation } from 'react-i18next'
-import { Check, Clock, Minus } from 'lucide-react'
+import { Check, Clock, Minus, RotateCcw, CreditCard } from 'lucide-react'
 import PlanCards, { PlanBadge } from '../../components/Plans'
 import { usePageTitle } from '../../components/public/shared'
-import { PLANS, LAUNCH_FEE_TND, launchFee, launchBaseFee } from '../../services/planService'
+import { PLANS, FEE_MIN_TND, FUNDING_WINDOW_DAYS } from '../../services/planService'
+import FeeReceipt from '../../components/FeeReceipt'
+
+const EXAMPLE = 300000 // TND asked, for the worked example
 import { formatTND } from '../../services/format'
 
 const ROWS = ['discount', 'ranking', 'newsletter', 'verified', 'noAds', 'offers']
@@ -57,26 +60,27 @@ export default function Pricing() {
         <div className="grid gap-8 rounded-[2rem] border border-ink-100 p-6 md:p-10 lg:grid-cols-[1fr_1.2fr]">
           <div>
             <h2 id="fee-title" className="text-3xl">{t('public.pricing.fee.title')}</h2>
-            <p className="mt-3 text-ink-700">{t('public.pricing.fee.text', { amount: formatTND(LAUNCH_FEE_TND) })}</p>
+            <p className="mt-3 text-ink-700">{t('ui.fee.rule', { min: formatTND(FEE_MIN_TND) })}</p>
             <div className="mt-6 flex gap-3 rounded-2xl bg-navy-50 p-4 text-sm" role="note">
-              <Clock className="mt-0.5 h-5 w-5 shrink-0 text-navy-700" aria-hidden />
+              <RotateCcw className="mt-0.5 h-5 w-5 shrink-0 text-navy-700" aria-hidden />
               <div>
-                <p className="font-semibold text-navy-900">{t('public.pricing.fee.soonTitle')}</p>
-                <p className="mt-1 text-ink-700">{t('public.pricing.fee.soonText')}</p>
+                <p className="font-semibold text-navy-900">{t('public.pricing.fee.refundTitle')}</p>
+                <p className="mt-1 text-ink-700">{t('ui.fee.refundRule', { days: FUNDING_WINDOW_DAYS })}</p>
               </div>
             </div>
+            <p className="mt-4 flex items-start gap-2 text-sm text-ink-600"><CreditCard className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />{t('public.pricing.fee.flouci')}</p>
           </div>
-          <ul className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
-            {PLANS.map((p) => (
-              <li key={p.id} className="flex flex-col gap-2 rounded-2xl bg-sand-50 p-4 lg:flex-row lg:items-center lg:justify-between">
-                <PlanBadge plan={p.id} className="self-start lg:self-auto" />
-                <div className="lg:text-end">
-                  <p className="text-xs text-ink-600">{t('public.pricing.fee.full')} <s className="tabular-nums">{formatTND(launchBaseFee(p.id))}</s> <span className="font-semibold text-emerald-700">−{p.discount}%</span></p>
-                  <p className="text-sm text-ink-700">{t('public.pricing.fee.youPay')} <span className="text-2xl font-bold tabular-nums text-navy-900">{formatTND(launchFee(p.id))}</span></p>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <div className="rounded-2xl bg-sand-50 p-5">
+            <p className="font-semibold text-navy-900">{t('public.pricing.fee.example', { amount: formatTND(EXAMPLE) })}</p>
+            <ul className="mt-3 grid gap-4">
+              {PLANS.map((p) => (
+                <li key={p.id} className="rounded-xl bg-white p-4 ring-1 ring-sand-200">
+                  <PlanBadge plan={p.id} />
+                  <div className="mt-2"><FeeReceipt amount={EXAMPLE} plan={p.id} showRefund={false} /></div>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
     </>

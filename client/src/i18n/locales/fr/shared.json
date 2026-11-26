@@ -63,7 +63,12 @@
       "verificationChangesRequested": "Votre vérification d'identité demande des corrections.",
       "verificationRejected": "Votre vérification d'identité est refusée. Consultez le motif.",
       "ratingApproved": "Votre note sur {{project}} est publiée.",
-      "ratingRejected": "Votre note sur {{project}} n'a pas été publiée."
+      "ratingRejected": "Votre note sur {{project}} n'a pas été publiée.",
+      "refundDue": "Un remboursement de 50 % des frais de {{project}} est en cours.",
+      "refundDone": "Le remboursement des frais de {{project}} est effectué.",
+      "planExpired": "Votre formule est terminée : vous êtes repassé en Basic.",
+      "investmentRecorded": "{{actor}} a enregistré un investissement dans {{project}}. Confirmez-le.",
+      "investmentConfirmed": "{{actor}} a confirmé votre investissement dans {{project}}."
     }
   },
   "settings": {
@@ -97,7 +102,9 @@
       "saved": "Vous êtes passé à l'offre {{plan}}.",
       "paymentSoon": "Le paiement en ligne arrive bientôt. Pour l'instant, le changement d'offre est gratuit.",
       "investorNote": "Les comptes investisseurs n'ont pas d'abonnement : l'accès au Radar est inclus.",
-      "adminNote": "Les comptes administrateurs n'ont pas d'offre."
+      "adminNote": "Les comptes administrateurs n'ont pas d'offre.",
+      "until": "Formule active jusqu’au {{date}}.",
+      "howPaid": "Pro et Pro+ se paient par mois avec Flouci (carte ou portefeuille). La formule change après la confirmation du paiement."
     },
     "account": {
       "title": "Compte",
@@ -105,6 +112,13 @@
       "emailHint": "Pour changer d'e-mail, contactez l'équipe Fekrti.",
       "verifyHint": "Pas encore vérifié",
       "profile": "Voir mon profil"
+    },
+    "payments": {
+      "title": "Historique des paiements",
+      "date": "Date",
+      "what": "Objet",
+      "amount": "Montant",
+      "status": "Statut"
     }
   },
   "verification": {

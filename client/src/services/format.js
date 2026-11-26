@@ -5,9 +5,10 @@ const locale = (lng = i18n.language) => ({ fr: 'fr-TN', en: 'en-GB', ar: 'ar-TN'
 /** Picks the current language from a { fr, en, ar } field (falls back to French, then to the raw value). */
 export const pick = (field, lng = i18n.language) => (field && typeof field === 'object' ? (field[lng] ?? field.fr) : field)
 
-export const formatNumber = (n) => new Intl.NumberFormat(locale(), { maximumFractionDigits: 0 }).format(n)
+export const formatNumber = (n, decimals = 0) => new Intl.NumberFormat(locale(), { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(n)
 
-export const formatTND = (n) => `${formatNumber(n)} ${i18n.language === 'ar' ? 'د.ت' : 'TND'}`
+/** decimals: 3 for exact amounts with millimes (fees, payments), 0 elsewhere. */
+export const formatTND = (n, { decimals = 0 } = {}) => `${formatNumber(n, decimals)} ${i18n.language === 'ar' ? 'د.ت' : 'TND'}`
 
 export const formatCompactTND = (n) =>
   `${new Intl.NumberFormat(locale(), { notation: 'compact', maximumFractionDigits: 1 }).format(n)} ${i18n.language === 'ar' ? 'د.ت' : 'TND'}`

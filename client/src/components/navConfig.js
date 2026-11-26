@@ -41,6 +41,7 @@ export const TOP_NAV = {
   admin: [
     { to: '/admin/verifications', key: 'verifications', badge: true },
     { to: '/admin', key: 'overview', end: true },
+    { to: '/admin/payments', key: 'payments' },
     { to: '/admin/users', key: 'users' },
     { to: '/admin/projects', key: 'projects' },
     { to: '/admin/reports', key: 'reports' },

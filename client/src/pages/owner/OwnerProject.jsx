@@ -10,6 +10,9 @@ import ResubmitModal from '../../components/owner/ResubmitModal'
 import { StatusPill, sectorLabel, governorateLabel, useDocumentTitle } from '../../components/owner/kit'
 import { projectService, referenceData } from '../../services/projectService'
 import { interestService } from '../../services/interestService'
+import FeeReceipt from '../../components/FeeReceipt'
+import { ConfirmInvestments } from '../../components/Investments'
+import { paymentService } from '../../services/paymentService'
 import { formatTND, formatDate, timeAgo, pick } from '../../services/format'
 
 function Block({ title, icon: Icon, children, className = '' }) {
@@ -116,12 +119,22 @@ export default function OwnerProject() {
             </button>
           </section>
         )}
-        {['draft', 'submitted', 'in_review'].includes(p.status) && (
+        {p.status === 'draft' && (
+          <section className="rounded-3xl border border-sand-300 bg-sand-50 p-5 sm:p-6 lg:col-span-3">
+            <h2 className="text-lg">{t('owner.project.draftTitle')}</h2>
+            <p className="mt-1 text-ink-700">{t('owner.board.draftNote')}</p>
+            <div className="mt-3 max-w-md"><FeeReceipt amount={p.amountNeeded} plan={user.subscriptionPlan || 'basic'} /></div>
+            <button type="button" onClick={() => paymentService.payProjectFee(p.id).catch(() => {})} className="btn-owner mt-4">{t('owner.board.payFee')}</button>
+          </section>
+        )}
+        {['submitted', 'in_review'].includes(p.status) && (
           <p className="flex items-start gap-2 rounded-3xl bg-gold-100 p-4 text-sand-900 lg:col-span-3">
             <Clock3 className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
             {t('owner.project.pendingNote')}
           </p>
         )}
+        {p.status === 'unfunded' && <p className="rounded-3xl bg-ink-100 p-4 text-ink-800 lg:col-span-3">{t('owner.project.unfundedNote')}</p>}
+        {p.status === 'approved' && <ConfirmInvestments projectId={p.id} onDone={project.reload} />}
 
         <Block title={t('owner.project.funding')} className="lg:col-span-2">
           <p className="flex flex-wrap items-baseline gap-x-3">

@@ -18,6 +18,7 @@ const User = sequelize.define(
     subscriptionPlan: { type: DataTypes.ENUM(...PLANS), allowNull: false, defaultValue: 'basic' },
     avatarUrl: { type: DataTypes.STRING(500) },
     acceptedRulesAt: { type: DataTypes.DATE },
+    planExpiresAt: { type: DataTypes.DATE }, // paid plans: 30 days per verified payment
   },
   { tableName: 'users' },
 )

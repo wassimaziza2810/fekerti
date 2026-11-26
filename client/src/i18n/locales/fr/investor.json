@@ -191,7 +191,7 @@
     "emptyCta": "Noter des projets"
   },
   "invest": {
-    "title": "Mes investissements",
+    "title": "Enregistrer un investissement",
     "projects": "Projets financés",
     "total": "Total investi",
     "bySector": "Répartition par secteur",
@@ -209,7 +209,15 @@
     },
     "emptyTitle": "Aucun investissement pour l'instant",
     "emptyText": "Vos tickets apparaîtront ici avec leur montant, leur date et leur secteur.",
-    "emptyCta": "Trouver un projet"
+    "emptyCta": "Trouver un projet",
+    "text": "Vous avez investi dans ce projet ? Indiquez le montant : le porteur le confirme ensuite.",
+    "amount": "Montant (TND)",
+    "date": "Date",
+    "submit": "Enregistrer",
+    "sent": "Investissement enregistré. Le porteur doit le confirmer.",
+    "amountError": "Entrez un montant d’au moins 100 TND.",
+    "confirmed": "Confirmé",
+    "waiting": "En attente du porteur"
   },
   "room": {
     "title": "Salon des messages",

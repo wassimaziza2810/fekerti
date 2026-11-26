@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Check, Minus, Sparkles } from 'lucide-react'
 import { PLANS } from '../services/planService'
+import { formatTND } from '../services/format'
 
 const FINISH = {
   basic: 'bg-sand-200 text-sand-900',
@@ -65,8 +66,8 @@ export default function PlanCards({ currentPlan, onSelect, busy }) {
             </div>
             <p className={`mt-4 text-sm ${plan.id === 'proplus' ? 'text-navy-200' : 'text-ink-600'}`}>{t(`ui.plans.${plan.id}.pitch`)}</p>
             <p className="mt-4 flex items-baseline gap-1">
-              <span className={`text-4xl font-bold tabular-nums ${plan.id === 'proplus' ? 'text-white' : 'text-navy-900'}`}>−{plan.discount}%</span>
-              <span className={`text-sm ${plan.id === 'proplus' ? 'text-navy-200' : 'text-ink-600'}`}>{t('ui.plans.onLaunch')}</span>
+              <span className={`text-4xl font-bold tabular-nums ${plan.id === 'proplus' ? 'text-white' : 'text-navy-900'}`}>{plan.price ? formatTND(plan.price) : t('ui.plans.free')}</span>
+              {plan.price > 0 && <span className={`text-sm ${plan.id === 'proplus' ? 'text-navy-200' : 'text-ink-600'}`}>{t('ui.plans.month')}</span>}
             </p>
             <ul className="mt-5 flex-1 space-y-2.5 text-sm">
               {FEATURES.map(([key, render]) => {

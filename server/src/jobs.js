@@ -1,7 +1,9 @@
 // Daily jobs, run inside the API process: once at boot, then every 24 h.
 // ponytail: setInterval in one process; move to Railway Cron or a worker if the API runs on several instances.
 import { Op } from 'sequelize'
-import { IdentityDocument } from './models/index.js'
+import { sequelize, IdentityDocument, Project, Investment, User } from './models/index.js'
+import { moveProject } from './services/workflow.js'
+import { notify } from './services/record.js'
 import { storage } from './services/storage.js'
 import { audit } from './services/record.js'
 
@@ -16,7 +18,31 @@ export async function purgeIdentityFiles(now = new Date()) {
   return docs.length
 }
 
-const JOBS = [purgeIdentityFiles]
+/** Funding window over and no investment confirmed by both sides -> unfunded (+ 50% refund_due, owner notified). */
+export async function markUnfunded(now = new Date()) {
+  const due = await Project.findAll({ where: { status: 'approved', fundingDeadline: { [Op.lte]: now } } })
+  let n = 0
+  for (const p of due) {
+    const funded = await Investment.count({ where: { projectId: p.id, confirmedByOwner: true, confirmedByInvestor: true } })
+    if (funded) continue
+    await sequelize.transaction((transaction) => moveProject(p, 'unfunded', { transaction }))
+    n += 1
+  }
+  return n
+}
+
+/** Paid plans end after their 30 days (no auto-renewal): back to Basic. */
+export async function expirePlans(now = new Date()) {
+  const users = await User.findAll({ where: { planExpiresAt: { [Op.lte]: now }, subscriptionPlan: ['pro', 'proplus'] } })
+  for (const u of users) {
+    await u.update({ subscriptionPlan: 'basic', planExpiresAt: null })
+    await notify(u.id, 'planExpired')
+    await audit(null, 'plan.expired', 'user', u.id)
+  }
+  return users.length
+}
+
+const JOBS = [purgeIdentityFiles, markUnfunded, expirePlans]
 
 export function startJobs() {
   const run = () => JOBS.forEach((job) => job().catch((err) => console.error(`job ${job.name}:`, err.message)))

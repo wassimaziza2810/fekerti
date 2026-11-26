@@ -11,6 +11,7 @@ import * as social from '../controllers/socialController.js'
 import * as verification from '../controllers/verificationController.js'
 import { identityUpload } from '../middlewares/upload.js'
 import * as room from '../controllers/roomController.js'
+import * as payments from '../controllers/paymentController.js'
 
 const router = Router()
 
@@ -40,7 +41,7 @@ router.post(
 router.post('/auth/login', authLimiter, body('email').trim().isEmail().withMessage('email').normalizeEmail({ gmail_remove_dots: false }), body('password').isString().notEmpty().withMessage('required'), validate, asyncH(auth.login))
 router.get('/auth/me', requireAuth, auth.me)
 
-router.patch('/users/me', requireAuth, ...profileFields, body('subscriptionPlan').optional().isIn(PLANS).withMessage('plan'), body('acceptRules').optional().isBoolean().toBoolean(), validate, asyncH(users.updateMe))
+router.patch('/users/me', requireAuth, ...profileFields, body('acceptRules').optional().isBoolean().toBoolean(), validate, asyncH(users.updateMe))
 router.patch('/users/me/password', requireAuth, body('currentPassword').isString().notEmpty().withMessage('required'), password('newPassword'), validate, asyncH(users.changePassword))
 
 // ---- identity documents, companies (RNE), files ----
@@ -101,6 +102,19 @@ router.post('/notifications/read-all', requireAuth, asyncH(social.readAllNotific
 router.patch('/admin/projects/:id/status', ...adminOnly, pid, body('status').isIn(['in_review', 'approved', 'changes_requested', 'rejected']).withMessage('status'), body('reason').optional().isString().isLength({ max: 1000 }), body('requestedChanges').optional().isArray({ max: 20 }), validate, asyncH(projects.moderate))
 router.get('/admin/reports', ...adminOnly, asyncH(projects.reports))
 router.patch('/admin/reports/:id', ...adminOnly, param('id').isInt(), body('status').isIn(['open', 'dismissed', 'resolved', 'hidden']).withMessage('status'), validate, asyncH(projects.setReportStatus))
+
+// ---- payments (Flouci) and investments ----
+const payLimiter = rateLimit({ windowMs: 60 * 1000, limit: 20, standardHeaders: true, legacyHeaders: false, message: { code: 'TOO_MANY_REQUESTS' } })
+router.get('/pricing', payments.pricing)
+router.post('/payments', requireAuth, requireRole('owner'), payLimiter, body('purpose').isIn(['plan', 'projectFee']).withMessage('purpose'), body('plan').optional().isIn(['pro', 'proplus']), body('projectId').optional().isString().isLength({ max: 24 }), validate, asyncH(payments.create))
+router.get('/payments/mine', requireAuth, asyncH(payments.mine))
+router.get('/payments/:id/verify', requireAuth, payLimiter, param('id').isInt(), validate, asyncH(payments.verifyOne))
+router.post('/payments/:id/mock', requireAuth, param('id').isInt(), body('outcome').isIn(['success', 'cancel']), validate, asyncH(payments.mockComplete))
+router.get('/admin/payments', requireAuth, requireRole('admin'), query('status').optional().isIn(['pending', 'success', 'failed', 'refunded', 'partially_refunded', 'refund_due']), validate, asyncH(payments.adminList))
+router.patch('/admin/payments/:id/refunded', requireAuth, requireRole('admin'), param('id').isInt(), body('note').optional().isString().isLength({ max: 500 }), validate, asyncH(payments.markRefunded))
+router.get('/investments', requireAuth, requireRole('owner', 'investor'), asyncH(payments.myInvestments))
+router.post('/investments', requireAuth, requireRole('investor'), requireVerified, body('projectId').isString().isLength({ min: 1, max: 24 }), body('amount').isInt({ min: 100, max: 100000000 }).toInt(), body('date').isISO8601().withMessage('date'), validate, asyncH(payments.recordInvestment))
+router.patch('/investments/:id/confirm', requireAuth, requireRole('owner'), requireVerified, param('id').isInt(), validate, asyncH(payments.confirmInvestment))
 
 // ---- admin Verification Room ----
 const adminGuard = [requireAuth, requireRole('admin')]

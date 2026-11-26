@@ -63,9 +63,8 @@ export async function launch(req, res) {
     logoKey,
     documents: [{ name: 'Business plan.pdf', size: '—' }],
   })
-  // ponytail: submitted right away; Phase 6 keeps it a draft until the project fee is paid.
-  await moveProject(project, 'submitted', { actor: me })
-  track('project_submitted', me.id, { sector: project.sector, governorate: project.governorate })
+  // Stays a draft until the project fee is paid through Flouci (POST /api/payments, purpose projectFee).
+  await audit(me.id, 'project.draft', 'project', project.id)
   const [view] = await loadProjects(me, { id: project.id })
   res.status(201).json({ project: view })
 }

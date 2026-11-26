@@ -1,25 +1,20 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
-import { userService } from '../../services/userService'
+import { paymentService } from '../../services/paymentService'
 
-/** PlanCards onSelect: save the plan on the real API, refresh the user, explain that payment is coming soon. */
-export function usePlanSelect(onSaved) {
+/** PlanCards onSelect: start the Flouci checkout for Pro / Pro+. The plan changes only after the payment is verified. */
+export function usePlanSelect() {
   const { t } = useTranslation()
-  const { updateUser } = useAuth()
   const toast = useToast()
   const [busy, setBusy] = useState(false)
-  const select = async (subscriptionPlan) => {
+  const select = async (plan) => {
+    if (plan === 'basic') return
     setBusy(true)
     try {
-      const user = await userService.updateMe({ subscriptionPlan })
-      updateUser(user)
-      toast(`${t('owner.plan.saved', { plan: t(`ui.plans.${subscriptionPlan}.name`) })} ${t('owner.plan.paymentSoon')}`, 'success')
-      onSaved?.(user)
+      await paymentService.payPlan(plan) // leaves the page for the checkout
     } catch (err) {
       toast(t(`errors.${err.code || 'SERVER_ERROR'}`), 'error')
-    } finally {
       setBusy(false)
     }
   }

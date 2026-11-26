@@ -191,7 +191,7 @@
     "emptyCta": "Rate projects"
   },
   "invest": {
-    "title": "My investments",
+    "title": "Record an investment",
     "projects": "Projects funded",
     "total": "Total invested",
     "bySector": "Split by sector",
@@ -209,7 +209,15 @@
     },
     "emptyTitle": "No investment yet",
     "emptyText": "Your tickets will show up here with their amount, date and sector.",
-    "emptyCta": "Find a project"
+    "emptyCta": "Find a project",
+    "text": "Did you invest in this project? Enter the amount: the owner then confirms it.",
+    "amount": "Amount (TND)",
+    "date": "Date",
+    "submit": "Record",
+    "sent": "Investment recorded. The owner needs to confirm it.",
+    "amountError": "Enter at least 100 TND.",
+    "confirmed": "Confirmed",
+    "waiting": "Waiting for the owner"
   },
   "room": {
     "title": "Message room",

@@ -75,7 +75,14 @@
     "FILE_TOO_LARGE": "This file is larger than 5 MB.",
     "ALREADY_VERIFIED": "Your identity is already verified.",
     "CONFLICT": "This information already exists.",
-    "REASON_REQUIRED": "Give a reason."
+    "REASON_REQUIRED": "Give a reason.",
+    "ALREADY_PAID": "This fee is already paid.",
+    "PAYMENT_PROVIDER_ERROR": "Flouci is not answering. Try again in a moment.",
+    "INVALID_TRANSITION": "This action is not possible right now.",
+    "INTEREST_NOT_ACCEPTED": "The owner must accept your interest first.",
+    "NOT_VERIFIED": "Verify your identity first.",
+    "INVALID_SIGNATURE": "Invalid signature.",
+    "CONVERSATION_CLOSED": "This conversation is closed."
   },
   "pages": {
     "landing": {

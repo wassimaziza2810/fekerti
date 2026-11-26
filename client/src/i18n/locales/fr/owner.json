@@ -179,7 +179,9 @@
     "lockedTileLink": "Lire la Charte",
     "needed": "{{amount}} recherchés",
     "changes": "Corrections demandées",
-    "fix": "Corriger et renvoyer"
+    "fix": "Corriger et renvoyer",
+    "draftNote": "Brouillon : payez les frais pour envoyer le projet en examen.",
+    "payFee": "Payer les frais"
   },
   "resubmit": {
     "title": "Modifier et renvoyer",
@@ -254,7 +256,7 @@
   },
   "myPlan": {
     "title": "Mon offre",
-    "fee": "Frais de lancement",
+    "fee": "Votre abonnement",
     "feeOriginal": "Prix de base {{amount}}",
     "feeDiscount": "Votre remise −{{value}} %",
     "upgrade": "Améliorer mon offre",
@@ -398,16 +400,17 @@
       "discount": "Remise {{plan}}",
       "total": "Total",
       "pay": "Paiement bientôt disponible",
-      "payNote": "Vous pouvez lancer dès maintenant : les frais seront réglés quand le paiement en ligne ouvrira.",
+      "payNote": "Carte bancaire ou portefeuille Flouci. Paiement sécurisé sur Flouci.",
       "launch": "Lancer le projet",
       "launching": "Lancement…",
       "missing": "Il manque des informations : revenez aux étapes signalées.",
       "idReceived": "Pièce déjà reçue",
-      "company": "Entreprise"
+      "company": "Entreprise",
+      "launchAndPay": "Lancer et payer avec Flouci"
     },
     "success": {
       "title": "Décollage réussi",
-      "text": "{{name}} est en attente de modération. Vous recevrez une notification dès qu'il sera activé.",
+      "text": "{{name}} est enregistré. Direction le paiement Flouci…",
       "cta": "Voir mes projets",
       "home": "Retour au Souk"
     },
@@ -443,6 +446,14 @@
     "rne": "RNE {{rne}}",
     "createdAt": "Lancé le {{date}}",
     "changesTitle": "L'équipe Fekrti demande des corrections",
-    "inReviewNote": "En cours de modération. L'équipe vérifie votre dossier, souvent en moins de 48 h."
+    "inReviewNote": "En cours de modération. L'équipe vérifie votre dossier, souvent en moins de 48 h.",
+    "draftTitle": "Projet en brouillon",
+    "unfundedNote": "Le délai de financement est écoulé sans investissement confirmé. 50 % des frais vous sont remboursés."
+  },
+  "invest": {
+    "title": "Investissements à confirmer",
+    "text": "Confirmez les montants reçus. Le financement compte quand vous et l’investisseur avez confirmé.",
+    "confirm": "Confirmer",
+    "confirmed": "Investissement de {{name}} confirmé."
   }
 }

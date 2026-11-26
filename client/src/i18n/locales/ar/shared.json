@@ -61,7 +61,12 @@
       "verificationChangesRequested": "التثبّت من هويتك لازمو تصليحات.",
       "verificationRejected": "التثبّت من هويتك ترفض. شوف السبب.",
       "ratingApproved": "التقييم متاعك على {{project}} تنشر.",
-      "ratingRejected": "التقييم متاعك على {{project}} ما تنشرش."
+      "ratingRejected": "التقييم متاعك على {{project}} ما تنشرش.",
+      "refundDue": "استرجاع 50% من معلوم {{project}} قيد الإنجاز.",
+      "refundDone": "تمّ استرجاع معلوم {{project}}.",
+      "planExpired": "انتهت صيغتك: رجعت لـBasic.",
+      "investmentRecorded": "{{actor}} سجّل استثمار في {{project}}. أكّدو.",
+      "investmentConfirmed": "{{actor}} أكّد الاستثمار متاعك في {{project}}."
     }
   },
   "settings": {
@@ -95,7 +100,9 @@
       "saved": "ولّيت على عرض {{plan}}.",
       "paymentSoon": "الخلاص أونلاين جاي قريب. للتوّا تبديل العرض بلاش.",
       "investorNote": "حسابات المستثمرين ما فيهاش اشتراك: الرادار داخل في الحساب.",
-      "adminNote": "حسابات الأدمين ما عندهاش عرض."
+      "adminNote": "حسابات الأدمين ما عندهاش عرض.",
+      "until": "الصيغة سارية إلى غاية {{date}}.",
+      "howPaid": "Pro وPro+ يُدفعان شهريًا عبر Flouci (بطاقة أو محفظة). تتغيّر الصيغة بعد تأكيد الدفع."
     },
     "account": {
       "title": "الحساب",
@@ -103,6 +110,13 @@
       "emailHint": "باش تبدّل الإيميل، كلّم فريق فكرتي.",
       "verifyHint": "مازال ما تثبّتش",
       "profile": "شوف البروفيل متاعي"
+    },
+    "payments": {
+      "title": "سجلّ المدفوعات",
+      "date": "التاريخ",
+      "what": "الغرض",
+      "amount": "المبلغ",
+      "status": "الحالة"
     }
   },
   "verification": {

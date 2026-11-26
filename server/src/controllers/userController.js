@@ -6,11 +6,7 @@ const EDITABLE = ['fullName', 'phone', 'governorate', 'preferredLanguage', 'avat
 
 export async function updateMe(req, res) {
   const patch = Object.fromEntries(EDITABLE.filter((k) => k in req.body).map((k) => [k, req.body[k]]))
-  // Plan changes apply immediately; payment is "coming soon" on the client. Owners only.
-  if ('subscriptionPlan' in req.body) {
-    if (req.user.role !== 'owner') throw new ApiError(403, 'FORBIDDEN')
-    patch.subscriptionPlan = req.body.subscriptionPlan
-  }
+  // The plan changes only after a verified Flouci payment (POST /api/payments), never through this route.
   if (req.body.acceptRules === true && !req.user.acceptedRulesAt) patch.acceptedRulesAt = new Date()
   await req.user.update(patch)
   res.json({ user: req.user })

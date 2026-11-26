@@ -2,7 +2,7 @@
 // Users are upserted (real accounts are kept); demo business data is reset on every run.
 import 'dotenv/config'
 import bcrypt from 'bcrypt'
-import { sequelize, User, Project, Company, InvestorProfile, Interest, Conversation, Message, Rating, Like, Report, Notification, Investment } from '../models/index.js'
+import { sequelize, User, Project, Company, InvestorProfile, Interest, Conversation, Message, Rating, Like, Report, Notification, Investment, Payment, RneConflict } from '../models/index.js'
 import { PROJECTS } from './data/projects.js'
 import { INVESTORS } from './data/investors.js'
 import { FEEDBACK, INTERESTS, CONVERSATIONS, REPORTS } from './data/activity.js'
@@ -53,9 +53,10 @@ for (const i of INVESTORS) {
 const inv = (id) => investorUser[id]
 const nameOfInvestor = (id) => users[INVESTORS.find((i) => i.id === id).email].fullName
 
-// 2. Reset demo business data (users, profiles, payments and the audit log are kept).
+// 2. Reset demo business data (dev only: never run the seed on a production database with real payments).
+//    Users, investor profiles and the append-only audit log are kept.
 await sequelize.query('SET FOREIGN_KEY_CHECKS = 0')
-for (const M of [Message, Conversation, Interest, Rating, Like, Report, Notification, Investment, Company, Project]) await M.destroy({ where: {}, truncate: true })
+for (const M of [Message, Conversation, Interest, Rating, Like, Report, Notification, Investment, Payment, RneConflict, Company, Project]) await M.destroy({ where: {}, truncate: true })
 await sequelize.query('SET FOREIGN_KEY_CHECKS = 1')
 
 // 3. Projects. Ratings that come with a written comment become Rating rows; the rest stay as a historical histogram.

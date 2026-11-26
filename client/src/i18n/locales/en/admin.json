@@ -359,5 +359,16 @@
       "refund_due": "Refund due",
       "refund_done": "Refund done"
     }
+  },
+  "payments": {
+    "title": "Payments",
+    "intro": "Flouci payments, and 50% refunds to settle by hand (Flouci only refunds in full).",
+    "filter": "Filter by status",
+    "all": "All",
+    "emptyTitle": "Nothing here",
+    "emptyText": "No payment with this status.",
+    "note": "Note (transfer, date…)",
+    "markRefunded": "Mark as refunded",
+    "refunded": "Refund recorded."
   }
 }

@@ -3,6 +3,7 @@
 import { ApiError } from '../middlewares/index.js'
 import { Verification, IdentityDocument } from '../models/index.js'
 import { audit, notify, track } from './record.js'
+import { createRefundDue } from './refunds.js'
 
 const DAY = 86400000
 const days = (name, fallback) => Number(process.env[name]) || fallback
@@ -45,6 +46,8 @@ export async function moveProject(project, to, { actor = null, note = '', reques
   await audit(actor?.id, `project.${to}`, 'project', project.id, { from, ...(note && { note }), ...(requestedChanges && { requestedChanges }) }, { transaction })
   await notify(project.ownerId, PROJECT_NOTE[to], { projectId: project.id, meta: requestedChanges ? { fields: requestedChanges } : null }, { transaction })
   if (to === 'approved') track('project_approved', project.ownerId, { sector: project.sector })
+  // Rejected or unfunded: 50% of the paid project fee comes back (refund_due row, settled by the admin).
+  if (to === 'rejected' || to === 'unfunded') await createRefundDue(project, to, { transaction })
   return project
 }
 

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { LayoutGroup, motion } from 'framer-motion'
 import {
   IdCard, ScrollText, FolderKanban, Trophy, Star, HandHeart, MessagesSquare, Gem,
-  ShieldCheck, UserRound, FileCheck2, Lock, Handshake, Scale, Flag, CheckCircle2, Rocket, RotateCcw, Check, ArrowUpCircle, MessageCircle, PenLine } from 'lucide-react'
+  ShieldCheck, UserRound, FileCheck2, Lock, Handshake, Scale, Flag, CheckCircle2, Rocket, RotateCcw, Check, ArrowUpCircle, MessageCircle, PenLine, CreditCard } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
 import { useAsync, Skeleton, EmptyState, Modal, ProgressBar, StarRating } from '../../components/ui'
@@ -22,7 +22,8 @@ import { projectService, statusGroup } from '../../services/projectService'
 import { ratingService } from '../../services/ratingService'
 import { interestService } from '../../services/interestService'
 import { userService } from '../../services/userService'
-import { planById, launchFee, launchBaseFee } from '../../services/planService'
+import { planById, PLAN_PRICES_TND, FEE_MIN_TND } from '../../services/planService'
+import { paymentService } from '../../services/paymentService'
 import { formatTND, formatCompactTND, formatDate, timeAgo, pick } from '../../services/format'
 
 const SECTIONS = [
@@ -141,6 +142,15 @@ function Board({ projects, loading, onResubmit }) {
                           </div>
                         </Link>
                         {p.status !== statusGroup(p.status) && <StatusPill status={p.status} className="mt-2" />}
+                        {p.status === 'draft' && (
+                          <div className="mt-3 rounded-lg bg-sand-50 p-2.5 text-sm ring-1 ring-sand-200">
+                            <p className="text-ink-700">{t('owner.board.draftNote')}</p>
+                            <button type="button" onClick={() => paymentService.payProjectFee(p.id).catch(() => {})} className="btn-owner mt-2 min-h-[40px] w-full px-3">
+                              <CreditCard className="h-4 w-4" aria-hidden />
+                              {t('owner.board.payFee')}
+                            </button>
+                          </div>
+                        )}
                         {p.status === 'changes_requested' && (
                           <div className="mt-3 rounded-lg bg-gold-50 p-2.5 text-sm ring-1 ring-gold-200">
                             <p className="font-medium text-sand-900">{t('owner.board.changes')}</p>
@@ -392,7 +402,7 @@ function MyPlan() {
   const benefits = [
     t('ui.plans.features.discount', { value: plan.discount }),
     t('ui.plans.features.ranking', { value: plan.topRank }),
-    ...['newsletter', 'verified', 'noAds', 'offers'].filter((k) => plan[k]).map((k) => t(`ui.plans.features.${k}`)),
+    ...['newsletter', 'priorityReview', 'noAds', 'offers'].filter((k) => plan[k]).map((k) => t(`ui.plans.features.${k}`)),
   ]
   return (
     <Card id="offre" icon={Gem} title={t('owner.myPlan.title')} className="lg:col-span-12">
@@ -409,10 +419,11 @@ function MyPlan() {
         <div className="rounded-2xl bg-sand-50 p-4">
           <p className="text-sm text-ink-600">{t('owner.myPlan.fee')}</p>
           <p className="mt-1 flex flex-wrap items-baseline gap-x-3">
-            <span className="text-3xl font-bold tabular-nums text-navy-900">{formatTND(launchFee(planId))}</span>
-            <s className="text-sm tabular-nums text-ink-500">{t('owner.myPlan.feeOriginal', { amount: formatTND(launchBaseFee(planId)) })}</s>
+            <span className="text-3xl font-bold tabular-nums text-navy-900">{PLAN_PRICES_TND[planId] ? t('ui.plans.perMonth', { amount: formatTND(PLAN_PRICES_TND[planId]) }) : t('ui.plans.free')}</span>
           </p>
           <p className="mt-1 text-sm font-medium text-emerald-700">{t('owner.myPlan.feeDiscount', { value: plan.discount })}</p>
+          <p className="mt-1 text-xs text-ink-600">{t('ui.fee.rule', { min: formatTND(FEE_MIN_TND) })}</p>
+          {user.planExpiresAt && planId !== 'basic' && <p className="mt-1 text-xs text-ink-600">{t('shared.settings.plan.until', { date: new Date(user.planExpiresAt).toLocaleDateString() })}</p>}
         </div>
         {planId === 'proplus' ? (
           <p className="text-sm text-ink-600">{t('owner.myPlan.top')}</p>

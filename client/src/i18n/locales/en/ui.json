@@ -33,7 +33,10 @@
       "noAds": "No ads",
       "offers": "Special offers",
       "priorityReview": "Priority review of your files"
-    }
+    },
+    "free": "Free",
+    "month": "/ month",
+    "perMonth": "{{amount}} / month"
   },
   "contact": {
     "title": "Need a hand?",
@@ -63,5 +66,45 @@
     "launched": "Launched",
     "growth": "Growth"
   },
-  "rank": "Rank"
+  "rank": "Rank",
+  "fee": {
+    "amount": "Amount asked",
+    "rate": "Fee 0.01% (minimum {{min}})",
+    "minApplied": "0.01% = {{byRate}}: the minimum applies.",
+    "discount": "{{plan}} discount (−{{value}}%)",
+    "total": "To pay",
+    "rule": "Project fee: 0.01% of the amount asked, with a minimum of {{min}}, minus your plan discount. Paid once, when you submit.",
+    "refundRule": "If no investor funds the project within {{days}} days of publication, or if it is rejected, 50% of the fee is refunded."
+  },
+  "payment": {
+    "title": "Payment",
+    "verifying": "Checking your payment with Flouci…",
+    "successTitle": "Payment confirmed",
+    "planActive": "You are now on {{plan}} for 30 days.",
+    "feePaid": "The fee is paid: your project goes to review.",
+    "continue": "Continue",
+    "failedTitle": "Payment not completed",
+    "failedText": "The payment was cancelled or declined. Fekrti charged nothing.",
+    "pendingTitle": "Payment pending",
+    "pendingText": "Flouci has not confirmed the payment yet. Come back in a few minutes.",
+    "tryAgain": "Try again",
+    "back": "Back home",
+    "mockTitle": "Test payment",
+    "mockBanner": "Test mode: no real money is charged.",
+    "mockPay": "Pay (test)",
+    "mockCancel": "Cancel",
+    "purpose": {
+      "plan": "{{plan}} plan",
+      "projectFee": "Project fee {{project}}",
+      "refund": "50% refund {{project}}"
+    },
+    "status": {
+      "pending": "Pending",
+      "success": "Paid",
+      "failed": "Failed",
+      "refunded": "Refunded",
+      "partially_refunded": "50% refunded",
+      "refund_due": "Refund in progress"
+    }
+  }
 }

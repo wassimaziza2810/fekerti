@@ -14,7 +14,8 @@ import { governorateLabel, sectorLabel, useDocumentTitle } from '../../component
 import { projectService, referenceData } from '../../services/projectService'
 import { verificationService } from '../../services/verificationService'
 import FileDrop, { readImage } from '../../components/FileDrop'
-import { planById, launchFee, launchBaseFee } from '../../services/planService'
+import FeeReceipt from '../../components/FeeReceipt'
+import { paymentService } from '../../services/paymentService'
 import { formatTND, pick } from '../../services/format'
 
 const STEPS = [1, 2, 3, 4, 5]
@@ -239,6 +240,8 @@ export default function LaunchPad() {
       projectService.clearDraft()
       setLaunched(project)
       if (!reduce) confetti({ particleCount: 160, spread: 80, origin: { y: 0.55 }, colors: CONFETTI, disableForReducedMotion: true })
+      // 3. The project waits as a draft until the fee is paid: straight to the Flouci checkout.
+      await paymentService.payProjectFee(project.id)
     } catch (err) {
       if (err.code === 'RNE_TAKEN') {
         setRneState('taken')
@@ -548,7 +551,6 @@ export default function LaunchPad() {
     ),
   }
 
-  const discount = planById(plan).discount
   const summary = [
     [1, idDone ? [[t('owner.launch.identity.type'), t('owner.launch.review.idReceived')]] : [[t('owner.launch.identity.type'), draft.idType === 'cin' ? t('owner.launch.review.idCin') : t('owner.launch.review.idPassport')], [t('owner.launch.identity.number'), <span key="num" dir="ltr" className="tabular-nums">{draft.documentNumber}</span>], [t('owner.launch.identity.nameOnId'), draft.fullNameOnId]]],
     [2, [[t('owner.launch.company.rne'), <span key="rne" dir="ltr" className="tabular-nums">{draft.rne}</span>], [t('owner.launch.company.legalName'), draft.legalName], [t('owner.launch.company.legalForm'), draft.legalForm && t(`owner.launch.company.forms.${draft.legalForm}`)], [t('owner.launch.company.matricule'), draft.matriculeFiscal && <span key="mf" dir="ltr">{draft.matriculeFiscal}</span>], [t('owner.launch.company.manager'), draft.managerName], [t('owner.launch.company.logo'), draft.logoDataUrl ? <ProjectLogo key="logo" project={previewProject} size="xs" /> : '—']]],
@@ -581,16 +583,8 @@ export default function LaunchPad() {
 
       <section aria-labelledby="rv-fee" className="rounded-2xl bg-navy-900 p-5 text-white on-dark">
         <h3 id="rv-fee" className="text-base text-white">{t('owner.launch.review.fee')}</h3>
-        <dl className="mt-3 space-y-1.5 text-sm">
-          <div className="flex justify-between gap-3"><dt className="text-navy-200">{t('owner.launch.review.base')}</dt><dd className="tabular-nums text-navy-200 line-through">{formatTND(launchBaseFee(plan))}</dd></div>
-          <div className="flex justify-between gap-3"><dt className="text-navy-200">{t('owner.launch.review.discount', { plan: t(`ui.plans.${plan}.name`) })}</dt><dd className="tabular-nums text-emerald-300">−{discount}%</dd></div>
-          <div className="flex justify-between gap-3 border-t border-navy-700 pt-2 text-base font-semibold"><dt>{t('owner.launch.review.total')}</dt><dd className="text-2xl tabular-nums text-gold-300">{formatTND(launchFee(plan))}</dd></div>
-        </dl>
-        <button type="button" disabled className="btn mt-4 w-full bg-white/10 text-white">
-          <CreditCard className="h-4 w-4" aria-hidden />
-          {t('owner.launch.review.pay')}
-        </button>
-        <p className="mt-2 flex items-start gap-2 text-xs text-navy-200"><Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />{t('owner.launch.review.payNote')}</p>
+        <div className="mt-3"><FeeReceipt amount={draft.amountNeeded} plan={plan} dark /></div>
+        <p className="mt-3 flex items-start gap-2 text-xs text-navy-200"><CreditCard className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />{t('owner.launch.review.payNote')}</p>
       </section>
     </div>
   )
@@ -665,7 +659,7 @@ export default function LaunchPad() {
                     ) : (
                       <button type="button" onClick={launch} disabled={!allValid || launching} aria-describedby={!allValid ? 'lp-next-hint' : undefined} className="btn-owner h-14 px-8 text-base">
                         <Rocket className="h-5 w-5" aria-hidden />
-                        {launching ? t('owner.launch.review.launching') : t('owner.launch.review.launch')}
+                        {launching ? t('owner.launch.review.launching') : t('owner.launch.review.launchAndPay')}
                       </button>
                     )}
                     {(step < 5 ? blocked : !allValid) && (

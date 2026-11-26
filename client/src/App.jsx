@@ -38,6 +38,9 @@ const AdminProject = lazy(() => import('./pages/admin/AdminProject'))
 const AdminReports = lazy(() => import('./pages/admin/AdminReports'))
 const VerificationRoom = lazy(() => import('./pages/admin/VerificationRoom'))
 const VerificationCase = lazy(() => import('./pages/admin/VerificationCase'))
+const AdminPayments = lazy(() => import('./pages/admin/AdminPayments'))
+const PaymentReturn = lazy(() => import('./pages/payments/PaymentReturn'))
+const MockCheckout = lazy(() => import('./pages/payments/MockCheckout'))
 
 const Loading = () => (
   <div className="container-page space-y-4 py-16" aria-busy="true">
@@ -93,6 +96,8 @@ export default function App() {
                   <Route path="/notifications" element={<Notifications />} />
                   <Route path="/settings" element={<Settings />} />
                   <Route path="/settings/verification" element={<Verification />} />
+                  <Route path="/payments/return" element={<PaymentReturn />} />
+                  <Route path="/payments/mock-checkout" element={<MockCheckout />} />
                   <Route element={<ProtectedRoute roles={['admin']} />}>
                     <Route path="/admin" element={<AdminOverview />} />
                     <Route path="/admin/users" element={<AdminUsers />} />
@@ -102,6 +107,7 @@ export default function App() {
                     <Route path="/admin/reports" element={<AdminReports />} />
                     <Route path="/admin/verifications" element={<VerificationRoom />} />
                     <Route path="/admin/verifications/:kind/:id" element={<VerificationCase />} />
+                    <Route path="/admin/payments" element={<AdminPayments />} />
                   </Route>
                 </Route>
               </Route>
