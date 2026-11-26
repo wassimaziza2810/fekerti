@@ -1,0 +1,222 @@
+{
+  "optional": "(optional)",
+  "cancel": "Cancel",
+  "hero": {
+    "kicker": "The Radar",
+    "title": "Spot the Tunisian projects worth your capital",
+    "text": "Fekrti ranks active projects by investor ratings, traction and freshness. Filter, rate and reach founders directly.",
+    "searchLabel": "Search for a project",
+    "searchPlaceholder": "Project name, founder or keyword",
+    "searchHint": "Results update as you type.",
+    "clearSearch": "Clear search"
+  },
+  "filters": {
+    "title": "Filters",
+    "open": "Filters",
+    "sector": "Sector",
+    "allSectors": "All sectors",
+    "place": "Governorate",
+    "allPlaces": "All of Tunisia",
+    "clear": "Clear filters",
+    "none": "Overall ranking",
+    "loading": "Searching…",
+    "results_one": "{{count}} project found",
+    "results_other": "{{count}} projects found",
+    "show_one": "Show {{count}} project",
+    "show_other": "Show {{count}} projects"
+  },
+  "results": {
+    "title": "Results",
+    "emptyTitle": "No project matches",
+    "emptyText": "Try another sector, another governorate or a shorter keyword."
+  },
+  "top": {
+    "title": "Fekrti's Top 10",
+    "text": "A live ranking: ratings, likes and freshness.",
+    "podium": "Top three podium",
+    "rest": "Next ranks",
+    "more": "Show more ({{from}}–{{to}})",
+    "end": "End of the ranking",
+    "less": "Back to the Top 10",
+    "emptyTitle": "No active project yet",
+    "emptyText": "The first approved projects will show up here."
+  },
+  "card": {
+    "of": "of {{amount}}",
+    "fundedPct": "{{pct}}% funded",
+    "avg_one": "({{count}} rating)",
+    "avg_other": "({{count}} ratings)",
+    "yours_one": "Your rating: {{count}}",
+    "yours_other": "Your rating: {{count}}",
+    "rateLabel": "Rate {{name}}",
+    "open": "Open {{name}}",
+    "details": "See the full profile"
+  },
+  "interest": {
+    "cta": "Express interest",
+    "title": "Your interest in {{name}}",
+    "text": "The founder receives your profile. If they accept, you get the documents and the message room.",
+    "messageLabel": "A note for the founder",
+    "placeholder": "E.g. I'd like to understand your roll-out plan in Sfax.",
+    "submit": "Send my interest",
+    "sending": "Sending…",
+    "sent": "Interest sent to {{name}}. You'll be notified when they reply.",
+    "status": {
+      "pending": "Interest sent",
+      "accepted": "Interest accepted",
+      "declined": "Interest declined"
+    }
+  },
+  "favorites": {
+    "title": "My favorites",
+    "text": "Projects you liked or rated.",
+    "liked": "Liked",
+    "rated": "Rated",
+    "empty": {
+      "cta": "Browse the Top",
+      "liked": {
+        "title": "No liked project yet",
+        "text": "Tap a project's heart to keep it here."
+      },
+      "rated": {
+        "title": "No rated project yet",
+        "text": "Give 1 to 5 stars: your rating also helps rank projects."
+      }
+    }
+  },
+  "contact": {
+    "title": "A question about a project?",
+    "text": "Our team answers Monday to Saturday, 9am–6pm, on the channel you prefer."
+  },
+  "project": {
+    "back": "Back to the Radar",
+    "pitch": "The pitch",
+    "problem": "The problem",
+    "solution": "The solution",
+    "useOfFunds": "Use of funds",
+    "team": "The team",
+    "funding": "Funding",
+    "raised": "Raised",
+    "needed": "Target",
+    "investorsLabel": "Investors",
+    "investors_one": "{{count}} investor",
+    "investors_other": "{{count}} investors",
+    "rne": "RNE {{id}}",
+    "notFoundTitle": "Project not found",
+    "notFoundText": "This project doesn't exist or is no longer visible on the Radar."
+  },
+  "ratings": {
+    "title": "Investor ratings",
+    "stars_one": "{{count}} ★",
+    "stars_other": "{{count}} ★",
+    "rateIt": "Rate this project",
+    "change": "Change your rating"
+  },
+  "docs": {
+    "title": "Documents",
+    "none": "The founder hasn't added any document yet.",
+    "unlocked": "The founder accepted your interest: the documents are open.",
+    "locked_one": "{{count}} locked document",
+    "locked_other": "{{count}} locked documents",
+    "lockedHint": {
+      "none": "Express your interest. The documents open as soon as the founder accepts it.",
+      "pending": "Your interest is pending. The documents open if the founder accepts it.",
+      "declined": "The founder declined your interest for now.",
+      "accepted": ""
+    },
+    "download": "Download {{name}}",
+    "soon": "File storage is coming soon."
+  },
+  "report": {
+    "cta": "Report",
+    "title": "Report {{name}}",
+    "reasonLabel": "What's wrong?",
+    "reasonError": "Choose a reason.",
+    "reasons": {
+      "misleading": { "label": "Misleading information", "hint": "Wrong figures, team or traction." },
+      "duplicate": { "label": "Duplicate", "hint": "The same project is posted more than once." },
+      "inappropriate": { "label": "Inappropriate content", "hint": "Offensive or off-topic text or image." },
+      "fraud": { "label": "Suspected fraud", "hint": "The project looks fake or dishonest." }
+    },
+    "detailsLabel": "Details",
+    "detailsPlaceholder": "Describe what you noticed.",
+    "detailsError": "Add at least 10 characters to help moderators.",
+    "submit": "Send report",
+    "sending": "Sending…",
+    "sent": "Report sent. The moderation team will review it."
+  },
+  "portfolio": {
+    "title": "My portfolio",
+    "text": "{{name}}, here are your investments, your favorites and your conversations with founders."
+  },
+  "info": {
+    "title": "Personal information",
+    "fullName": "Full name",
+    "phone": "Phone",
+    "governorate": "Governorate",
+    "noGovernorate": "Not specified",
+    "language": "Preferred language",
+    "save": "Save",
+    "saving": "Saving…",
+    "reset": "Discard changes",
+    "saved": "Information saved."
+  },
+  "rules": {
+    "required": "This field is required.",
+    "fullNameLength": "Between 2 and 80 characters.",
+    "phoneFormat": "Invalid number. Example: +216 20 123 456.",
+    "email": "Invalid email address.",
+    "governorate": "Choose a governorate from the list.",
+    "passwordLength": "Between 8 and 72 characters.",
+    "passwordDigit": "Add at least one digit.",
+    "role": "Invalid role."
+  },
+  "top5": {
+    "title": "My top 5",
+    "text": "The projects you rated highest.",
+    "emptyTitle": "No ranking yet",
+    "emptyText": "Rate projects on the Radar: your 5 favorites will show up here.",
+    "emptyCta": "Rate projects"
+  },
+  "invest": {
+    "title": "My investments",
+    "projects": "Projects funded",
+    "total": "Total invested",
+    "bySector": "Split by sector",
+    "legend": "Amount invested per sector",
+    "colSector": "Sector",
+    "colShare": "Share",
+    "colAmount": "Amount",
+    "other": "Other",
+    "donutSummary_one": "{{total}} invested in {{count}} sector: {{list}}.",
+    "donutSummary_other": "{{total}} invested across {{count}} sectors. {{lead}} leads with {{pct}}%. Breakdown: {{list}}.",
+    "on": "Invested on {{date}}",
+    "status": {
+      "funded": "Funded",
+      "raising": "Raising"
+    },
+    "emptyTitle": "No investment yet",
+    "emptyText": "Your tickets will show up here with their amount, date and sector.",
+    "emptyCta": "Find a project"
+  },
+  "room": {
+    "title": "Message room",
+    "open": "Room open",
+    "list": "Conversations with founders",
+    "pick": "Pick a conversation.",
+    "empty": "No message yet",
+    "first": "Write the first message to this founder.",
+    "thread": "Conversation with {{name}}",
+    "write": "Write a message",
+    "send": "Send",
+    "missing": "This conversation is no longer available.",
+    "unread_one": "{{count}} unread message",
+    "unread_other": "{{count}} unread messages",
+    "lockedTitle": "The room is still closed",
+    "lockedText": "It opens as soon as a founder accepts your interest. You can then talk to them directly here.",
+    "lockedCta": "Express interest in a project"
+  },
+  "toast": {
+    "error": "That didn't go through. Try again."
+  }
+}

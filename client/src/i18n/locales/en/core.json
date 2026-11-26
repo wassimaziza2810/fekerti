@@ -1,0 +1,209 @@
+{
+  "common": {
+    "login": "Log in",
+    "signup": "Create account",
+    "logout": "Log out",
+    "mySpace": "My space",
+    "goToMySpace": "Go to my space",
+    "backHome": "Back to home",
+    "menu": "Open menu",
+    "close": "Close",
+    "mainNav": "Main navigation",
+    "mobileNav": "Quick navigation",
+    "accountMenu": "Account menu",
+    "skipToContent": "Skip to content",
+    "comingSoon": "Coming soon"
+  },
+  "lang": {
+    "label": "Language",
+    "fr": "Français",
+    "en": "English",
+    "ar": "العربية"
+  },
+  "nav": {
+    "explore": "Explore",
+    "howItWorks": "How it works",
+    "pricing": "Plans",
+    "legalisation": "RNE guide",
+    "home": "Home",
+    "atelier": "Atelier",
+    "launch": "Launch",
+    "messages": "Messages",
+    "profile": "Profile",
+    "radar": "Radar",
+    "search": "Search",
+    "favorites": "Favorites",
+    "portfolio": "Portfolio",
+    "notifications": "Notifications",
+    "settings": "Settings",
+    "verification": "Identity verification",
+    "overview": "Overview",
+    "users": "Users",
+    "projects": "Projects",
+    "reports": "Reports"
+  },
+  "footer": {
+    "blurb": "Fekrti connects Tunisian project owners with investors looking for reliable ideas.",
+    "platform": "Platform",
+    "legal": "Legal",
+    "join": "Join",
+    "terms": "Terms of use",
+    "privacy": "Privacy",
+    "risk": "Risk warning",
+    "asOwner": "I have a project",
+    "asInvestor": "I invest",
+    "rights": "All rights reserved."
+  },
+  "errors": {
+    "EMAIL_TAKEN": "This email already has an account. Log in or use another address.",
+    "INVALID_CREDENTIALS": "Wrong email or password.",
+    "VALIDATION_ERROR": "Some fields need fixing.",
+    "UNAUTHORIZED": "Log in to continue.",
+    "FORBIDDEN": "Your account can't do this.",
+    "TOKEN_EXPIRED": "Your session expired. Log in again.",
+    "INVALID_TOKEN": "Your session is no longer valid. Log in again.",
+    "NOT_FOUND": "Not found.",
+    "TOO_MANY_REQUESTS": "Too many attempts. Try again in a few minutes.",
+    "NETWORK_ERROR": "The server isn't responding. Check your connection.",
+    "SERVER_ERROR": "Something went wrong on the server. Try again.",
+    "WRONG_PASSWORD": "Your current password is wrong."
+  },
+  "pages": {
+    "landing": {
+      "title": "Your idea deserves funding",
+      "desc": "Fekrti connects Tunisian project owners with investors."
+    },
+    "explore": {
+      "title": "Explore projects",
+      "desc": "A preview of projects raising funds."
+    },
+    "projectPreview": {
+      "title": "Project preview",
+      "desc": "Full details are for members."
+    },
+    "howItWorks": {
+      "title": "How it works",
+      "desc": "From idea to investor meeting, in a few steps."
+    },
+    "pricing": {
+      "title": "Plans",
+      "desc": "Basic, Pro and Pro+: choose your visibility."
+    },
+    "legalisation": {
+      "title": "RNE guide",
+      "desc": "Understand the National Business Register."
+    },
+    "terms": {
+      "title": "Terms of use",
+      "desc": "The rules for using Fekrti."
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "desc": "How we protect your data."
+    },
+    "risk": {
+      "title": "Risk warning",
+      "desc": "Investing carries a risk of capital loss."
+    },
+    "signupRole": {
+      "title": "Create an account",
+      "desc": "Do you have a project, or do you invest?"
+    },
+    "signupOwner": {
+      "title": "Project owner sign-up",
+      "desc": "Present your idea to investors."
+    },
+    "signupInvestor": {
+      "title": "Investor sign-up",
+      "desc": "Find reliable projects in Tunisia."
+    },
+    "login": {
+      "title": "Log in",
+      "desc": "Good to see you again."
+    },
+    "forgotPassword": {
+      "title": "Forgot password",
+      "desc": "Get back into your account."
+    },
+    "forbidden": {
+      "title": "Access denied",
+      "desc": "This page isn't available for your account type."
+    },
+    "notFound": {
+      "title": "Page not found",
+      "desc": "The link may be wrong, or the page has moved."
+    },
+    "ownerHome": {
+      "title": "The Idea Souk",
+      "desc": "Your project owner home."
+    },
+    "atelier": {
+      "title": "The Atelier",
+      "desc": "Your passport, projects and conversations."
+    },
+    "launch": {
+      "title": "Launch pad",
+      "desc": "Launch your project in 5 steps."
+    },
+    "ownerProject": {
+      "title": "My project",
+      "desc": "Your project in detail."
+    },
+    "investorHome": {
+      "title": "The Radar",
+      "desc": "Today's best projects."
+    },
+    "investorProject": {
+      "title": "Project sheet",
+      "desc": "Everything you need to decide."
+    },
+    "portfolio": {
+      "title": "My portfolio",
+      "desc": "Your investments and conversations."
+    },
+    "messages": {
+      "title": "Messages",
+      "desc": "Your conversations."
+    },
+    "conversation": {
+      "title": "Conversation",
+      "desc": "Chat with a member."
+    },
+    "notifications": {
+      "title": "Notifications",
+      "desc": "What happened recently."
+    },
+    "settings": {
+      "title": "Settings",
+      "desc": "Language, password and plan."
+    },
+    "verification": {
+      "title": "Identity verification",
+      "desc": "Your account's verification status."
+    },
+    "adminOverview": {
+      "title": "Admin",
+      "desc": "Stats and today's tasks."
+    },
+    "adminUsers": {
+      "title": "Users",
+      "desc": "List and verify accounts."
+    },
+    "adminUser": {
+      "title": "User details",
+      "desc": "One account in detail."
+    },
+    "adminProjects": {
+      "title": "Moderation queue",
+      "desc": "Projects to review."
+    },
+    "adminProject": {
+      "title": "Project review",
+      "desc": "Approve, or reject with a reason."
+    },
+    "adminReports": {
+      "title": "Reports",
+      "desc": "Handle reports."
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "like": "Like",
+  "unlike": "Unlike",
+  "rateIt": "Rate this project",
+  "starN_one": "{{count}} star",
+  "starN_other": "{{count}} stars",
+  "starsValue": "Rated {{value}} out of 5",
+  "verified": "Verified account",
+  "plans": {
+    "popular": "Most popular",
+    "current": "Current plan",
+    "upgrade": "Upgrade to this plan",
+    "included": "Included in your plan",
+    "choose": "Choose this plan",
+    "onLaunch": "off the launch fee",
+    "notIncluded": "not included",
+    "basic": {
+      "name": "Basic",
+      "pitch": "Publish your first idea and test the interest."
+    },
+    "pro": {
+      "name": "Pro",
+      "pitch": "Rank higher and build trust."
+    },
+    "proplus": {
+      "name": "Pro+",
+      "pitch": "Aim for the Top 10 with exclusive offers."
+    },
+    "features": {
+      "discount": "{{value}}% off the launch fee",
+      "ranking": "Can appear up to the Top {{value}}",
+      "newsletter": "Email newsletter",
+      "verified": "Verified badge",
+      "noAds": "No ads",
+      "offers": "Special offers"
+    }
+  },
+  "contact": {
+    "title": "Need a hand?",
+    "text": "Our team answers Monday to Saturday, 9am–6pm.",
+    "help": "Help and contact",
+    "whatsapp": "WhatsApp",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "linkedin": "LinkedIn",
+    "email": "Email",
+    "phone": "Phone"
+  },
+  "status": {
+    "pending": "Pending",
+    "active": "Activated",
+    "rejected": "Rejected"
+  },
+  "stage": {
+    "idea": "Idea",
+    "prototype": "Prototype",
+    "launched": "Launched",
+    "growth": "Growth"
+  },
+  "rank": "Rank"
+}

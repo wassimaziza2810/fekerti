@@ -1,0 +1,110 @@
+import { lazy, Suspense } from 'react'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { ToastProvider } from './context/ToastContext'
+import { AuthProvider } from './context/AuthContext'
+import { GuestRoute, ProtectedRoute } from './components/RouteGuards'
+import PublicLayout from './layouts/PublicLayout'
+import AppLayout from './layouts/AppLayout'
+import StatusPage from './pages/public/StatusPage'
+
+// One lazy chunk per page keeps the first load small.
+const Landing = lazy(() => import('./pages/public/Landing'))
+const Explore = lazy(() => import('./pages/public/Explore'))
+const ProjectPreview = lazy(() => import('./pages/public/ProjectPreview'))
+const HowItWorks = lazy(() => import('./pages/public/HowItWorks'))
+const Pricing = lazy(() => import('./pages/public/Pricing'))
+const Legalisation = lazy(() => import('./pages/public/Legalisation'))
+const LegalPage = lazy(() => import('./pages/public/LegalPage'))
+const SignupRole = lazy(() => import('./pages/auth/SignupRole'))
+const SignupForm = lazy(() => import('./pages/auth/SignupForm'))
+const Login = lazy(() => import('./pages/auth/Login'))
+const ForgotPassword = lazy(() => import('./pages/auth/ForgotPassword'))
+const OwnerHome = lazy(() => import('./pages/owner/OwnerHome'))
+const Atelier = lazy(() => import('./pages/owner/Atelier'))
+const LaunchPad = lazy(() => import('./pages/owner/LaunchPad'))
+const OwnerProject = lazy(() => import('./pages/owner/OwnerProject'))
+const InvestorHome = lazy(() => import('./pages/investor/InvestorHome'))
+const InvestorProject = lazy(() => import('./pages/investor/InvestorProject'))
+const Portfolio = lazy(() => import('./pages/investor/Portfolio'))
+const Messages = lazy(() => import('./pages/shared/Messages'))
+const Notifications = lazy(() => import('./pages/shared/Notifications'))
+const Settings = lazy(() => import('./pages/shared/Settings'))
+const Verification = lazy(() => import('./pages/shared/Verification'))
+const AdminOverview = lazy(() => import('./pages/admin/AdminOverview'))
+const AdminUsers = lazy(() => import('./pages/admin/AdminUsers'))
+const AdminUser = lazy(() => import('./pages/admin/AdminUser'))
+const AdminProjects = lazy(() => import('./pages/admin/AdminProjects'))
+const AdminProject = lazy(() => import('./pages/admin/AdminProject'))
+const AdminReports = lazy(() => import('./pages/admin/AdminReports'))
+
+const Loading = () => (
+  <div className="container-page space-y-4 py-16" aria-busy="true">
+    <div className="skeleton h-9 w-1/2 max-w-sm" />
+    <div className="skeleton h-4 w-2/3" />
+    <div className="skeleton h-40 w-full rounded-2xl" />
+  </div>
+)
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <ToastProvider>
+        <AuthProvider>
+          <Suspense fallback={<Loading />}>
+            <Routes>
+              <Route element={<PublicLayout />}>
+                <Route path="/" element={<Landing />} />
+                <Route path="/explore" element={<Explore />} />
+                <Route path="/projects/:id" element={<ProjectPreview />} />
+                <Route path="/how-it-works" element={<HowItWorks />} />
+                <Route path="/pricing" element={<Pricing />} />
+                <Route path="/legalisation" element={<Legalisation />} />
+                <Route path="/legal/terms" element={<LegalPage doc="terms" />} />
+                <Route path="/legal/privacy" element={<LegalPage doc="privacy" />} />
+                <Route path="/legal/risk" element={<LegalPage doc="risk" />} />
+                <Route element={<GuestRoute />}>
+                  <Route path="/signup" element={<SignupRole />} />
+                  <Route path="/signup/owner" element={<SignupForm role="owner" key="owner" />} />
+                  <Route path="/signup/investor" element={<SignupForm role="investor" key="investor" />} />
+                  <Route path="/login" element={<Login />} />
+                  <Route path="/forgot-password" element={<ForgotPassword />} />
+                </Route>
+                <Route path="/403" element={<StatusPage code={403} />} />
+                <Route path="*" element={<StatusPage code={404} />} />
+              </Route>
+
+              <Route element={<ProtectedRoute />}>
+                <Route element={<AppLayout />}>
+                  <Route element={<ProtectedRoute roles={['owner']} />}>
+                    <Route path="/owner" element={<OwnerHome />} />
+                    <Route path="/owner/profile" element={<Atelier />} />
+                    <Route path="/owner/launch" element={<LaunchPad />} />
+                    <Route path="/owner/projects/:id" element={<OwnerProject />} />
+                  </Route>
+                  <Route element={<ProtectedRoute roles={['investor']} />}>
+                    <Route path="/investor" element={<InvestorHome />} />
+                    <Route path="/investor/projects/:id" element={<InvestorProject />} />
+                    <Route path="/investor/profile" element={<Portfolio />} />
+                  </Route>
+                  <Route path="/messages" element={<Messages />} />
+                  <Route path="/messages/:id" element={<Messages />} />
+                  <Route path="/notifications" element={<Notifications />} />
+                  <Route path="/settings" element={<Settings />} />
+                  <Route path="/settings/verification" element={<Verification />} />
+                  <Route element={<ProtectedRoute roles={['admin']} />}>
+                    <Route path="/admin" element={<AdminOverview />} />
+                    <Route path="/admin/users" element={<AdminUsers />} />
+                    <Route path="/admin/users/:id" element={<AdminUser />} />
+                    <Route path="/admin/projects" element={<AdminProjects />} />
+                    <Route path="/admin/projects/:id" element={<AdminProject />} />
+                    <Route path="/admin/reports" element={<AdminReports />} />
+                  </Route>
+                </Route>
+              </Route>
+            </Routes>
+          </Suspense>
+        </AuthProvider>
+      </ToastProvider>
+    </BrowserRouter>
+  )
+}

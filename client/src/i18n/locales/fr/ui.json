@@ -1,0 +1,61 @@
+{
+  "like": "Aimer",
+  "unlike": "Ne plus aimer",
+  "rateIt": "Noter ce projet",
+  "starN_one": "{{count}} étoile",
+  "starN_other": "{{count}} étoiles",
+  "starsValue": "Note {{value}} sur 5",
+  "verified": "Compte vérifié",
+  "plans": {
+    "popular": "Le plus choisi",
+    "current": "Offre actuelle",
+    "upgrade": "Passer à cette offre",
+    "included": "Inclus dans votre offre",
+    "choose": "Choisir cette offre",
+    "onLaunch": "sur le lancement",
+    "notIncluded": "non inclus",
+    "basic": {
+      "name": "Basic",
+      "pitch": "Pour publier votre première idée et tester l'intérêt."
+    },
+    "pro": {
+      "name": "Pro",
+      "pitch": "Pour être vu plus haut et inspirer confiance."
+    },
+    "proplus": {
+      "name": "Pro+",
+      "pitch": "Pour viser le Top 10 et profiter d'offres réservées."
+    },
+    "features": {
+      "discount": "−{{value}} % sur les frais de lancement",
+      "ranking": "Visible jusqu'au Top {{value}}",
+      "newsletter": "Newsletter par e-mail",
+      "verified": "Badge vérifié",
+      "noAds": "Sans publicité",
+      "offers": "Offres spéciales"
+    }
+  },
+  "contact": {
+    "title": "Besoin d'un coup de main ?",
+    "text": "Notre équipe répond du lundi au samedi, 9h–18h.",
+    "help": "Aide et contact",
+    "whatsapp": "WhatsApp",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "linkedin": "LinkedIn",
+    "email": "E-mail",
+    "phone": "Téléphone"
+  },
+  "status": {
+    "pending": "En attente",
+    "active": "Activé",
+    "rejected": "Refusé"
+  },
+  "stage": {
+    "idea": "Idée",
+    "prototype": "Prototype",
+    "launched": "Lancé",
+    "growth": "Croissance"
+  },
+  "rank": "Rang"
+}

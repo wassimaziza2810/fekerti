@@ -1,0 +1,393 @@
+{
+  "titles": {
+    "home": "Le Souk des idées · Fekrti",
+    "atelier": "L'Atelier · Fekrti",
+    "launch": "Rampe de lancement · Fekrti",
+    "project": "{{name}} · Fekrti"
+  },
+  "launchCta": "Lancer un projet",
+  "rulesFirst": "Acceptez d'abord la Charte Fekrti : elle protège votre idée et les investisseurs.",
+  "loadError": "Impossible de charger cette partie. Réessayez.",
+  "retry": "Réessayer",
+  "home": {
+    "hello": "Bonjour {{name}}",
+    "heroTitle": "Votre idée a sa place au souk",
+    "heroText": "Fekrti met votre projet sous les yeux d'investisseurs tunisiens qui cherchent des idées sérieuses. Vous présentez, ils notent et s'intéressent, vous choisissez avec qui parler.",
+    "atelierLink": "Ouvrir mon Atelier",
+    "stats": {
+      "label": "Fekrti aujourd'hui",
+      "launched": "projets lancés",
+      "raised": "levés sur la plateforme",
+      "investors": "investisseurs actifs"
+    },
+    "fame": {
+      "title": "Les investisseurs qui comptent",
+      "text": "Les profils les plus actifs et les plus reconnus de la communauté.",
+      "region": "Liste des investisseurs les plus actifs",
+      "prev": "Investisseurs précédents",
+      "next": "Investisseurs suivants",
+      "active": "Actif en ce moment",
+      "ticket": "Ticket",
+      "deals": "{{count}} opérations"
+    },
+    "mine": {
+      "title": "Mes projets",
+      "seeAll": "Tout voir dans l'Atelier",
+      "emptyTitle": "Pas encore de projet",
+      "emptyText": "Votre premier lancement prend une dizaine de minutes. Gardez votre CIN et votre identifiant RNE à portée de main.",
+      "openStatus": "Voir {{name}} dans l'Atelier, statut : {{status}}"
+    },
+    "similar": {
+      "title": "Ils lancent dans vos secteurs",
+      "text": "Seuls le logo, le nom et le secteur sont visibles : les détails de chaque projet restent réservés aux investisseurs.",
+      "empty": "Aucun projet comparable pour l'instant."
+    },
+    "plans": {
+      "title": "Votre offre",
+      "text": "Plus de visibilité dans le classement, et une remise plus forte sur vos lancements."
+    },
+    "contact": {
+      "title": "Parlez à l'équipe",
+      "text": "Une question sur votre dossier, le RNE ou votre offre ? Écrivez-nous sur le canal qui vous arrange."
+    },
+    "ads": {
+      "sponsored": "Sponsorisé",
+      "by": "Proposé par {{sponsor}}",
+      "hint": "Les annonces disparaissent avec les offres Pro et Pro+."
+    }
+  },
+  "plan": {
+    "saved": "Offre {{plan}} activée.",
+    "paymentSoon": "Le paiement en ligne arrive bientôt : rien n'est débité pour l'instant."
+  },
+  "atelier": {
+    "title": "L'Atelier",
+    "intro": "Votre passeport, vos projets et vos échanges au même endroit.",
+    "menu": "Sections de l'Atelier",
+    "sections": {
+      "passport": "Passeport",
+      "charte": "Charte",
+      "projets": "Projets",
+      "finances": "Financements",
+      "notes": "Notes",
+      "interets": "Intérêts",
+      "messages": "Messages",
+      "offre": "Offre"
+    }
+  },
+  "passport": {
+    "title": "Passeport Fekrti",
+    "number": "N° {{id}}",
+    "role": "Porteur de projet",
+    "memberSince": "Membre depuis",
+    "governorate": "Gouvernorat",
+    "noGovernorate": "Non renseigné",
+    "rating": "Note moyenne",
+    "noRating": "Pas encore noté",
+    "verified": "Identité vérifiée",
+    "notVerified": "Identité non vérifiée",
+    "edit": "Modifier",
+    "formTitle": "Mes informations",
+    "fullName": "Nom complet",
+    "phone": "Téléphone",
+    "phoneHint": "Exemple : +216 20 123 456",
+    "language": "Langue préférée",
+    "chooseGovernorate": "Choisir un gouvernorat",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "cancel": "Annuler",
+    "saved": "Vos informations sont à jour."
+  },
+  "errors": {
+    "required": "Ce champ est obligatoire.",
+    "fullNameLength": "Entrez entre 2 et 120 caractères.",
+    "phoneFormat": "Entrez 8 à 15 chiffres, avec + au début si besoin.",
+    "governorate": "Choisissez un gouvernorat dans la liste.",
+    "minLength": "Entrez au moins {{count}} caractères.",
+    "maxLength": "{{count}} caractères maximum.",
+    "amount": "Entrez un montant entre 1 000 et 10 000 000 TND.",
+    "rne": "Format attendu : 7 chiffres puis 1 lettre, par exemple 0000120H.",
+    "file": "Choisissez une image (JPG, PNG ou WebP) de moins de 8 Mo.",
+    "choose": "Faites un choix dans la liste."
+  },
+  "charte": {
+    "title": "Charte Fekrti",
+    "text": "Sept engagements simples. Les accepter débloque le lancement de projets.",
+    "rules": {
+      "honest": {
+        "title": "Des chiffres honnêtes",
+        "text": "Montants, clients, équipe : tout ce que vous publiez est vérifiable."
+      },
+      "identity": {
+        "title": "Une seule identité",
+        "text": "Un compte par personne, à votre vrai nom."
+      },
+      "documents": {
+        "title": "Des documents authentiques",
+        "text": "CIN, passeport et RNE à jour, jamais modifiés."
+      },
+      "privacy": {
+        "title": "La confidentialité",
+        "text": "Ce qu'un investisseur vous confie reste entre vous."
+      },
+      "respect": {
+        "title": "Le respect",
+        "text": "Des échanges polis, même quand la réponse est non."
+      },
+      "promises": {
+        "title": "Pas de promesse de gain",
+        "text": "Investir comporte des risques ; ne garantissez aucun rendement."
+      },
+      "report": {
+        "title": "Signaler un abus",
+        "text": "Un comportement douteux ? Prévenez l'équipe Fekrti."
+      }
+    },
+    "accept": "J'accepte la Charte",
+    "accepting": "Enregistrement…",
+    "accepted": "Charte acceptée le {{date}}",
+    "acceptedToast": "Charte acceptée. Vous pouvez lancer votre projet."
+  },
+  "board": {
+    "title": "Mes projets",
+    "text": "Chaque projet passe par la modération avant d'être visible par les investisseurs.",
+    "columns": {
+      "pending": "En attente",
+      "active": "Activés",
+      "rejected": "Refusés"
+    },
+    "columnEmpty": {
+      "pending": "Rien en attente de modération.",
+      "active": "Aucun projet visible pour l'instant.",
+      "rejected": "Aucun projet refusé."
+    },
+    "reason": "Motif du refus",
+    "resubmit": "Modifier et renvoyer",
+    "launchTile": "Lancer un nouveau projet",
+    "launchTileText": "Cinq étapes, brouillon enregistré automatiquement.",
+    "lockedTile": "Lancement verrouillé",
+    "lockedTileText": "Acceptez la Charte Fekrti pour lancer un projet.",
+    "lockedTileLink": "Lire la Charte",
+    "needed": "{{amount}} recherchés"
+  },
+  "resubmit": {
+    "title": "Modifier et renvoyer",
+    "intro": "Corrigez les points signalés. Le projet repasse en modération dès l'envoi.",
+    "name": "Nom du projet",
+    "pitch": "Pitch",
+    "problem": "Le problème",
+    "solution": "La solution",
+    "amount": "Montant recherché (TND)",
+    "send": "Renvoyer en modération",
+    "sending": "Envoi…",
+    "cancel": "Annuler",
+    "done": "Projet renvoyé. Il est de nouveau en attente de modération."
+  },
+  "trophies": {
+    "title": "Mur des financements",
+    "text": "Les projets qui ont déjà convaincu.",
+    "raised": "levés",
+    "investors_one": "{{count}} investisseur",
+    "investors_other": "{{count}} investisseurs",
+    "of": "sur {{amount}}",
+    "timeline": "Historique des investissements",
+    "unknownInvestor": "Investisseur",
+    "emptyTitle": "Pas encore de financement",
+    "emptyText": "Quand un investisseur engage des fonds sur un de vos projets, il apparaît ici."
+  },
+  "ratings": {
+    "title": "Notes reçues",
+    "count_one": "{{count}} note",
+    "count_other": "{{count}} notes",
+    "histogram": "Répartition des notes",
+    "starsRow": "{{stars}} étoiles : {{count}}",
+    "latest": "Derniers retours",
+    "on": "sur {{project}}",
+    "emptyTitle": "Pas encore de note",
+    "emptyText": "Les investisseurs notent les projets activés. Les premiers retours arrivent souvent la première semaine."
+  },
+  "interests": {
+    "title": "Demandes d'intérêt",
+    "text": "Accepter ouvre une conversation et débloque les documents du projet pour cet investisseur.",
+    "for": "pour {{project}}",
+    "accept": "Accepter",
+    "decline": "Refuser",
+    "accepted": "Documents débloqués et conversation ouverte.",
+    "openConversation": "Ouvrir la conversation",
+    "declined": "Un message poli a été envoyé à l'investisseur.",
+    "status": {
+      "pending": "En attente de votre réponse",
+      "accepted": "Acceptée",
+      "declined": "Refusée"
+    },
+    "confirmTitle": "Refuser l'intérêt de {{name}} ?",
+    "confirmText": "{{name}} recevra une notification courtoise. Il ne pourra pas consulter les documents de {{project}}.",
+    "confirmDecline": "Refuser la demande",
+    "keep": "Garder la demande",
+    "emptyTitle": "Aucune demande pour l'instant",
+    "emptyText": "Quand un investisseur s'intéresse à un de vos projets activés, sa demande arrive ici."
+  },
+  "room": {
+    "title": "Salon des messages",
+    "locked": "Se débloque quand un investisseur montre son intérêt",
+    "lockedText": "Acceptez une demande d'intérêt pour ouvrir votre première conversation.",
+    "unlocked": "Salon débloqué",
+    "empty": "Aucune conversation pour l'instant.",
+    "noMessages": "Pas encore de message. Dites bonjour !",
+    "unread_one": "{{count}} non lu",
+    "unread_other": "{{count}} non lus",
+    "all": "Tous les messages",
+    "you": "Vous : "
+  },
+  "myPlan": {
+    "title": "Mon offre",
+    "fee": "Frais de lancement",
+    "feeOriginal": "Prix de base {{amount}}",
+    "feeDiscount": "Votre remise −{{value}} %",
+    "upgrade": "Améliorer mon offre",
+    "top": "Vous profitez déjà de l'offre la plus complète.",
+    "modalTitle": "Choisir une offre"
+  },
+  "launch": {
+    "title": "Rampe de lancement",
+    "intro": "Cinq étapes avant le décollage. Votre brouillon s'enregistre à chaque modification.",
+    "savedAt": "Brouillon enregistré",
+    "saveFailed": "Brouillon trop lourd pour ce navigateur : les images ne sont pas sauvegardées.",
+    "track": "Progression du lancement",
+    "liftoff": "Décollage",
+    "stepOf": "Étape {{step}} sur 5",
+    "steps": {
+      "1": "Identité",
+      "2": "Entreprise",
+      "3": "Projet",
+      "4": "Financement",
+      "5": "Vérifier et lancer"
+    },
+    "goToStep": "Aller à l'étape {{step}} : {{name}}",
+    "back": "Retour",
+    "next": "Continuer",
+    "nextHint": "Complétez les champs de cette étape pour continuer.",
+    "blocked": {
+      "title": "Un dernier engagement avant de lancer",
+      "text": "Le lancement est réservé aux membres qui ont accepté la Charte Fekrti. Ça prend une minute.",
+      "cta": "Lire et accepter la Charte"
+    },
+    "identity": {
+      "title": "Votre identité",
+      "text": "Les investisseurs veulent savoir qui porte le projet. Choisissez votre pièce d'identité.",
+      "type": "Type de pièce",
+      "cin": "CIN",
+      "passport": "Passeport",
+      "front": "Recto de la CIN",
+      "back": "Verso de la CIN",
+      "passportPage": "Page photo du passeport",
+      "drop": "Choisir une photo",
+      "dropHint": "JPG, PNG ou WebP, 8 Mo maximum",
+      "replace": "Remplacer",
+      "remove": "Retirer",
+      "previewAlt": "Aperçu : {{name}}",
+      "privacy": "Vos pièces restent dans ce navigateur. Rien n'est envoyé à nos serveurs."
+    },
+    "company": {
+      "title": "Votre entreprise",
+      "rne": "Identifiant unique RNE",
+      "rneHint": "8 caractères, sans espace.",
+      "anatomy": "Anatomie de l'identifiant",
+      "digits": "7 chiffres",
+      "letter": "1 lettre de contrôle",
+      "example": "Exemple : 0000120H, les 8 premiers caractères du matricule fiscal.",
+      "valid": "Format valide.",
+      "legal": "Comprendre le RNE",
+      "logo": "Logo du projet",
+      "logoHint": "Carré de préférence, PNG ou JPG.",
+      "preview": "Aperçu sur une fiche projet",
+      "previewName": "Votre projet"
+    },
+    "project": {
+      "title": "Votre projet",
+      "name": "Nom du projet",
+      "sector": "Secteur",
+      "governorate": "Gouvernorat",
+      "pitch": "Pitch",
+      "pitchHint": "En deux ou trois phrases : ce que vous faites et pour qui.",
+      "problem": "Le problème",
+      "problemHint": "Quelle difficulté vivent vos clients aujourd'hui ?",
+      "solution": "La solution",
+      "solutionHint": "Comment votre projet la règle, concrètement.",
+      "choose": "Choisir…",
+      "chars": "{{count}} / {{max}}"
+    },
+    "funding": {
+      "title": "Le financement",
+      "amount": "Montant recherché (TND)",
+      "amountHint": "Entre 1 000 et 10 000 000 TND.",
+      "useOfFunds": "Utilisation des fonds",
+      "useOfFundsHint": "Recrutements, matériel, marketing : à quoi servira chaque dinar ?",
+      "stage": "Stade du projet",
+      "team": "Équipe",
+      "teamHint": "Vous apparaissez automatiquement comme fondateur. Ajoutez les autres membres.",
+      "memberName": "Nom du membre {{n}}",
+      "memberRole": "Rôle du membre {{n}}",
+      "namePlaceholder": "Nom",
+      "rolePlaceholder": "Rôle",
+      "addMember": "Ajouter un membre",
+      "removeMember": "Retirer le membre {{n}}"
+    },
+    "review": {
+      "title": "Vérifier et lancer",
+      "text": "Relisez tout. Après le lancement, le projet passe en modération.",
+      "edit": "Modifier",
+      "editStep": "Modifier l'étape {{name}}",
+      "idCin": "CIN recto et verso ajoutés",
+      "idPassport": "Passeport ajouté",
+      "team": "Équipe",
+      "teamOnlyYou": "Vous seul pour l'instant",
+      "fee": "Frais de lancement",
+      "base": "Prix de base",
+      "discount": "Remise {{plan}}",
+      "total": "Total",
+      "pay": "Paiement bientôt disponible",
+      "payNote": "Vous pouvez lancer dès maintenant : les frais seront réglés quand le paiement en ligne ouvrira.",
+      "launch": "Lancer le projet",
+      "launching": "Lancement…",
+      "missing": "Il manque des informations : revenez aux étapes signalées."
+    },
+    "success": {
+      "title": "Décollage réussi",
+      "text": "{{name}} est en attente de modération. Vous recevrez une notification dès qu'il sera activé.",
+      "cta": "Voir mes projets",
+      "home": "Retour au Souk"
+    },
+    "failed": "Le lancement n'a pas abouti : l'espace de stockage du navigateur est plein ou indisponible. Retirez le logo ou libérez de l'espace, puis réessayez."
+  },
+  "project": {
+    "back": "Retour à l'Atelier",
+    "forbiddenTitle": "Ce projet n'est pas à vous",
+    "forbiddenText": "Seul le porteur d'un projet peut voir cette page. Retrouvez vos propres projets dans l'Atelier.",
+    "notFoundTitle": "Projet introuvable",
+    "notFoundText": "Le lien est peut-être erroné, ou le projet a été retiré.",
+    "funding": "Financement",
+    "raisedOf": "{{raised}} levés sur {{needed}}",
+    "percent": "{{value}} % de l'objectif",
+    "likes_one": "{{count}} j'aime",
+    "likes_other": "{{count}} j'aime",
+    "ratings": "Notes",
+    "pitch": "Pitch",
+    "problem": "Le problème",
+    "solution": "La solution",
+    "useOfFunds": "Utilisation des fonds",
+    "team": "Équipe",
+    "investments": "Investissements",
+    "noInvestments": "Aucun investissement pour l'instant.",
+    "interests": "Intérêts reçus",
+    "noInterests": "Aucune demande d'intérêt pour ce projet.",
+    "answer": "Répondre dans l'Atelier",
+    "documents": "Documents",
+    "noDocuments": "Aucun document joint.",
+    "documentsNote": "Visibles uniquement par les investisseurs dont vous avez accepté l'intérêt.",
+    "rejected": "Projet refusé",
+    "pendingNote": "En cours de modération. L'équipe vérifie votre dossier, souvent en moins de 48 h.",
+    "rne": "RNE {{rne}}",
+    "createdAt": "Lancé le {{date}}"
+  }
+}

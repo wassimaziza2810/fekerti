@@ -1,0 +1,421 @@
+{
+  "funded": "{{pct}}% funded",
+  "fundingOf": "Funding of {{name}}",
+  "hiddenAmount": "Amount visible to members",
+  "landing": {
+    "hero": {
+      "title": "Tunisian ideas meet their investors.",
+      "lead": "Have a project? Present it, with its RNE identifier, to investors who are looking for exactly what you are building. Investing? Spot the best-rated projects, compare them and ask to talk.",
+      "ctaOwner": "I have a project",
+      "ctaInvestor": "I invest",
+      "visual": "A seed sprouting and growing up to its funding goal.",
+      "seed": "The idea",
+      "goal": "Goal",
+      "liveNow": "Top of the ranking"
+    },
+    "stats": {
+      "label": "Fekrti in numbers, live",
+      "launched": "active projects",
+      "raised": "raised by projects",
+      "investors": "active investors"
+    },
+    "sides": {
+      "title": "Two sides, one meeting place",
+      "owner": {
+        "title": "For project owners",
+        "text": "Your workshop: we help you present the idea clearly, so an investor gets it in two minutes.",
+        "p1": "A 5-step launch pad, with your draft saved",
+        "p2": "A listing reviewed by our team before it goes live",
+        "p3": "Investor interest lands in your space, you choose who to accept",
+        "cta": "Present my project"
+      },
+      "investor": {
+        "title": "For investors",
+        "text": "Your radar: active projects ranked by ratings, interest and freshness, with the filters that matter.",
+        "p1": "Top 10 and Top 50, updated all the time",
+        "p2": "Filters by sector, governorate and stage",
+        "p3": "Documents and messages open once the owner accepts",
+        "cta": "Open the Radar"
+      }
+    },
+    "live": {
+      "title": "Right now on Fekrti",
+      "text": "Today's best-ranked projects. Full details are for members.",
+      "all": "See all projects",
+      "rank": "No. {{rank}}"
+    },
+    "steps": {
+      "title": "How it goes",
+      "s1": {
+        "title": "The owner publishes the idea",
+        "text": "Pitch, needs, team and RNE. Our team checks the listing before it goes live."
+      },
+      "s2": {
+        "title": "Investors spot it",
+        "text": "They filter, rate and save favorites. The best projects climb the ranking."
+      },
+      "s3": {
+        "title": "They talk",
+        "text": "An investor expresses interest. If the owner accepts, messages and documents open up."
+      },
+      "more": "The full journey"
+    },
+    "plans": {
+      "title": "A plan for every ambition",
+      "text": "Signing up is free. Pro and Pro+ give you more visibility and lower launch fees.",
+      "more": "Compare plans in detail"
+    },
+    "trust": {
+      "title": "Every project has an RNE identifier",
+      "text": "We ask every owner for the unique identifier from the National Business Register. Investors know they are talking to a company that exists, not just an idea.",
+      "cta": "Understand the RNE",
+      "idLabel": "Sample unique identifier"
+    },
+    "final": {
+      "title": "Your idea belongs here.",
+      "text": "Create your account in two minutes, as an owner or as an investor."
+    }
+  },
+  "explore": {
+    "lead": "A preview of projects looking for funding. Amounts and details show once you sign up.",
+    "search": "Search projects",
+    "searchPh": "Name, idea, keyword…",
+    "sectors": "Filter by sector",
+    "all": "All",
+    "count_one": "{{count}} project",
+    "count_other": "{{count}} projects",
+    "gateTitle": "Want to see the amounts and the full pitch?",
+    "gateText": "Create a free investor account: you will see every project in detail and can contact the owners.",
+    "gateCta": "Create an investor account",
+    "emptyTitle": "No project matches",
+    "emptyText": "Try another keyword or sector.",
+    "reset": "Clear filters",
+    "needed": "Needed"
+  },
+  "preview": {
+    "back": "Back to projects",
+    "sector": "Sector",
+    "governorate": "Governorate",
+    "stage": "Stage",
+    "funding": "Funding",
+    "pitch": "The pitch",
+    "problem": "The problem",
+    "solution": "The solution",
+    "useOfFunds": "Use of funds",
+    "team": "The team",
+    "documents": "Documents",
+    "lockedTitle": "Create an investor account to see the details",
+    "lockedText": "Pitch, team, documents and amounts are for registered investors. Signing up is free.",
+    "signup": "Create an investor account",
+    "login": "I already have an account",
+    "owner": "Led by {{name}}"
+  },
+  "how": {
+    "lead": "Two journeys running side by side, meeting when an investor and an owner decide to talk.",
+    "owner": {
+      "title": "For project owners",
+      "steps": [
+        {
+          "title": "Create your account",
+          "text": "Free, with the Basic plan. Two minutes is enough."
+        },
+        {
+          "title": "Accept the charter",
+          "text": "A few simple rules: accurate information, respect for investors, no promised returns."
+        },
+        {
+          "title": "Go through the launch pad",
+          "text": "5 steps: the idea, the market, the team, the funding need and the RNE. Your draft is saved."
+        },
+        {
+          "title": "Our team reviews it",
+          "text": "We check that the listing is clear and complete. If something is missing, we tell you what to fix."
+        },
+        {
+          "title": "Receive interest",
+          "text": "Interested investors send you a short note. You accept or decline."
+        },
+        {
+          "title": "Talk",
+          "text": "Once you accept, messages open between you (Pro and Pro+ plans)."
+        }
+      ]
+    },
+    "investor": {
+      "title": "For investors",
+      "steps": [
+        {
+          "title": "Create your account",
+          "text": "Free. Add your governorate and language."
+        },
+        {
+          "title": "Tune your Radar",
+          "text": "Filter by sector, governorate and stage. The Top 10 and Top 50 update."
+        },
+        {
+          "title": "Like and rate",
+          "text": "Your ratings and favorites help you compare, and lift the good projects."
+        },
+        {
+          "title": "Express interest",
+          "text": "A short message to the owner is enough to start the conversation."
+        },
+        {
+          "title": "The owner accepts",
+          "text": "You are notified as soon as they reply."
+        },
+        {
+          "title": "Documents and messages",
+          "text": "Business plan, files and a direct conversation open for you."
+        }
+      ]
+    },
+    "faqTitle": "Frequently asked questions",
+    "faq": [
+      {
+        "q": "Does Fekrti invest in projects?",
+        "a": "No. Fekrti connects owners and investors. We do not hold funds and we do not give investment advice."
+      },
+      {
+        "q": "How much does signing up cost?",
+        "a": "Nothing. The Basic plan is free. A launch fee applies when you publish a project, reduced by your plan. Online payment is coming soon."
+      },
+      {
+        "q": "Why ask for an RNE identifier?",
+        "a": "It proves the company is registered with the National Business Register. It protects investors and shows you are serious."
+      },
+      {
+        "q": "Who sees my project details?",
+        "a": "The public sees a preview (name, sector, progress). The full pitch, team and amounts are for registered investors. Documents open only after you agree."
+      },
+      {
+        "q": "How does the ranking work?",
+        "a": "It combines ratings, number of reviews, likes and how recent the project is. Your plan sets the best rank you can reach: Top 50, Top 20 or Top 10."
+      },
+      {
+        "q": "Can I use Fekrti in Arabic?",
+        "a": "Yes. Fekrti works in French, English and Arabic. Switch language any time from the menu."
+      }
+    ]
+  },
+  "pricing": {
+    "lead": "Signing up is free for everyone. Plans are for project owners: they set your visibility and the discount on launch fees.",
+    "compareTitle": "Compare plans",
+    "feature": "Feature",
+    "rows": {
+      "discount": "Discount on launch fees",
+      "ranking": "Best rank in the ranking",
+      "newsletter": "Email newsletter",
+      "verified": "Verified badge",
+      "noAds": "No ads",
+      "offers": "Special offers"
+    },
+    "topN": "Top {{value}}",
+    "yes": "Included",
+    "no": "Not included",
+    "fee": {
+      "title": "Launch fees",
+      "text": "Publishing a project on Fekrti costs from {{amount}}, once: 150 DT on Basic, 200 DT on Pro, 250 DT on Pro+. Your plan's discount then applies.",
+      "full": "Base price",
+      "youPay": "You pay",
+      "soonTitle": "Online payment coming soon",
+      "soonText": "Nothing is charged today. You will be told before payment opens."
+    }
+  },
+  "rne": {
+    "lead": "The National Business Register, explained simply: what it holds, what the unique identifier is, and why Fekrti asks for it.",
+    "official": "Open the official RNE",
+    "newTab": "opens in a new tab",
+    "soonPill": "Coming soon",
+    "soonText": "RNE updates are coming soon on Fekrti.",
+    "what": {
+      "title": "What is the RNE?",
+      "text": "The Registre National des Entreprises (National Business Register) is a public database. It centralizes information on businesses, people and associations to make economic and financial transactions more transparent.",
+      "lawLabel": "Created by",
+      "law": "Law n° 2018-52 of 29 October 2018",
+      "managerLabel": "Managed by",
+      "manager": "the Centre National du Registre des Entreprises (CNRE)"
+    },
+    "contains": {
+      "title": "What it contains",
+      "items": [
+        {
+          "title": "Commerce register",
+          "text": "Individuals, companies and commercial entities."
+        },
+        {
+          "title": "Professional register",
+          "text": "People who carry out a professional activity."
+        },
+        {
+          "title": "Associations register",
+          "text": "Associations and their legal information."
+        },
+        {
+          "title": "Beneficial owners register",
+          "text": "The people who actually own or control an entity."
+        }
+      ]
+    },
+    "id": {
+      "title": "The unique identifier",
+      "text": "The RNE gives each company a unique identifier, required for administrative and tax procedures. It has 8 characters: 7 digits followed by a control letter.",
+      "digits": "7 digits",
+      "letter": "Control letter",
+      "matricule": "They are also the first 8 characters of the tax ID (matricule fiscal).",
+      "anatomy": "Anatomy of the identifier 0000120H: seven digits 0000120, then the control letter H.",
+      "whyTitle": "Why Fekrti asks for it",
+      "why1": "Trust: investors know the company legally exists.",
+      "why2": "Protection: a verifiable identifier limits fake listings and abuse."
+    },
+    "steps": {
+      "title": "How registration works",
+      "items": [
+        {
+          "title": "Submit the request",
+          "text": "With a national ID card (CIN) or passport for individuals, and the company documents for legal entities."
+        },
+        {
+          "title": "The RNE checks",
+          "text": "The register verifies the applicant's identity and the documents provided."
+        },
+        {
+          "title": "Decision",
+          "text": "The request is accepted, or rejected with a reason."
+        }
+      ]
+    },
+    "officialTitle": "For your situation, the official site is the reference",
+    "officialText": "Procedures, required documents and register lookups: it is all on the RNE public portal.",
+    "disclaimer": "General information only. Refer to the official RNE for your situation."
+  },
+  "legal": {
+    "updated": "Last updated: {{date}}",
+    "toc": "Contents",
+    "terms": {
+      "intro": "These terms govern the use of Fekrti, a Tunisian platform connecting project owners and investors. By creating an account, you accept them.",
+      "sections": [
+        {
+          "id": "purpose",
+          "title": "What the service does",
+          "body": "Fekrti lets project owners present their project and lets investors discover it, rate it and express interest. Fekrti is not a bank, a financial intermediary or a crowdfunding platform: no funds pass through Fekrti."
+        },
+        {
+          "id": "account",
+          "title": "Your account",
+          "body": "You must be at least 18 and provide accurate information. You are responsible for keeping your password confidential and for all activity on your account."
+        },
+        {
+          "id": "owners",
+          "title": "Project owner commitments",
+          "body": "You guarantee that the information you publish is accurate, including the RNE identifier, and that you hold the rights to the content you upload. Promising a guaranteed return is forbidden."
+        },
+        {
+          "id": "investors",
+          "title": "Investor commitments",
+          "body": "You use project information only to assess an investment opportunity. Documents shared by an owner stay confidential and may not be shared without their consent."
+        },
+        {
+          "id": "moderation",
+          "title": "Moderation",
+          "body": "Every project is reviewed before it goes live. Fekrti may refuse, hide or remove inaccurate, misleading or unlawful content and suspend an account in case of abuse. Any member can report a project."
+        },
+        {
+          "id": "plans",
+          "title": "Plans and fees",
+          "body": "Signing up is free. The Pro and Pro+ plans and the launch fee are described on the Plans page. Online payment is not open yet: nothing is charged today."
+        },
+        {
+          "id": "liability",
+          "title": "Liability",
+          "body": "Fekrti does not check whether projects are viable and guarantees no outcome. Investment decisions are the sole responsibility of members. Read the risk warning."
+        },
+        {
+          "id": "law",
+          "title": "Governing law",
+          "body": "These terms are governed by Tunisian law. In a dispute, an amicable solution is sought first; failing that, the courts of Tunis have jurisdiction."
+        }
+      ]
+    },
+    "privacy": {
+      "intro": "This policy explains what data Fekrti collects, why, and how you stay in control, in line with Organic Law n° 2004-63 of 27 July 2004 on the protection of personal data.",
+      "sections": [
+        {
+          "id": "data",
+          "title": "Data we collect",
+          "body": "Name, email, phone (optional), governorate, language, role and plan. For projects: the information you publish. We also record your actions on the platform (likes, ratings, interest, messages)."
+        },
+        {
+          "id": "purposes",
+          "title": "Why we use it",
+          "body": "To run your account, connect owners and investors, compute the ranking, moderate content and send the newsletter if your plan includes it."
+        },
+        {
+          "id": "sharing",
+          "title": "Who can see it",
+          "body": "The public sees a limited preview of projects. Registered investors see the details. Documents are shared only after the owner agrees. We do not sell your data."
+        },
+        {
+          "id": "retention",
+          "title": "How long we keep it",
+          "body": "Your data is kept while your account is active, then deleted or anonymised within 12 months, unless the law requires us to keep it."
+        },
+        {
+          "id": "security",
+          "title": "Security",
+          "body": "Passwords are hashed, traffic goes over a secure connection and internal access is limited to the people who need it."
+        },
+        {
+          "id": "rights",
+          "title": "Your rights",
+          "body": "You can access, correct, object to the processing of or ask us to delete your data by writing to our team from the help button."
+        },
+        {
+          "id": "inpdp",
+          "title": "Complaints to the INPDP",
+          "body": "If you believe your rights are not respected, you can contact the Instance Nationale de Protection des Données Personnelles (INPDP), the Tunisian supervisory authority."
+        }
+      ]
+    },
+    "risk": {
+      "intro": "Investing in a project or a young company is risky. Read these points before any decision.",
+      "sections": [
+        {
+          "id": "loss",
+          "title": "Risk of capital loss",
+          "body": "Many young companies fail. You may lose all or part of the money you invest. Only invest what you can afford to lose."
+        },
+        {
+          "id": "liquidity",
+          "title": "Illiquidity risk",
+          "body": "Shares in a young company are hard to sell. Your money may stay locked for several years with no way out."
+        },
+        {
+          "id": "guarantee",
+          "title": "No guarantee",
+          "body": "No return, dividend or capital gain is guaranteed. Figures shown by owners are forecasts, not promises."
+        },
+        {
+          "id": "advice",
+          "title": "Fekrti is not an advisor",
+          "body": "Fekrti gives no investment advice and recommends no project. The ranking reflects member activity, not a financial assessment."
+        },
+        {
+          "id": "funds",
+          "title": "Fekrti holds no funds",
+          "body": "No payment between investors and owners goes through Fekrti. Agreements are made directly between the parties, at their own responsibility."
+        },
+        {
+          "id": "checks",
+          "title": "Do your own checks",
+          "body": "Check the RNE identifier, the accounts and the team. Get help from a professional (accountant, lawyer, licensed advisor) before investing."
+        },
+        {
+          "id": "diversify",
+          "title": "Diversify",
+          "body": "Spreading investments across several projects reduces the impact of a single failure, without removing the risk."
+        }
+      ]
+    }
+  }
+}

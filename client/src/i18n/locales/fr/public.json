@@ -1,0 +1,421 @@
+{
+  "funded": "{{pct}} % financé",
+  "fundingOf": "Financement de {{name}}",
+  "hiddenAmount": "Montant réservé aux membres",
+  "landing": {
+    "hero": {
+      "title": "Les idées tunisiennes rencontrent leurs investisseurs.",
+      "lead": "Vous portez un projet ? Présentez-le, avec son identifiant RNE, à des investisseurs qui cherchent justement ce que vous construisez. Vous investissez ? Repérez les projets les mieux notés, comparez-les et proposez d'en parler.",
+      "ctaOwner": "Je porte un projet",
+      "ctaInvestor": "J'investis",
+      "visual": "Une graine qui germe et grandit jusqu'à son objectif de financement.",
+      "seed": "L'idée",
+      "goal": "Objectif",
+      "liveNow": "En tête du classement"
+    },
+    "stats": {
+      "label": "Fekrti en chiffres, en direct",
+      "launched": "projets actifs",
+      "raised": "levés par les projets",
+      "investors": "investisseurs actifs"
+    },
+    "sides": {
+      "title": "Deux côtés, un même lieu de rencontre",
+      "owner": {
+        "title": "Pour les porteurs de projets",
+        "text": "Votre atelier : on vous aide à présenter l'idée clairement, pour qu'un investisseur la comprenne en deux minutes.",
+        "p1": "Une rampe de lancement en 5 étapes, brouillon sauvegardé",
+        "p2": "Une fiche relue par notre équipe avant publication",
+        "p3": "Les marques d'intérêt arrivent dans votre espace, vous décidez qui accepter",
+        "cta": "Présenter mon projet"
+      },
+      "investor": {
+        "title": "Pour les investisseurs",
+        "text": "Votre radar : les projets actifs classés par notes, intérêt et fraîcheur, avec les filtres qui comptent.",
+        "p1": "Top 10 et Top 50 mis à jour en continu",
+        "p2": "Filtres par secteur, gouvernorat et étape",
+        "p3": "Documents et messagerie ouverts quand le porteur accepte",
+        "cta": "Ouvrir le Radar"
+      }
+    },
+    "live": {
+      "title": "En ce moment sur Fekrti",
+      "text": "Les projets les mieux classés aujourd'hui. Le détail est réservé aux membres.",
+      "all": "Voir tous les projets",
+      "rank": "N° {{rank}}"
+    },
+    "steps": {
+      "title": "Comment ça se passe",
+      "s1": {
+        "title": "Le porteur publie son idée",
+        "text": "Pitch, besoin, équipe et RNE. Notre équipe vérifie la fiche avant de la mettre en ligne."
+      },
+      "s2": {
+        "title": "Les investisseurs la repèrent",
+        "text": "Ils filtrent, notent et ajoutent aux favoris. Les meilleurs projets montent au classement."
+      },
+      "s3": {
+        "title": "Ils se parlent",
+        "text": "Un investisseur exprime son intérêt. Si le porteur accepte, la messagerie et les documents s'ouvrent."
+      },
+      "more": "Le parcours en détail"
+    },
+    "plans": {
+      "title": "Une offre pour chaque ambition",
+      "text": "L'inscription est gratuite. Les offres Pro et Pro+ donnent plus de visibilité et réduisent les frais de lancement.",
+      "more": "Comparer les offres en détail"
+    },
+    "trust": {
+      "title": "Chaque projet a un identifiant RNE",
+      "text": "Nous demandons l'identifiant unique du Registre National des Entreprises à chaque porteur. Un investisseur sait ainsi qu'il parle à une entreprise qui existe, et pas seulement à une idée.",
+      "cta": "Comprendre le RNE",
+      "idLabel": "Exemple d'identifiant unique"
+    },
+    "final": {
+      "title": "Votre idée a sa place ici.",
+      "text": "Créez votre compte en deux minutes, côté porteur ou côté investisseur."
+    }
+  },
+  "explore": {
+    "lead": "Un aperçu des projets qui cherchent un financement. Les montants et le détail s'affichent une fois inscrit.",
+    "search": "Rechercher un projet",
+    "searchPh": "Nom, idée, mot-clé…",
+    "sectors": "Filtrer par secteur",
+    "all": "Tous",
+    "count_one": "{{count}} projet",
+    "count_other": "{{count}} projets",
+    "gateTitle": "Envie de voir les montants et le pitch complet ?",
+    "gateText": "Créez un compte investisseur gratuit : vous verrez le détail de chaque projet et pourrez contacter les porteurs.",
+    "gateCta": "Créer un compte investisseur",
+    "emptyTitle": "Aucun projet ne correspond",
+    "emptyText": "Essayez un autre mot-clé ou un autre secteur.",
+    "reset": "Effacer les filtres",
+    "needed": "Besoin"
+  },
+  "preview": {
+    "back": "Retour aux projets",
+    "sector": "Secteur",
+    "governorate": "Gouvernorat",
+    "stage": "Étape",
+    "funding": "Financement",
+    "pitch": "Le pitch",
+    "problem": "Le problème",
+    "solution": "La solution",
+    "useOfFunds": "Utilisation des fonds",
+    "team": "L'équipe",
+    "documents": "Documents",
+    "lockedTitle": "Créez un compte investisseur pour voir le détail",
+    "lockedText": "Pitch, équipe, documents et montants sont réservés aux investisseurs inscrits. L'inscription est gratuite.",
+    "signup": "Créer un compte investisseur",
+    "login": "J'ai déjà un compte",
+    "owner": "Porté par {{name}}"
+  },
+  "how": {
+    "lead": "Deux parcours qui avancent en parallèle et se rejoignent au moment où un investisseur et un porteur décident de se parler.",
+    "owner": {
+      "title": "Côté porteur de projet",
+      "steps": [
+        {
+          "title": "Créez votre compte",
+          "text": "Gratuit, avec l'offre Basic. Deux minutes suffisent."
+        },
+        {
+          "title": "Acceptez la charte",
+          "text": "Quelques règles simples : informations exactes, respect des investisseurs, pas de promesse de rendement."
+        },
+        {
+          "title": "Passez la rampe de lancement",
+          "text": "5 étapes : l'idée, le marché, l'équipe, le besoin de financement et le RNE. Votre brouillon est sauvegardé."
+        },
+        {
+          "title": "Notre équipe relit",
+          "text": "Nous vérifions que la fiche est claire et complète. Si quelque chose manque, nous vous disons quoi corriger."
+        },
+        {
+          "title": "Recevez des marques d'intérêt",
+          "text": "Les investisseurs intéressés vous écrivent un mot. Vous acceptez ou refusez."
+        },
+        {
+          "title": "Échangez",
+          "text": "Une fois l'intérêt accepté, la messagerie s'ouvre entre vous (offres Pro et Pro+)."
+        }
+      ]
+    },
+    "investor": {
+      "title": "Côté investisseur",
+      "steps": [
+        {
+          "title": "Créez votre compte",
+          "text": "Gratuit. Indiquez votre gouvernorat et votre langue."
+        },
+        {
+          "title": "Réglez votre Radar",
+          "text": "Filtrez par secteur, gouvernorat et étape. Le Top 10 et le Top 50 se mettent à jour."
+        },
+        {
+          "title": "Aimez et notez",
+          "text": "Vos notes et vos favoris vous aident à comparer, et font monter les bons projets."
+        },
+        {
+          "title": "Exprimez votre intérêt",
+          "text": "Un court message au porteur suffit pour ouvrir la discussion."
+        },
+        {
+          "title": "Le porteur accepte",
+          "text": "Vous êtes prévenu dès qu'il répond."
+        },
+        {
+          "title": "Documents et messagerie",
+          "text": "Business plan, pièces et conversation directe s'ouvrent pour vous."
+        }
+      ]
+    },
+    "faqTitle": "Questions fréquentes",
+    "faq": [
+      {
+        "q": "Fekrti investit-il dans les projets ?",
+        "a": "Non. Fekrti met en relation porteurs et investisseurs. Nous ne détenons pas de fonds et nous ne donnons pas de conseil en investissement."
+      },
+      {
+        "q": "Combien coûte l'inscription ?",
+        "a": "Rien. L'offre Basic est gratuite. Des frais de lancement s'appliquent à la publication d'un projet, réduits selon votre offre. Le paiement en ligne arrive bientôt."
+      },
+      {
+        "q": "Pourquoi demander un identifiant RNE ?",
+        "a": "Il prouve que l'entreprise est enregistrée au Registre National des Entreprises. C'est une protection pour les investisseurs et un gage de sérieux pour vous."
+      },
+      {
+        "q": "Qui voit les détails de mon projet ?",
+        "a": "Le public voit un aperçu (nom, secteur, progression). Le pitch complet, l'équipe et les montants sont réservés aux investisseurs inscrits. Les documents s'ouvrent seulement après votre accord."
+      },
+      {
+        "q": "Comment fonctionne le classement ?",
+        "a": "Il combine les notes, le nombre d'avis, les « j'aime » et la fraîcheur du projet. L'offre choisie fixe le meilleur rang accessible : Top 50, Top 20 ou Top 10."
+      },
+      {
+        "q": "Puis-je utiliser Fekrti en arabe ?",
+        "a": "Oui. Fekrti fonctionne en français, en anglais et en arabe. Changez de langue à tout moment depuis le menu."
+      }
+    ]
+  },
+  "pricing": {
+    "lead": "L'inscription est gratuite pour tout le monde. Les offres concernent les porteurs de projets : elles règlent votre visibilité et la réduction sur les frais de lancement.",
+    "compareTitle": "Comparer les offres",
+    "feature": "Fonctionnalité",
+    "rows": {
+      "discount": "Réduction sur les frais de lancement",
+      "ranking": "Meilleur rang au classement",
+      "newsletter": "Newsletter par e-mail",
+      "verified": "Badge vérifié",
+      "noAds": "Sans publicité",
+      "offers": "Offres spéciales"
+    },
+    "topN": "Top {{value}}",
+    "yes": "Inclus",
+    "no": "Non inclus",
+    "fee": {
+      "title": "Les frais de lancement",
+      "text": "Publier un projet sur Fekrti coûte à partir de {{amount}}, une seule fois : 150 DT en Basic, 200 DT en Pro, 250 DT en Pro+. La remise de votre offre s'applique ensuite.",
+      "full": "Prix de base",
+      "youPay": "Vous payez",
+      "soonTitle": "Paiement en ligne bientôt disponible",
+      "soonText": "Aucun montant n'est prélevé aujourd'hui. Vous serez prévenu avant l'ouverture du paiement."
+    }
+  },
+  "rne": {
+    "lead": "Le Registre National des Entreprises, expliqué simplement : ce qu'il contient, ce qu'est l'identifiant unique et pourquoi Fekrti vous le demande.",
+    "official": "Ouvrir le RNE officiel",
+    "newTab": "s'ouvre dans un nouvel onglet",
+    "soonPill": "Bientôt",
+    "soonText": "Les mises à jour du RNE arrivent bientôt sur Fekrti.",
+    "what": {
+      "title": "Qu'est-ce que le RNE ?",
+      "text": "Le Registre National des Entreprises est une base de données publique. Il centralise les informations sur les entreprises, les personnes et les associations, pour rendre les transactions économiques et financières plus transparentes.",
+      "lawLabel": "Créé par",
+      "law": "la loi n° 2018-52 du 29 octobre 2018",
+      "managerLabel": "Géré par",
+      "manager": "le Centre National du Registre des Entreprises (CNRE)"
+    },
+    "contains": {
+      "title": "Ce qu'il contient",
+      "items": [
+        {
+          "title": "Registre du commerce",
+          "text": "Les personnes physiques, les sociétés et les entités commerciales."
+        },
+        {
+          "title": "Registre professionnel",
+          "text": "Les personnes exerçant une activité professionnelle."
+        },
+        {
+          "title": "Registre des associations",
+          "text": "Les associations et leurs informations légales."
+        },
+        {
+          "title": "Registre des bénéficiaires effectifs",
+          "text": "Les personnes qui détiennent ou contrôlent réellement une entité."
+        }
+      ]
+    },
+    "id": {
+      "title": "L'identifiant unique",
+      "text": "Le RNE attribue à chaque entreprise un identifiant unique, exigé pour les démarches administratives et fiscales. Il compte 8 caractères : 7 chiffres puis une lettre de contrôle.",
+      "digits": "7 chiffres",
+      "letter": "Lettre de contrôle",
+      "matricule": "Ce sont aussi les 8 premiers caractères du matricule fiscal.",
+      "anatomy": "Anatomie de l'identifiant 0000120H : sept chiffres 0000120, puis la lettre de contrôle H.",
+      "whyTitle": "Pourquoi Fekrti le demande",
+      "why1": "La confiance : l'investisseur sait que l'entreprise existe légalement.",
+      "why2": "La protection : un identifiant vérifiable limite les fausses fiches et les abus."
+    },
+    "steps": {
+      "title": "Comment se passe l'inscription",
+      "items": [
+        {
+          "title": "Déposer la demande",
+          "text": "Avec une CIN ou un passeport pour les personnes physiques, et les documents de la société pour les personnes morales."
+        },
+        {
+          "title": "Vérification par le RNE",
+          "text": "Le registre contrôle l'identité du déclarant et les documents fournis."
+        },
+        {
+          "title": "Décision",
+          "text": "La demande est acceptée, ou refusée avec un motif."
+        }
+      ]
+    },
+    "officialTitle": "Pour votre situation, le site officiel fait foi",
+    "officialText": "Démarches, pièces à fournir et consultation du registre : tout est sur le portail public du RNE.",
+    "disclaimer": "Informations générales uniquement. Consultez le RNE officiel pour votre situation."
+  },
+  "legal": {
+    "updated": "Dernière mise à jour : {{date}}",
+    "toc": "Sommaire",
+    "terms": {
+      "intro": "Ces conditions encadrent l'utilisation de Fekrti, plateforme tunisienne de mise en relation entre porteurs de projets et investisseurs. En créant un compte, vous les acceptez.",
+      "sections": [
+        {
+          "id": "objet",
+          "title": "Objet du service",
+          "body": "Fekrti permet aux porteurs de projets de présenter leur projet et aux investisseurs de le découvrir, de le noter et d'exprimer leur intérêt. Fekrti n'est ni une banque, ni un intermédiaire financier, ni une plateforme de financement participatif : aucun fonds ne transite par Fekrti."
+        },
+        {
+          "id": "compte",
+          "title": "Votre compte",
+          "body": "Vous devez avoir au moins 18 ans et fournir des informations exactes. Vous êtes responsable de la confidentialité de votre mot de passe et de toute activité réalisée depuis votre compte."
+        },
+        {
+          "id": "porteurs",
+          "title": "Engagements des porteurs de projets",
+          "body": "Vous garantissez l'exactitude des informations publiées, y compris l'identifiant RNE, et vous détenez les droits sur les contenus déposés. Il est interdit de promettre un rendement garanti."
+        },
+        {
+          "id": "investisseurs",
+          "title": "Engagements des investisseurs",
+          "body": "Vous utilisez les informations des projets uniquement pour évaluer une opportunité d'investissement. Les documents partagés par un porteur restent confidentiels et ne peuvent pas être diffusés sans son accord."
+        },
+        {
+          "id": "moderation",
+          "title": "Modération",
+          "body": "Chaque projet est relu avant publication. Fekrti peut refuser, masquer ou retirer un contenu inexact, trompeur ou contraire à la loi, et suspendre un compte en cas d'abus. Tout membre peut signaler un projet."
+        },
+        {
+          "id": "offres",
+          "title": "Offres et frais",
+          "body": "L'inscription est gratuite. Les offres Pro et Pro+ et les frais de lancement sont décrits sur la page Offres. Le paiement en ligne n'est pas encore ouvert : aucun montant n'est prélevé aujourd'hui."
+        },
+        {
+          "id": "responsabilite",
+          "title": "Responsabilité",
+          "body": "Fekrti ne vérifie pas la viabilité des projets et ne garantit aucun résultat. Les décisions d'investissement relèvent de la seule responsabilité des membres. Lisez l'avertissement sur les risques."
+        },
+        {
+          "id": "droit",
+          "title": "Droit applicable",
+          "body": "Ces conditions sont soumises au droit tunisien. En cas de litige, une solution amiable est recherchée en priorité, à défaut les tribunaux de Tunis sont compétents."
+        }
+      ]
+    },
+    "privacy": {
+      "intro": "Cette politique explique quelles données Fekrti collecte, pourquoi et comment vous gardez la main dessus, conformément à la loi organique n° 2004-63 du 27 juillet 2004 relative à la protection des données à caractère personnel.",
+      "sections": [
+        {
+          "id": "donnees",
+          "title": "Données collectées",
+          "body": "Nom, e-mail, téléphone (facultatif), gouvernorat, langue, rôle et offre. Pour les projets : les informations que vous publiez. Nous enregistrons aussi vos actions sur la plateforme (j'aime, notes, marques d'intérêt, messages)."
+        },
+        {
+          "id": "finalites",
+          "title": "Pourquoi nous les utilisons",
+          "body": "Pour faire fonctionner votre compte, mettre en relation porteurs et investisseurs, calculer le classement, modérer les contenus et vous envoyer la newsletter si votre offre l'inclut."
+        },
+        {
+          "id": "partage",
+          "title": "Qui y a accès",
+          "body": "Le public voit un aperçu limité des projets. Les investisseurs inscrits voient le détail. Les documents ne sont partagés qu'après accord du porteur. Nous ne vendons pas vos données."
+        },
+        {
+          "id": "conservation",
+          "title": "Durée de conservation",
+          "body": "Vos données sont conservées tant que votre compte est actif, puis supprimées ou anonymisées dans un délai de 12 mois, sauf obligation légale de conservation."
+        },
+        {
+          "id": "securite",
+          "title": "Sécurité",
+          "body": "Les mots de passe sont chiffrés, les échanges passent par une connexion sécurisée et l'accès interne est limité aux personnes qui en ont besoin."
+        },
+        {
+          "id": "droits",
+          "title": "Vos droits",
+          "body": "Vous pouvez accéder à vos données, les rectifier, vous opposer à leur traitement ou demander leur suppression, en écrivant à notre équipe depuis le bouton d'aide."
+        },
+        {
+          "id": "inpdp",
+          "title": "Réclamation auprès de l'INPDP",
+          "body": "Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir l'Instance Nationale de Protection des Données Personnelles (INPDP), autorité tunisienne de contrôle."
+        }
+      ]
+    },
+    "risk": {
+      "intro": "Investir dans un projet ou une jeune entreprise est risqué. Lisez ces points avant toute décision.",
+      "sections": [
+        {
+          "id": "perte",
+          "title": "Risque de perte en capital",
+          "body": "Une grande partie des jeunes entreprises échouent. Vous pouvez perdre tout ou partie de la somme investie. N'investissez que ce que vous pouvez vous permettre de perdre."
+        },
+        {
+          "id": "liquidite",
+          "title": "Risque d'illiquidité",
+          "body": "Les parts d'une jeune entreprise sont difficiles à revendre. Votre argent peut rester bloqué plusieurs années, sans possibilité de sortie."
+        },
+        {
+          "id": "garantie",
+          "title": "Aucune garantie",
+          "body": "Aucun rendement, dividende ni plus-value n'est garanti. Les chiffres présentés par les porteurs sont des prévisions, pas des promesses."
+        },
+        {
+          "id": "conseil",
+          "title": "Fekrti n'est pas un conseiller",
+          "body": "Fekrti ne fournit aucun conseil en investissement et ne recommande aucun projet. Le classement reflète l'activité des membres, pas une évaluation financière."
+        },
+        {
+          "id": "fonds",
+          "title": "Fekrti ne détient pas de fonds",
+          "body": "Aucun paiement entre investisseurs et porteurs ne passe par Fekrti. Les accords se concluent directement entre les parties, sous leur responsabilité."
+        },
+        {
+          "id": "verification",
+          "title": "Faites vos vérifications",
+          "body": "Vérifiez l'identifiant RNE, les comptes et l'équipe. Faites-vous accompagner par un professionnel (expert-comptable, avocat, conseiller agréé) avant d'investir."
+        },
+        {
+          "id": "diversification",
+          "title": "Diversifiez",
+          "body": "Répartir vos investissements sur plusieurs projets réduit l'impact d'un échec isolé, sans supprimer le risque."
+        }
+      ]
+    }
+  }
+}

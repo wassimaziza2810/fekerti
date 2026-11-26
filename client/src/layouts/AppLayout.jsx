@@ -1,0 +1,114 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { Bell, LogOut, Settings, ShieldCheck } from 'lucide-react'
+import Logo from '../components/Logo'
+import LanguageSwitcher from '../components/LanguageSwitcher'
+import Avatar from '../components/Avatar'
+import { BOTTOM_NAV, TOP_NAV } from '../components/navConfig'
+import { FloatingHelp } from '../components/Contact'
+import { useAuth } from '../context/AuthContext'
+import { homeFor } from '../services/authService'
+
+const WORLD_BG = { owner: 'bg-sand-50', investor: 'bg-navy-50', admin: 'bg-ink-50' }
+
+// NavLink ignores ?query and #hash, so the investor tabs (Radar / Search / Favorites) need their own match.
+function isItemActive(item, loc) {
+  const [path, ...restParts] = item.to.split(/(?=[?#])/)
+  const rest = restParts.join('')
+  if (item.end ? loc.pathname !== path : !loc.pathname.startsWith(path)) return false
+  const hash = rest.includes('#') ? '#' + rest.split('#')[1] : ''
+  return hash ? loc.hash === hash : !loc.hash || !BOTTOM_NAV.investor.some((i) => i.to.endsWith(loc.hash))
+}
+
+function UserMenu() {
+  const { t } = useTranslation()
+  const { user, logout } = useAuth()
+  const [open, setOpen] = useState(false)
+  const ref = useRef(null)
+  useEffect(() => {
+    if (!open) return
+    const close = (e) => (e.key === 'Escape' || (e.type === 'mousedown' && !ref.current?.contains(e.target))) && setOpen(false)
+    document.addEventListener('mousedown', close)
+    document.addEventListener('keydown', close)
+    return () => (document.removeEventListener('mousedown', close), document.removeEventListener('keydown', close))
+  }, [open])
+
+  return (
+    <div className="relative" ref={ref}>
+      <button onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-haspopup="menu" aria-label={t('common.accountMenu')} className="rounded-full">
+        <Avatar name={user.fullName} src={user.avatarUrl} size="sm" />
+      </button>
+      {open && (
+        <div role="menu" className="absolute end-0 top-12 z-50 w-60 rounded-2xl border border-ink-100 bg-white p-2 shadow-xl shadow-navy-900/10">
+          <div className="border-b border-ink-100 px-3 pb-3 pt-1">
+            <p className="truncate font-semibold text-navy-900">{user.fullName}</p>
+            <p className="truncate text-sm text-ink-600">{user.email}</p>
+          </div>
+          <Link role="menuitem" to="/settings" onClick={() => setOpen(false)} className="mt-1 flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm hover:bg-ink-50"><Settings className="h-4 w-4" aria-hidden />{t('nav.settings')}</Link>
+          <Link role="menuitem" to="/settings/verification" onClick={() => setOpen(false)} className="flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm hover:bg-ink-50"><ShieldCheck className="h-4 w-4" aria-hidden />{t('nav.verification')}</Link>
+          <button role="menuitem" onClick={() => logout()} className="flex min-h-[44px] w-full items-center gap-3 rounded-xl px-3 text-sm text-terracotta-700 hover:bg-terracotta-50"><LogOut className="h-4 w-4 flip-x" aria-hidden />{t('common.logout')}</button>
+        </div>
+      )}
+    </div>
+  )
+}
+
+export default function AppLayout() {
+  const { t } = useTranslation()
+  const { user } = useAuth()
+  const loc = useLocation()
+  const role = user.role
+
+  useEffect(() => {
+    if (!loc.hash) { window.scrollTo(0, 0); return }
+    document.getElementById(loc.hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, [loc.pathname, loc.hash])
+
+  return (
+    <div className={`min-h-dvh pb-20 md:pb-0 ${WORLD_BG[role]}`} data-world={role}>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-[70] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">{t('common.skipToContent')}</a>
+      <header className="sticky top-0 z-40 border-b border-ink-100 bg-white/90 backdrop-blur">
+        <div className="container-page flex h-16 items-center justify-between gap-3">
+          <Logo to={homeFor(role)} />
+          <nav aria-label={t('common.mainNav')} className="hidden items-center gap-1 md:flex">
+            {TOP_NAV[role].map((l) => (
+              <NavLink key={l.to} to={l.to} end={l.end} className={({ isActive }) => `whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition-colors ${isActive ? 'bg-navy-50 text-navy-900' : 'text-ink-600 hover:text-navy-900'}`}>
+                {t(`nav.${l.key}`)}
+              </NavLink>
+            ))}
+          </nav>
+          <div className="flex items-center gap-1.5">
+            <div className="hidden lg:block"><LanguageSwitcher /></div>
+            <Link to="/notifications" className="icon-btn text-navy-900 hover:bg-navy-50" aria-label={t('nav.notifications')}><Bell className="h-5 w-5" aria-hidden /></Link>
+            <UserMenu />
+          </div>
+        </div>
+      </header>
+
+      <main id="main"><Outlet /></main>
+      <FloatingHelp />
+
+      <nav aria-label={t('common.mobileNav')} className="fixed inset-x-0 bottom-0 z-40 border-t border-ink-100 bg-white pb-[env(safe-area-inset-bottom)] md:hidden">
+        <ul className="flex h-16 items-stretch justify-around">
+          {BOTTOM_NAV[role].map((item) => {
+            const active = isItemActive(item, loc)
+            const Icon = item.icon
+            return (
+              <li key={item.key} className="flex flex-1 justify-center">
+                <Link to={item.to} aria-current={active ? 'page' : undefined} className={`flex min-w-[56px] flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${active ? 'text-navy-900' : 'text-ink-500'}`}>
+                  {item.primary ? (
+                    <span className="-mt-6 flex h-12 w-12 items-center justify-center rounded-full bg-terracotta-600 text-white shadow-lg shadow-terracotta-600/30 ring-4 ring-white"><Icon className="h-6 w-6" aria-hidden /></span>
+                  ) : (
+                    <Icon className={`h-5 w-5 ${active ? 'stroke-[2.4]' : ''}`} aria-hidden />
+                  )}
+                  {t(`nav.${item.key}`)}
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
+      </nav>
+    </div>
+  )
+}

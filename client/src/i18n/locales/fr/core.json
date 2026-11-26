@@ -1,0 +1,209 @@
+{
+  "common": {
+    "login": "Se connecter",
+    "signup": "Créer un compte",
+    "logout": "Se déconnecter",
+    "mySpace": "Mon espace",
+    "goToMySpace": "Aller à mon espace",
+    "backHome": "Retour à l'accueil",
+    "menu": "Ouvrir le menu",
+    "close": "Fermer",
+    "mainNav": "Navigation principale",
+    "mobileNav": "Navigation rapide",
+    "accountMenu": "Menu du compte",
+    "skipToContent": "Aller au contenu",
+    "comingSoon": "Bientôt disponible"
+  },
+  "lang": {
+    "label": "Langue",
+    "fr": "Français",
+    "en": "English",
+    "ar": "العربية"
+  },
+  "nav": {
+    "explore": "Explorer",
+    "howItWorks": "Comment ça marche",
+    "pricing": "Offres",
+    "legalisation": "Espace RNE",
+    "home": "Accueil",
+    "atelier": "Atelier",
+    "launch": "Lancer",
+    "messages": "Messages",
+    "profile": "Profil",
+    "radar": "Radar",
+    "search": "Recherche",
+    "favorites": "Favoris",
+    "portfolio": "Portefeuille",
+    "notifications": "Notifications",
+    "settings": "Paramètres",
+    "verification": "Vérification d'identité",
+    "overview": "Vue d'ensemble",
+    "users": "Utilisateurs",
+    "projects": "Projets",
+    "reports": "Signalements"
+  },
+  "footer": {
+    "blurb": "Fekrti relie les porteurs de projets tunisiens aux investisseurs qui cherchent des idées fiables.",
+    "platform": "Plateforme",
+    "legal": "Légal",
+    "join": "Rejoindre",
+    "terms": "Conditions d'utilisation",
+    "privacy": "Confidentialité",
+    "risk": "Avertissement sur les risques",
+    "asOwner": "Je porte un projet",
+    "asInvestor": "J'investis",
+    "rights": "Tous droits réservés."
+  },
+  "errors": {
+    "EMAIL_TAKEN": "Cet e-mail a déjà un compte. Connectez-vous ou utilisez une autre adresse.",
+    "INVALID_CREDENTIALS": "E-mail ou mot de passe incorrect.",
+    "VALIDATION_ERROR": "Certains champs sont à corriger.",
+    "UNAUTHORIZED": "Connectez-vous pour continuer.",
+    "FORBIDDEN": "Cette action n'est pas autorisée pour votre compte.",
+    "TOKEN_EXPIRED": "Votre session a expiré. Reconnectez-vous.",
+    "INVALID_TOKEN": "Votre session n'est plus valide. Reconnectez-vous.",
+    "NOT_FOUND": "Élément introuvable.",
+    "TOO_MANY_REQUESTS": "Trop de tentatives. Réessayez dans quelques minutes.",
+    "NETWORK_ERROR": "Le serveur ne répond pas. Vérifiez votre connexion.",
+    "SERVER_ERROR": "Une erreur est survenue côté serveur. Réessayez.",
+    "WRONG_PASSWORD": "Le mot de passe actuel est incorrect."
+  },
+  "pages": {
+    "landing": {
+      "title": "Votre idée mérite d'être financée",
+      "desc": "Fekrti met en relation les porteurs de projets tunisiens et les investisseurs."
+    },
+    "explore": {
+      "title": "Explorer les projets",
+      "desc": "Un aperçu des projets en cours de financement."
+    },
+    "projectPreview": {
+      "title": "Aperçu du projet",
+      "desc": "Les détails complets sont réservés aux membres."
+    },
+    "howItWorks": {
+      "title": "Comment ça marche",
+      "desc": "De l'idée à la rencontre avec un investisseur, en quelques étapes."
+    },
+    "pricing": {
+      "title": "Offres",
+      "desc": "Basic, Pro et Pro+ : choisissez votre visibilité."
+    },
+    "legalisation": {
+      "title": "Espace RNE",
+      "desc": "Comprendre le Registre National des Entreprises."
+    },
+    "terms": {
+      "title": "Conditions d'utilisation",
+      "desc": "Les règles d'usage de Fekrti."
+    },
+    "privacy": {
+      "title": "Politique de confidentialité",
+      "desc": "Comment nous protégeons vos données."
+    },
+    "risk": {
+      "title": "Avertissement sur les risques",
+      "desc": "Investir comporte des risques de perte en capital."
+    },
+    "signupRole": {
+      "title": "Créer un compte",
+      "desc": "Vous portez un projet ou vous investissez ?"
+    },
+    "signupOwner": {
+      "title": "Inscription porteur de projet",
+      "desc": "Présentez votre idée aux investisseurs."
+    },
+    "signupInvestor": {
+      "title": "Inscription investisseur",
+      "desc": "Trouvez des projets fiables en Tunisie."
+    },
+    "login": {
+      "title": "Connexion",
+      "desc": "Heureux de vous revoir."
+    },
+    "forgotPassword": {
+      "title": "Mot de passe oublié",
+      "desc": "Récupérez l'accès à votre compte."
+    },
+    "forbidden": {
+      "title": "Accès refusé",
+      "desc": "Cette page n'est pas disponible pour votre type de compte."
+    },
+    "notFound": {
+      "title": "Page introuvable",
+      "desc": "Le lien est peut-être erroné, ou la page a été déplacée."
+    },
+    "ownerHome": {
+      "title": "Le Souk des idées",
+      "desc": "Votre accueil de porteur de projet."
+    },
+    "atelier": {
+      "title": "L'Atelier",
+      "desc": "Votre passeport, vos projets et vos échanges."
+    },
+    "launch": {
+      "title": "Rampe de lancement",
+      "desc": "Lancez votre projet en 5 étapes."
+    },
+    "ownerProject": {
+      "title": "Mon projet",
+      "desc": "Le détail de votre projet."
+    },
+    "investorHome": {
+      "title": "Le Radar",
+      "desc": "Les meilleurs projets du moment."
+    },
+    "investorProject": {
+      "title": "Fiche projet",
+      "desc": "Tout ce qu'il faut pour décider."
+    },
+    "portfolio": {
+      "title": "Mon portefeuille",
+      "desc": "Vos investissements et vos échanges."
+    },
+    "messages": {
+      "title": "Messages",
+      "desc": "Vos conversations."
+    },
+    "conversation": {
+      "title": "Conversation",
+      "desc": "Échange avec un membre."
+    },
+    "notifications": {
+      "title": "Notifications",
+      "desc": "Ce qui s'est passé récemment."
+    },
+    "settings": {
+      "title": "Paramètres",
+      "desc": "Langue, mot de passe et offre."
+    },
+    "verification": {
+      "title": "Vérification d'identité",
+      "desc": "Le statut de vérification de votre compte."
+    },
+    "adminOverview": {
+      "title": "Administration",
+      "desc": "Statistiques et tâches du jour."
+    },
+    "adminUsers": {
+      "title": "Utilisateurs",
+      "desc": "Liste et vérification des comptes."
+    },
+    "adminUser": {
+      "title": "Fiche utilisateur",
+      "desc": "Détail d'un compte."
+    },
+    "adminProjects": {
+      "title": "File de modération",
+      "desc": "Projets à examiner."
+    },
+    "adminProject": {
+      "title": "Examen du projet",
+      "desc": "Approuver ou refuser avec un motif."
+    },
+    "adminReports": {
+      "title": "Signalements",
+      "desc": "Traiter les signalements."
+    }
+  }
+}

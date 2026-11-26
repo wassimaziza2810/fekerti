@@ -1,0 +1,24 @@
+import api, { TOKEN_KEY } from './api'
+
+const USER_KEY = 'fekrti:user'
+
+function persist({ token, user }) {
+  localStorage.setItem(TOKEN_KEY, token)
+  localStorage.setItem(USER_KEY, JSON.stringify(user))
+  return user
+}
+
+export const authService = {
+  cachedUser: () => JSON.parse(localStorage.getItem(USER_KEY) || 'null'),
+  hasToken: () => Boolean(localStorage.getItem(TOKEN_KEY)),
+  register: (payload) => api.post('/auth/register', payload).then((r) => persist(r.data)),
+  login: (email, password) => api.post('/auth/login', { email, password }).then((r) => persist(r.data)),
+  me: () => api.get('/auth/me').then((r) => (localStorage.setItem(USER_KEY, JSON.stringify(r.data.user)), r.data.user)),
+  cacheUser: (user) => localStorage.setItem(USER_KEY, JSON.stringify(user)),
+  logout: () => {
+    localStorage.removeItem(TOKEN_KEY)
+    localStorage.removeItem(USER_KEY)
+  },
+}
+
+export const homeFor = (role) => ({ owner: '/owner', investor: '/investor', admin: '/admin' })[role] || '/'

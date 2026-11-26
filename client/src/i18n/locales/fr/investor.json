@@ -1,0 +1,222 @@
+{
+  "optional": "(facultatif)",
+  "cancel": "Annuler",
+  "hero": {
+    "kicker": "Le Radar",
+    "title": "Repérez les projets tunisiens qui méritent votre capital",
+    "text": "Fekrti classe les projets actifs selon les notes des investisseurs, leur traction et leur fraîcheur. Filtrez, notez et contactez les porteurs en direct.",
+    "searchLabel": "Rechercher un projet",
+    "searchPlaceholder": "Nom du projet, porteur ou mot-clé",
+    "searchHint": "Les résultats s'affichent pendant que vous tapez.",
+    "clearSearch": "Effacer la recherche"
+  },
+  "filters": {
+    "title": "Filtres",
+    "open": "Filtres",
+    "sector": "Secteur",
+    "allSectors": "Tous les secteurs",
+    "place": "Gouvernorat",
+    "allPlaces": "Toute la Tunisie",
+    "clear": "Effacer les filtres",
+    "none": "Classement général",
+    "loading": "Recherche en cours…",
+    "results_one": "{{count}} projet trouvé",
+    "results_other": "{{count}} projets trouvés",
+    "show_one": "Voir {{count}} projet",
+    "show_other": "Voir {{count}} projets"
+  },
+  "results": {
+    "title": "Résultats",
+    "emptyTitle": "Aucun projet ne correspond",
+    "emptyText": "Essayez un autre secteur, un autre gouvernorat ou un mot-clé plus court."
+  },
+  "top": {
+    "title": "Le Top 10 de Fekrti",
+    "text": "Classement mis à jour en continu : notes, likes et nouveauté.",
+    "podium": "Podium des trois premiers",
+    "rest": "Rangs suivants",
+    "more": "Voir plus ({{from}}–{{to}})",
+    "end": "Fin du classement",
+    "less": "Revenir au Top 10",
+    "emptyTitle": "Aucun projet actif pour l'instant",
+    "emptyText": "Les premiers projets validés apparaîtront ici."
+  },
+  "card": {
+    "of": "sur {{amount}}",
+    "fundedPct": "Financé à {{pct}} %",
+    "avg_one": "({{count}} avis)",
+    "avg_other": "({{count}} avis)",
+    "yours_one": "Votre note : {{count}}",
+    "yours_other": "Votre note : {{count}}",
+    "rateLabel": "Noter {{name}}",
+    "open": "Ouvrir la fiche de {{name}}",
+    "details": "Voir la fiche complète"
+  },
+  "interest": {
+    "cta": "Exprimer mon intérêt",
+    "title": "Votre intérêt pour {{name}}",
+    "text": "Le porteur reçoit votre profil. S'il accepte, vous accédez aux documents et à la messagerie.",
+    "messageLabel": "Un mot pour le porteur",
+    "placeholder": "Ex. : J'aimerais comprendre votre plan de déploiement à Sfax.",
+    "submit": "Envoyer mon intérêt",
+    "sending": "Envoi…",
+    "sent": "Intérêt envoyé à {{name}}. Vous serez notifié de sa réponse.",
+    "status": {
+      "pending": "Intérêt envoyé",
+      "accepted": "Intérêt accepté",
+      "declined": "Intérêt décliné"
+    }
+  },
+  "favorites": {
+    "title": "Mes favoris",
+    "text": "Les projets que vous avez aimés ou notés.",
+    "liked": "Aimés",
+    "rated": "Notés",
+    "empty": {
+      "cta": "Parcourir le Top",
+      "liked": {
+        "title": "Aucun projet aimé",
+        "text": "Touchez le cœur d'un projet pour le retrouver ici."
+      },
+      "rated": {
+        "title": "Aucun projet noté",
+        "text": "Donnez une note de 1 à 5 étoiles : elle aide aussi à classer les projets."
+      }
+    }
+  },
+  "contact": {
+    "title": "Une question sur un projet ?",
+    "text": "Notre équipe vous répond du lundi au samedi, 9h–18h, sur le canal de votre choix."
+  },
+  "project": {
+    "back": "Retour au Radar",
+    "pitch": "Le pitch",
+    "problem": "Le problème",
+    "solution": "La solution",
+    "useOfFunds": "Utilisation des fonds",
+    "team": "L'équipe",
+    "funding": "Financement",
+    "raised": "Levé",
+    "needed": "Objectif",
+    "investorsLabel": "Investisseurs",
+    "investors_one": "{{count}} investisseur",
+    "investors_other": "{{count}} investisseurs",
+    "rne": "RNE {{id}}",
+    "notFoundTitle": "Projet introuvable",
+    "notFoundText": "Ce projet n'existe pas ou n'est plus visible sur le Radar."
+  },
+  "ratings": {
+    "title": "Notes des investisseurs",
+    "stars_one": "{{count}} ★",
+    "stars_other": "{{count}} ★",
+    "rateIt": "Notez ce projet",
+    "change": "Modifier votre note"
+  },
+  "docs": {
+    "title": "Documents",
+    "none": "Le porteur n'a pas encore ajouté de document.",
+    "unlocked": "Le porteur a accepté votre intérêt : les documents sont accessibles.",
+    "locked_one": "{{count}} document verrouillé",
+    "locked_other": "{{count}} documents verrouillés",
+    "lockedHint": {
+      "none": "Exprimez votre intérêt. Les documents s'ouvrent dès que le porteur l'accepte.",
+      "pending": "Votre intérêt est en attente. Les documents s'ouvriront si le porteur l'accepte.",
+      "declined": "Le porteur a décliné votre intérêt pour le moment.",
+      "accepted": ""
+    },
+    "download": "Télécharger {{name}}",
+    "soon": "Le stockage des fichiers arrive bientôt."
+  },
+  "report": {
+    "cta": "Signaler",
+    "title": "Signaler {{name}}",
+    "reasonLabel": "Quel est le problème ?",
+    "reasonError": "Choisissez un motif.",
+    "reasons": {
+      "misleading": { "label": "Informations trompeuses", "hint": "Chiffres, équipe ou traction inexacts." },
+      "duplicate": { "label": "Doublon", "hint": "Le même projet est publié plusieurs fois." },
+      "inappropriate": { "label": "Contenu inapproprié", "hint": "Texte ou image choquant ou hors sujet." },
+      "fraud": { "label": "Suspicion de fraude", "hint": "Le projet semble faux ou malhonnête." }
+    },
+    "detailsLabel": "Détails",
+    "detailsPlaceholder": "Décrivez ce que vous avez constaté.",
+    "detailsError": "Ajoutez au moins 10 caractères pour aider la modération.",
+    "submit": "Envoyer le signalement",
+    "sending": "Envoi…",
+    "sent": "Signalement envoyé. L'équipe de modération va l'examiner."
+  },
+  "portfolio": {
+    "title": "Mon portefeuille",
+    "text": "{{name}}, voici vos investissements, vos coups de cœur et vos échanges avec les porteurs."
+  },
+  "info": {
+    "title": "Informations personnelles",
+    "fullName": "Nom complet",
+    "phone": "Téléphone",
+    "governorate": "Gouvernorat",
+    "noGovernorate": "Non précisé",
+    "language": "Langue préférée",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "reset": "Annuler les modifications",
+    "saved": "Informations enregistrées."
+  },
+  "rules": {
+    "required": "Ce champ est obligatoire.",
+    "fullNameLength": "Entre 2 et 80 caractères.",
+    "phoneFormat": "Numéro invalide. Exemple : +216 20 123 456.",
+    "email": "Adresse e-mail invalide.",
+    "governorate": "Choisissez un gouvernorat de la liste.",
+    "passwordLength": "Entre 8 et 72 caractères.",
+    "passwordDigit": "Ajoutez au moins un chiffre.",
+    "role": "Rôle invalide."
+  },
+  "top5": {
+    "title": "Mon top 5",
+    "text": "Les projets que vous avez le mieux notés.",
+    "emptyTitle": "Pas encore de classement",
+    "emptyText": "Notez des projets sur le Radar : vos 5 préférés apparaîtront ici.",
+    "emptyCta": "Noter des projets"
+  },
+  "invest": {
+    "title": "Mes investissements",
+    "projects": "Projets financés",
+    "total": "Total investi",
+    "bySector": "Répartition par secteur",
+    "legend": "Montant investi par secteur",
+    "colSector": "Secteur",
+    "colShare": "Part",
+    "colAmount": "Montant",
+    "other": "Autres",
+    "donutSummary_one": "Répartition de {{total}} sur {{count}} secteur : {{list}}.",
+    "donutSummary_other": "Répartition de {{total}} sur {{count}} secteurs. {{lead}} arrive en tête avec {{pct}} %. Détail : {{list}}.",
+    "on": "Investi le {{date}}",
+    "status": {
+      "funded": "Financé",
+      "raising": "En levée"
+    },
+    "emptyTitle": "Aucun investissement pour l'instant",
+    "emptyText": "Vos tickets apparaîtront ici avec leur montant, leur date et leur secteur.",
+    "emptyCta": "Trouver un projet"
+  },
+  "room": {
+    "title": "Salon des messages",
+    "open": "Salon ouvert",
+    "list": "Conversations avec les porteurs",
+    "pick": "Choisissez une conversation.",
+    "empty": "Pas encore de message",
+    "first": "Écrivez le premier message à ce porteur.",
+    "thread": "Échange avec {{name}}",
+    "write": "Écrire un message",
+    "send": "Envoyer",
+    "missing": "Cette conversation n'est plus disponible.",
+    "unread_one": "{{count}} message non lu",
+    "unread_other": "{{count}} messages non lus",
+    "lockedTitle": "Le salon est encore fermé",
+    "lockedText": "Il s'ouvre dès qu'un porteur accepte votre intérêt. Vous pourrez alors échanger directement avec lui ici.",
+    "lockedCta": "Exprimer mon intérêt sur un projet"
+  },
+  "toast": {
+    "error": "L'action n'a pas abouti. Réessayez."
+  }
+}

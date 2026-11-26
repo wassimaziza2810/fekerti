@@ -1,0 +1,393 @@
+{
+  "titles": {
+    "home": "The Idea Souk · Fekrti",
+    "atelier": "The Atelier · Fekrti",
+    "launch": "Launch pad · Fekrti",
+    "project": "{{name}} · Fekrti"
+  },
+  "launchCta": "Launch a project",
+  "rulesFirst": "Accept the Fekrti Charter first: it protects your idea and the investors.",
+  "loadError": "This part didn't load. Try again.",
+  "retry": "Try again",
+  "home": {
+    "hello": "Hello {{name}}",
+    "heroTitle": "Your idea belongs in the souk",
+    "heroText": "Fekrti puts your project in front of Tunisian investors looking for serious ideas. You present, they rate and show interest, and you choose who to talk to.",
+    "atelierLink": "Open my Atelier",
+    "stats": {
+      "label": "Fekrti today",
+      "launched": "projects launched",
+      "raised": "raised on the platform",
+      "investors": "active investors"
+    },
+    "fame": {
+      "title": "The investors who count",
+      "text": "The most active and best-known profiles in the community.",
+      "region": "Most active investors",
+      "prev": "Previous investors",
+      "next": "Next investors",
+      "active": "Active right now",
+      "ticket": "Ticket",
+      "deals": "{{count}} deals"
+    },
+    "mine": {
+      "title": "My projects",
+      "seeAll": "See all in the Atelier",
+      "emptyTitle": "No project yet",
+      "emptyText": "Your first launch takes about ten minutes. Keep your ID card and RNE identifier close by.",
+      "openStatus": "See {{name}} in the Atelier, status: {{status}}"
+    },
+    "similar": {
+      "title": "Launching in your sectors",
+      "text": "Only the logo, name and sector are shown: each project's details stay reserved for investors.",
+      "empty": "No comparable projects yet."
+    },
+    "plans": {
+      "title": "Your plan",
+      "text": "More visibility in the ranking, and a bigger discount on your launches."
+    },
+    "contact": {
+      "title": "Talk to the team",
+      "text": "A question about your file, the RNE or your plan? Reach us on whichever channel suits you."
+    },
+    "ads": {
+      "sponsored": "Sponsored",
+      "by": "From {{sponsor}}",
+      "hint": "Ads disappear with the Pro and Pro+ plans."
+    }
+  },
+  "plan": {
+    "saved": "{{plan}} plan activated.",
+    "paymentSoon": "Online payment is coming soon: nothing is charged for now."
+  },
+  "atelier": {
+    "title": "The Atelier",
+    "intro": "Your passport, your projects and your conversations in one place.",
+    "menu": "Atelier sections",
+    "sections": {
+      "passport": "Passport",
+      "charte": "Charter",
+      "projets": "Projects",
+      "finances": "Funding",
+      "notes": "Ratings",
+      "interets": "Interest",
+      "messages": "Messages",
+      "offre": "Plan"
+    }
+  },
+  "passport": {
+    "title": "Fekrti Passport",
+    "number": "No. {{id}}",
+    "role": "Project owner",
+    "memberSince": "Member since",
+    "governorate": "Governorate",
+    "noGovernorate": "Not set",
+    "rating": "Average rating",
+    "noRating": "Not rated yet",
+    "verified": "Identity verified",
+    "notVerified": "Identity not verified",
+    "edit": "Edit",
+    "formTitle": "My details",
+    "fullName": "Full name",
+    "phone": "Phone",
+    "phoneHint": "For example: +216 20 123 456",
+    "language": "Preferred language",
+    "chooseGovernorate": "Choose a governorate",
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "saved": "Your details are up to date."
+  },
+  "errors": {
+    "required": "This field is required.",
+    "fullNameLength": "Enter 2 to 120 characters.",
+    "phoneFormat": "Enter 8 to 15 digits, starting with + if needed.",
+    "governorate": "Choose a governorate from the list.",
+    "minLength": "Enter at least {{count}} characters.",
+    "maxLength": "{{count}} characters maximum.",
+    "amount": "Enter an amount between 1,000 and 10,000,000 TND.",
+    "rne": "Expected format: 7 digits then 1 letter, for example 0000120H.",
+    "file": "Choose an image (JPG, PNG or WebP) under 8 MB.",
+    "choose": "Pick an option from the list."
+  },
+  "charte": {
+    "title": "Fekrti Charter",
+    "text": "Seven simple commitments. Accepting them unlocks project launches.",
+    "rules": {
+      "honest": {
+        "title": "Honest numbers",
+        "text": "Amounts, clients, team: everything you publish can be checked."
+      },
+      "identity": {
+        "title": "One identity",
+        "text": "One account per person, under your real name."
+      },
+      "documents": {
+        "title": "Genuine documents",
+        "text": "Up-to-date ID card, passport and RNE, never altered."
+      },
+      "privacy": {
+        "title": "Confidentiality",
+        "text": "What an investor shares with you stays between you."
+      },
+      "respect": {
+        "title": "Respect",
+        "text": "Polite exchanges, even when the answer is no."
+      },
+      "promises": {
+        "title": "No promised returns",
+        "text": "Investing carries risk; never guarantee a return."
+      },
+      "report": {
+        "title": "Report abuse",
+        "text": "Something feels off? Let the Fekrti team know."
+      }
+    },
+    "accept": "I accept the Charter",
+    "accepting": "Saving…",
+    "accepted": "Charter accepted on {{date}}",
+    "acceptedToast": "Charter accepted. You can launch your project."
+  },
+  "board": {
+    "title": "My projects",
+    "text": "Every project goes through moderation before investors can see it.",
+    "columns": {
+      "pending": "Pending",
+      "active": "Activated",
+      "rejected": "Rejected"
+    },
+    "columnEmpty": {
+      "pending": "Nothing waiting for moderation.",
+      "active": "No visible project yet.",
+      "rejected": "No rejected project."
+    },
+    "reason": "Reason for rejection",
+    "resubmit": "Edit and resubmit",
+    "launchTile": "Launch a new project",
+    "launchTileText": "Five steps, with your draft saved automatically.",
+    "lockedTile": "Launch locked",
+    "lockedTileText": "Accept the Fekrti Charter to launch a project.",
+    "lockedTileLink": "Read the Charter",
+    "needed": "{{amount}} sought"
+  },
+  "resubmit": {
+    "title": "Edit and resubmit",
+    "intro": "Fix the points that were flagged. The project goes back to moderation as soon as you send it.",
+    "name": "Project name",
+    "pitch": "Pitch",
+    "problem": "The problem",
+    "solution": "The solution",
+    "amount": "Amount sought (TND)",
+    "send": "Resubmit for moderation",
+    "sending": "Sending…",
+    "cancel": "Cancel",
+    "done": "Project resubmitted. It's waiting for moderation again."
+  },
+  "trophies": {
+    "title": "Funding wall",
+    "text": "The projects that have already won people over.",
+    "raised": "raised",
+    "investors_one": "{{count}} investor",
+    "investors_other": "{{count}} investors",
+    "of": "of {{amount}}",
+    "timeline": "Investment history",
+    "unknownInvestor": "Investor",
+    "emptyTitle": "No funding yet",
+    "emptyText": "When an investor commits funds to one of your projects, it shows up here."
+  },
+  "ratings": {
+    "title": "Ratings received",
+    "count_one": "{{count}} rating",
+    "count_other": "{{count}} ratings",
+    "histogram": "Rating breakdown",
+    "starsRow": "{{stars}} stars: {{count}}",
+    "latest": "Latest feedback",
+    "on": "on {{project}}",
+    "emptyTitle": "No ratings yet",
+    "emptyText": "Investors rate activated projects. First feedback often arrives within a week."
+  },
+  "interests": {
+    "title": "Interest requests",
+    "text": "Accepting opens a conversation and unlocks the project documents for that investor.",
+    "for": "for {{project}}",
+    "accept": "Accept",
+    "decline": "Decline",
+    "accepted": "Documents unlocked and conversation opened.",
+    "openConversation": "Open the conversation",
+    "declined": "A polite notification was sent to the investor.",
+    "status": {
+      "pending": "Waiting for your answer",
+      "accepted": "Accepted",
+      "declined": "Declined"
+    },
+    "confirmTitle": "Decline {{name}}'s interest?",
+    "confirmText": "{{name}} will get a courteous notification and won't be able to see the documents for {{project}}.",
+    "confirmDecline": "Decline request",
+    "keep": "Keep request",
+    "emptyTitle": "No requests yet",
+    "emptyText": "When an investor is interested in one of your activated projects, their request lands here."
+  },
+  "room": {
+    "title": "Message room",
+    "locked": "Unlocks when an investor shows interest",
+    "lockedText": "Accept an interest request to open your first conversation.",
+    "unlocked": "Room unlocked",
+    "empty": "No conversations yet.",
+    "noMessages": "No messages yet. Say hello!",
+    "unread_one": "{{count}} unread",
+    "unread_other": "{{count}} unread",
+    "all": "All messages",
+    "you": "You: "
+  },
+  "myPlan": {
+    "title": "My plan",
+    "fee": "Launch fee",
+    "feeOriginal": "Base price {{amount}}",
+    "feeDiscount": "Your discount −{{value}}%",
+    "upgrade": "Upgrade my plan",
+    "top": "You already have the most complete plan.",
+    "modalTitle": "Choose a plan"
+  },
+  "launch": {
+    "title": "Launch pad",
+    "intro": "Five steps to liftoff. Your draft saves with every change.",
+    "savedAt": "Draft saved",
+    "saveFailed": "Draft too large for this browser: images aren't saved.",
+    "track": "Launch progress",
+    "liftoff": "Liftoff",
+    "stepOf": "Step {{step}} of 5",
+    "steps": {
+      "1": "Identity",
+      "2": "Company",
+      "3": "Project",
+      "4": "Funding",
+      "5": "Review and launch"
+    },
+    "goToStep": "Go to step {{step}}: {{name}}",
+    "back": "Back",
+    "next": "Continue",
+    "nextHint": "Fill in this step's fields to continue.",
+    "blocked": {
+      "title": "One last commitment before launching",
+      "text": "Launching is open to members who have accepted the Fekrti Charter. It takes a minute.",
+      "cta": "Read and accept the Charter"
+    },
+    "identity": {
+      "title": "Your identity",
+      "text": "Investors want to know who's behind the project. Choose your ID document.",
+      "type": "Document type",
+      "cin": "ID card (CIN)",
+      "passport": "Passport",
+      "front": "Front of the ID card",
+      "back": "Back of the ID card",
+      "passportPage": "Passport photo page",
+      "drop": "Choose a photo",
+      "dropHint": "JPG, PNG or WebP, 8 MB max",
+      "replace": "Replace",
+      "remove": "Remove",
+      "previewAlt": "Preview: {{name}}",
+      "privacy": "Your documents stay in this browser. Nothing is sent to our servers."
+    },
+    "company": {
+      "title": "Your company",
+      "rne": "RNE unique identifier",
+      "rneHint": "8 characters, no spaces.",
+      "anatomy": "Identifier anatomy",
+      "digits": "7 digits",
+      "letter": "1 control letter",
+      "example": "Example: 0000120H, the first 8 characters of the tax ID (matricule fiscal).",
+      "valid": "Valid format.",
+      "legal": "Understand the RNE",
+      "logo": "Project logo",
+      "logoHint": "Square works best, PNG or JPG.",
+      "preview": "Preview on a project card",
+      "previewName": "Your project"
+    },
+    "project": {
+      "title": "Your project",
+      "name": "Project name",
+      "sector": "Sector",
+      "governorate": "Governorate",
+      "pitch": "Pitch",
+      "pitchHint": "In two or three sentences: what you do and for whom.",
+      "problem": "The problem",
+      "problemHint": "What difficulty do your customers face today?",
+      "solution": "The solution",
+      "solutionHint": "How your project solves it, concretely.",
+      "choose": "Choose…",
+      "chars": "{{count}} / {{max}}"
+    },
+    "funding": {
+      "title": "Funding",
+      "amount": "Amount sought (TND)",
+      "amountHint": "Between 1,000 and 10,000,000 TND.",
+      "useOfFunds": "Use of funds",
+      "useOfFundsHint": "Hiring, equipment, marketing: what will each dinar pay for?",
+      "stage": "Project stage",
+      "team": "Team",
+      "teamHint": "You're added automatically as founder. Add the other members.",
+      "memberName": "Member {{n}} name",
+      "memberRole": "Member {{n}} role",
+      "namePlaceholder": "Name",
+      "rolePlaceholder": "Role",
+      "addMember": "Add a member",
+      "removeMember": "Remove member {{n}}"
+    },
+    "review": {
+      "title": "Review and launch",
+      "text": "Read everything once more. After launch, the project goes to moderation.",
+      "edit": "Edit",
+      "editStep": "Edit step {{name}}",
+      "idCin": "ID card front and back added",
+      "idPassport": "Passport added",
+      "team": "Team",
+      "teamOnlyYou": "Just you for now",
+      "fee": "Launch fee",
+      "base": "Base price",
+      "discount": "{{plan}} discount",
+      "total": "Total",
+      "pay": "Payment coming soon",
+      "payNote": "You can launch right now: the fee will be settled once online payment opens.",
+      "launch": "Launch the project",
+      "launching": "Launching…",
+      "missing": "Some information is missing: go back to the flagged steps."
+    },
+    "success": {
+      "title": "Liftoff",
+      "text": "{{name}} is waiting for moderation. You'll get a notification as soon as it's activated.",
+      "cta": "See my projects",
+      "home": "Back to the Souk"
+    },
+    "failed": "The launch didn't go through: the browser's storage is full or unavailable. Remove the logo or free some space, then try again."
+  },
+  "project": {
+    "back": "Back to the Atelier",
+    "forbiddenTitle": "This project isn't yours",
+    "forbiddenText": "Only a project's owner can see this page. Find your own projects in the Atelier.",
+    "notFoundTitle": "Project not found",
+    "notFoundText": "The link may be wrong, or the project was removed.",
+    "funding": "Funding",
+    "raisedOf": "{{raised}} raised of {{needed}}",
+    "percent": "{{value}}% of the goal",
+    "likes_one": "{{count}} like",
+    "likes_other": "{{count}} likes",
+    "ratings": "Ratings",
+    "pitch": "Pitch",
+    "problem": "The problem",
+    "solution": "The solution",
+    "useOfFunds": "Use of funds",
+    "team": "Team",
+    "investments": "Investments",
+    "noInvestments": "No investments yet.",
+    "interests": "Interest received",
+    "noInterests": "No interest requests for this project.",
+    "answer": "Answer in the Atelier",
+    "documents": "Documents",
+    "noDocuments": "No documents attached.",
+    "documentsNote": "Visible only to investors whose interest you accepted.",
+    "rejected": "Project rejected",
+    "pendingNote": "Under moderation. The team is checking your file, usually in under 48 hours.",
+    "rne": "RNE {{rne}}",
+    "createdAt": "Launched on {{date}}"
+  }
+}

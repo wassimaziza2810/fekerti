@@ -1,0 +1,140 @@
+{
+  "retry": "Try again",
+  "saving": "Saving…",
+  "messages": {
+    "realtimeHint": "Real-time chat is coming soon: new messages show up when you reopen the conversation.",
+    "listLabel": "Conversations",
+    "pick": "Pick a conversation to read and reply.",
+    "noConvTitle": "No conversations yet",
+    "emptyUnlocked": "Your inbox is open. A conversation starts as soon as an interest is accepted.",
+    "noMessages": "No messages yet",
+    "unread_one": "{{count}} unread message",
+    "unread_other": "{{count}} unread messages",
+    "notFoundTitle": "Conversation not found",
+    "notFoundText": "It doesn't exist or you're not part of it.",
+    "backToList": "Back to conversations",
+    "threadLabel": "Messages with {{name}}",
+    "firstMessage": "Write the first message to {{name}}.",
+    "you": "You",
+    "composerLabel": "Your message",
+    "composerPlaceholder": "Write a message…",
+    "composerHint": "Enter to send, Shift + Enter for a new line.",
+    "send": "Send",
+    "sendError": "The message didn't go through. Try again.",
+    "lockedOwner": "Unlocks when an investor shows interest",
+    "lockedOwnerText": "Accept an interest request to open your first conversation.",
+    "lockedOwnerCta": "See my interest requests",
+    "lockedInvestor": "Unlocks when a project owner accepts your interest",
+    "lockedInvestorText": "Show interest in a project: once the owner accepts, you can write to them.",
+    "lockedInvestorCta": "Explore the Radar",
+    "lockedCta": "Check your requests",
+    "adminTitle": "Messages are for members",
+    "adminText": "Owners and investors talk here after an interest is accepted. As an admin, you follow reports rather than conversations.",
+    "adminCta": "See reports"
+  },
+  "notifications": {
+    "markAll": "Mark all as read",
+    "allRead": "All notifications are read.",
+    "unreadCount_one": "{{count}} unread notification",
+    "unreadCount_other": "{{count}} unread notifications",
+    "upToDate": "You're all caught up.",
+    "unread": "Unread",
+    "emptyTitle": "Nothing new",
+    "emptyText": "Interests, ratings, messages and moderation decisions will show up here.",
+    "groups": {
+      "today": "Today",
+      "week": "This week",
+      "earlier": "Earlier"
+    },
+    "types": {
+      "interestReceived": "{{actor}} is interested in {{project}}.",
+      "interestAccepted": "{{actor}} accepted your interest in {{project}}. You can now write to them.",
+      "interestDeclined": "{{actor}} declined your interest in {{project}}. Thanks for taking a look.",
+      "newRating": "{{actor}} gave {{project}} {{stars}} stars.",
+      "projectApproved": "{{project}} is approved and visible to investors.",
+      "projectRejected": "{{project}} wasn't approved. Check the reason and resubmit.",
+      "newMessage": "New message from {{actor}} about {{project}}.",
+      "welcome": "Welcome to Fekrti! Complete your profile to get started.",
+      "planChanged": "Your plan was updated."
+    }
+  },
+  "settings": {
+    "intro": "Language, password, plan and account.",
+    "language": {
+      "title": "Language",
+      "text": "The interface language. It's saved to your account.",
+      "saved": "Language saved."
+    },
+    "password": {
+      "title": "Password",
+      "text": "Change it if you think it was shared.",
+      "current": "Current password",
+      "new": "New password",
+      "confirm": "Confirm new password",
+      "hint": "At least 8 characters, including a digit.",
+      "submit": "Change password",
+      "show": "Show",
+      "hide": "Hide",
+      "saved": "Password changed.",
+      "rules": {
+        "required": "This field is required.",
+        "passwordLength": "Between 8 and 72 characters.",
+        "passwordDigit": "Add at least one digit.",
+        "mismatch": "The two passwords don't match."
+      }
+    },
+    "plan": {
+      "title": "Plan",
+      "text": "Switch plans any time; the change is immediate.",
+      "saved": "You're now on the {{plan}} plan.",
+      "paymentSoon": "Online payment is coming soon. For now, switching plans is free.",
+      "investorNote": "Investor accounts have no subscription: Radar access is included.",
+      "adminNote": "Admin accounts have no plan."
+    },
+    "account": {
+      "title": "Account",
+      "email": "Email address",
+      "emailHint": "To change your email, contact the Fekrti team.",
+      "verifyHint": "Not verified yet",
+      "profile": "View my profile"
+    }
+  },
+  "verification": {
+    "intro": "A verified account builds trust with investors and owners alike.",
+    "stepperLabel": "Verification steps",
+    "status": {
+      "none": "Not verified",
+      "pending": "Pending",
+      "verified": "Verified"
+    },
+    "stepText": {
+      "none": "Add your ID document.",
+      "pending": "The team is reviewing your request.",
+      "verified": "The badge shows on your profile."
+    },
+    "whoChecks": "Verification is done by hand by the Fekrti team, who approve your account from the admin area.",
+    "verifiedTitle": "Your account is verified",
+    "verifiedText": "The verified badge shows next to your name.",
+    "pendingTitle": "Request sent",
+    "pendingText": "The Fekrti team gets back to you within 2 working days. Your status switches to \"Verified\" once approved.",
+    "backToSettings": "Back to settings",
+    "submitted": "Verification request sent.",
+    "upload": {
+      "title": "Your ID document",
+      "docType": "Document type",
+      "cin": "National ID card (CIN)",
+      "passport": "Passport",
+      "front": "Front of the CIN",
+      "back": "Back of the CIN",
+      "choose": "Choose a photo",
+      "formats": "JPG or PNG, up to {{max}} MB",
+      "previewAlt": "Preview: {{side}}",
+      "remove": "Remove photo",
+      "typeError": "Choose an image (JPG or PNG).",
+      "sizeError": "The image is over {{max}} MB. Choose a smaller file.",
+      "missing": "Add every requested side before sending.",
+      "localOnly": "Preview only: your photos stay in this browser and are not sent to any server.",
+      "submit": "Request verification"
+    }
+  }
+}

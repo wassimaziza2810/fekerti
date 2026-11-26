@@ -1,0 +1,41 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/cairo';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { --font-sans: 'Inter Variable', system-ui, sans-serif; }
+  html[lang='ar'] { --font-sans: 'Cairo Variable', 'Inter Variable', system-ui, sans-serif; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white font-sans text-ink-900 antialiased; line-height: 1.6; }
+  html[lang='ar'] body { line-height: 1.75; }
+  h1, h2, h3 { @apply text-navy-900; letter-spacing: -0.02em; font-weight: 650; text-wrap: balance; }
+  html[lang='ar'] :is(h1, h2, h3) { letter-spacing: 0; font-weight: 700; }
+  :focus-visible { @apply outline-none ring-2 ring-navy-700 ring-offset-2; }
+  .on-dark :focus-visible { @apply ring-emerald-400 ring-offset-navy-950; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 text-sm font-semibold transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-primary { @apply btn bg-navy-900 text-white hover:bg-navy-800; }
+  .btn-owner { @apply btn bg-terracotta-600 text-white hover:bg-terracotta-700; }
+  .btn-invest { @apply btn bg-emerald-600 text-white hover:bg-emerald-700; }
+  .btn-ghost { @apply btn text-navy-900 hover:bg-navy-50; }
+  .btn-outline { @apply btn border border-ink-200 bg-white text-navy-900 hover:border-navy-300; }
+  .icon-btn { @apply inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-200; }
+  .card { @apply rounded-2xl border border-ink-100 bg-white; }
+  .label { @apply mb-1.5 block text-sm font-medium text-ink-800; }
+  .input { @apply min-h-[44px] w-full rounded-xl border border-ink-200 bg-white px-3.5 text-base text-ink-900 placeholder:text-ink-400 focus:border-navy-700 focus:outline-none focus:ring-2 focus:ring-navy-700/20; }
+  .input-error { @apply border-terracotta-600 focus:border-terracotta-600 focus:ring-terracotta-600/20; }
+  .field-error { @apply mt-1.5 text-sm text-terracotta-700; }
+  .pill { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium; }
+  .skeleton { @apply relative overflow-hidden rounded-lg bg-ink-100; }
+  .skeleton::after { content: ''; @apply absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/60 to-transparent; }
+  .flip-x { @apply rtl:-scale-x-100; }
+}

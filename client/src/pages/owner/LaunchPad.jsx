@@ -1,0 +1,627 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import confetti from 'canvas-confetti'
+import {
+  Rocket, ScrollText, IdCard, BookUser, Upload, Trash2, ShieldCheck, Info, Check, ChevronLeft, ChevronRight, Plus, X, CreditCard, PenLine, CloudCheck, Landmark, Clock3,
+} from 'lucide-react'
+import tw from '../../../tailwind.config.js'
+import { useAuth } from '../../context/AuthContext'
+import { useToast } from '../../context/ToastContext'
+import ProjectLogo from '../../components/ProjectLogo'
+import { governorateLabel, sectorLabel, useDocumentTitle } from '../../components/owner/kit'
+import { projectService, referenceData } from '../../services/projectService'
+import { planById, launchFee, launchBaseFee } from '../../services/planService'
+import { formatTND, pick } from '../../services/format'
+
+const STEPS = [1, 2, 3, 4, 5]
+const LIMITS = { name: [2, 60], pitch: [40, 600], problem: [20, 400], solution: [20, 400], useOfFunds: [20, 400] }
+const STEP_FIELDS = {
+  1: ['cinFront', 'cinBack', 'passport'],
+  2: ['rne', 'logoDataUrl'],
+  3: ['name', 'sector', 'governorate', 'pitch', 'problem', 'solution'],
+  4: ['amountNeeded', 'useOfFunds', 'stage'],
+  5: [],
+}
+const EMPTY = { idType: 'cin', cinFront: null, cinBack: null, passport: null, rne: '', logoDataUrl: null, name: '', sector: '', governorate: '', pitch: '', problem: '', solution: '', amountNeeded: '', useOfFunds: '', stage: '', team: [] }
+const RNE_EXAMPLE = '0000120H'
+const c = tw.theme.extend.colors
+const CONFETTI = [c.terracotta[500], c.emerald[400], c.gold[400], c.navy[700], c.sand[300]]
+
+// TODO RNE: real verification against the Registre National des Entreprises API is coming soon
+const isValidRne = (v) => /^\d{7}[A-Z]$/.test(v)
+
+/** One validation source for every step: field -> translated message. */
+function validate(d, t) {
+  const e = {}
+  if (d.idType === 'cin') {
+    if (!d.cinFront) e.cinFront = t('owner.errors.required')
+    if (!d.cinBack) e.cinBack = t('owner.errors.required')
+  } else if (!d.passport) e.passport = t('owner.errors.required')
+  if (!isValidRne(d.rne)) e.rne = d.rne ? t('owner.errors.rne') : t('owner.errors.required')
+  if (!d.logoDataUrl) e.logoDataUrl = t('owner.errors.required')
+  for (const [k, [min, max]] of Object.entries(LIMITS)) {
+    const len = d[k].trim().length
+    if (!len) e[k] = t('owner.errors.required')
+    else if (len < min) e[k] = t('owner.errors.minLength', { count: min })
+    else if (len > max) e[k] = t('owner.errors.maxLength', { count: max })
+  }
+  for (const k of ['sector', 'governorate', 'stage']) if (!d[k]) e[k] = t('owner.errors.choose')
+  const amount = Number(d.amountNeeded)
+  if (!d.amountNeeded) e.amountNeeded = t('owner.errors.required')
+  else if (!(amount >= 1000 && amount <= 10000000)) e.amountNeeded = t('owner.errors.amount')
+  return e
+}
+
+/** Reads an image in the browser and downsizes it so the draft fits in localStorage. Nothing is uploaded. */
+function readImage(file, maxSide, type = 'image/jpeg') {
+  return new Promise((resolve, reject) => {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size > 8 * 1024 * 1024) return reject(new Error('file'))
+    const reader = new FileReader()
+    reader.onerror = reject
+    reader.onload = () => {
+      const img = new Image()
+      img.onerror = reject
+      img.onload = () => {
+        const scale = Math.min(1, maxSide / Math.max(img.width, img.height))
+        const canvas = document.createElement('canvas')
+        canvas.width = Math.round(img.width * scale)
+        canvas.height = Math.round(img.height * scale)
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height)
+        resolve(canvas.toDataURL(type, 0.82))
+      }
+      img.src = reader.result
+    }
+    reader.readAsDataURL(file)
+  })
+}
+
+function Track({ step, reachable, launched, onGo }) {
+  const { t } = useTranslation()
+  const fill = launched ? 100 : ((step - 1) / 5) * 100
+  return (
+    <nav aria-label={t('owner.launch.track')} className="relative overflow-hidden rounded-3xl bg-navy-950 px-4 pb-5 pt-6 text-white on-dark sm:px-8">
+      {[['start-[8%] top-3', 'h-1 w-1'], ['start-[34%] top-5', 'h-0.5 w-0.5'], ['start-[61%] top-2', 'h-1 w-1'], ['start-[83%] top-6', 'h-0.5 w-0.5'], ['start-[92%] top-2', 'h-1 w-1']].map(([pos, size]) => (
+        <span key={pos} className={`absolute ${pos} ${size} rounded-full bg-sand-100/60`} aria-hidden="true" />
+      ))}
+      <div className="relative mx-auto max-w-3xl">
+        <div className="absolute inset-x-5 top-5 h-1.5 rounded-full bg-navy-800" aria-hidden="true">
+          <motion.div className="relative h-full rounded-full bg-terracotta-500" initial={false} animate={{ width: `${fill}%` }} transition={{ duration: launched ? 0.9 : 0.4, ease: 'easeOut' }}>
+            <Rocket className="absolute -end-3 -top-2.5 h-6 w-6 rotate-45 text-gold-300 rtl:-rotate-[135deg]" aria-hidden />
+          </motion.div>
+        </div>
+        <ol className="relative flex justify-between">
+          {STEPS.map((s) => {
+            const current = s === step && !launched
+            const done = s < step || launched
+            const name = t(`owner.launch.steps.${s}`)
+            return (
+              <li key={s} className="flex w-11 flex-col items-center">
+                <button
+                  type="button"
+                  disabled={s > reachable || launched}
+                  onClick={() => onGo(s)}
+                  aria-current={current ? 'step' : undefined}
+                  aria-label={t('owner.launch.goToStep', { step: s, name })}
+                  className={`flex h-11 w-11 items-center justify-center rounded-full text-lg font-bold tabular-nums transition-colors duration-200 disabled:cursor-not-allowed ${
+                    current ? 'bg-terracotta-500 text-white ring-4 ring-terracotta-500/30' : done ? 'bg-emerald-500 text-navy-950' : 'bg-navy-800 text-navy-200'
+                  }`}
+                >
+                  {done ? <Check className="h-5 w-5" aria-hidden /> : 6 - s}
+                </button>
+                <span className={`mt-2 hidden whitespace-nowrap text-xs sm:block ${current ? 'font-semibold text-white' : 'text-navy-300'}`}>{name}</span>
+              </li>
+            )
+          })}
+          <li className="flex w-11 flex-col items-center">
+            <span className={`flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-300 ${launched ? 'bg-gold-400 text-navy-950' : 'border border-dashed border-navy-600 text-navy-300'}`}>
+              <Rocket className="h-5 w-5" aria-hidden />
+            </span>
+            <span className={`mt-2 hidden text-xs sm:block ${launched ? 'font-semibold text-gold-300' : 'text-navy-300'}`}>{t('owner.launch.liftoff')}</span>
+          </li>
+        </ol>
+        <p className="mt-4 text-center text-sm text-navy-200 sm:hidden" aria-live="polite">
+          {launched ? t('owner.launch.liftoff') : `${t('owner.launch.stepOf', { step })}: ${t(`owner.launch.steps.${step}`)}`}
+        </p>
+      </div>
+    </nav>
+  )
+}
+
+function FileDrop({ id, label, value, onChange, error, onError, alt }) {
+  const { t } = useTranslation()
+  const pickFile = async (e) => {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    if (!file) return
+    try {
+      onChange(await readImage(file, 1100))
+      onError(null)
+    } catch {
+      onError(t('owner.errors.file'))
+    }
+  }
+  return (
+    <div>
+      <p className="label" id={`${id}-label`}>{label}</p>
+      <input id={id} type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={pickFile} aria-labelledby={`${id}-label`} aria-describedby={error ? `${id}-err` : undefined} />
+      {value ? (
+        <div className="overflow-hidden rounded-2xl ring-1 ring-sand-200">
+          <img src={value} alt={t('owner.launch.identity.previewAlt', { name: alt })} className="aspect-[1.6] w-full bg-sand-100 object-cover" />
+          <div className="flex gap-2 bg-white p-2">
+            <label htmlFor={id} className="btn-ghost flex-1 cursor-pointer">
+              <Upload className="h-4 w-4" aria-hidden />
+              {t('owner.launch.identity.replace')}
+            </label>
+            <button type="button" onClick={() => onChange(null)} className="btn-ghost flex-1 text-terracotta-700">
+              <Trash2 className="h-4 w-4" aria-hidden />
+              {t('owner.launch.identity.remove')}
+            </button>
+          </div>
+        </div>
+      ) : (
+        <label htmlFor={id} className={`flex aspect-[1.6] cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed p-4 text-center transition-colors hover:bg-sand-100 ${error ? 'border-terracotta-500 bg-terracotta-50' : 'border-sand-300 bg-sand-50'}`}>
+          <Upload className="h-6 w-6 text-terracotta-600" aria-hidden />
+          <span className="font-semibold text-navy-900">{t('owner.launch.identity.drop')}</span>
+          <span className="text-xs text-ink-600">{t('owner.launch.identity.dropHint')}</span>
+        </label>
+      )}
+      {error && <p id={`${id}-err`} className="field-error">{error}</p>}
+    </div>
+  )
+}
+
+export default function LaunchPad() {
+  const { t, i18n } = useTranslation()
+  const toast = useToast()
+  const side = i18n.dir() === 'rtl' ? -1 : 1
+  const { user } = useAuth()
+  const reduce = useReducedMotion()
+  const [params, setParams] = useSearchParams()
+  useDocumentTitle(t('owner.titles.launch'))
+
+  const [draft, setDraft] = useState(() => ({ ...EMPTY, governorate: user.governorate || '', ...(projectService.getDraft() || {}) }))
+  const [touched, setTouched] = useState({})
+  const [fileErrors, setFileErrors] = useState({})
+  const [saved, setSaved] = useState(null) // 'ok' | 'partial'
+  const [launching, setLaunching] = useState(false)
+  const [launched, setLaunched] = useState(null)
+  const headingRef = useRef(null)
+  const done = useRef(false)
+
+  const errors = useMemo(() => validate(draft, t), [draft, t])
+  const stepErrors = (s) => STEP_FIELDS[s].filter((f) => errors[f])
+  const reachable = STEPS.find((s) => s < 5 && stepErrors(s).length) || 5
+  const step = Math.min(Math.max(Number(params.get('step')) || 1, 1), 5)
+
+  // Never land past the first unfinished step (e.g. a shared ?step=5 link).
+  useEffect(() => {
+    if (step > reachable && !launched) setParams({ step: String(reachable) }, { replace: true })
+  }, [step, reachable, launched, setParams])
+
+  // Autosave on change; if images make it too big for localStorage, save the text only.
+  useEffect(() => {
+    if (done.current) return
+    const id = setTimeout(() => {
+      try {
+        // Identity photos stay in memory only: never persist ID documents in localStorage.
+        projectService.saveDraft({ ...draft, cinFront: null, cinBack: null, passport: null })
+        setSaved('ok')
+      } catch {
+        try {
+          projectService.saveDraft({ ...draft, cinFront: null, cinBack: null, passport: null, logoDataUrl: null })
+        } catch {
+          /* storage unavailable: keep the draft in memory */
+        }
+        setSaved('partial')
+      }
+    }, 400)
+    return () => clearTimeout(id)
+  }, [draft])
+
+  const set = (k, v) => setDraft((d) => ({ ...d, [k]: v }))
+  const touch = (k) => setTouched((s) => ({ ...s, [k]: true }))
+  const shown = (k) => (touched[k] ? errors[k] : null)
+  const go = (s) => {
+    setParams({ step: String(s) })
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
+    setTimeout(() => headingRef.current?.focus(), 50)
+  }
+
+  const launch = async () => {
+    if (Object.keys(errors).length) return
+    setLaunching(true)
+    try {
+      // Identity files (CIN / passport) stay in the browser: they are not part of the launch payload.
+      const fields = ['name', 'pitch', 'problem', 'solution', 'useOfFunds', 'sector', 'governorate', 'stage', 'amountNeeded', 'rne', 'logoDataUrl']
+      const payload = Object.fromEntries(fields.map((k) => [k, draft[k]]))
+      const project = await projectService.launch({ ...payload, team: draft.team.filter((m) => m.name.trim()) })
+      done.current = true
+      projectService.clearDraft()
+      setLaunched(project)
+      if (!reduce) confetti({ particleCount: 160, spread: 80, origin: { y: 0.55 }, colors: CONFETTI, disableForReducedMotion: true })
+    } catch {
+      toast(t('owner.launch.failed'), 'error')
+    } finally {
+      setLaunching(false)
+    }
+  }
+
+  if (!user.acceptedRulesAt)
+    return (
+      <section className="container-page py-10 md:py-16">
+        <div className="mx-auto max-w-xl rounded-3xl border border-sand-200 bg-white p-6 text-start md:p-8">
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-terracotta-50 text-terracotta-600"><ScrollText className="h-6 w-6" aria-hidden /></span>
+          <h1 className="mt-4 text-2xl md:text-3xl">{t('owner.launch.blocked.title')}</h1>
+          <p className="mt-2 text-ink-600">{t('owner.launch.blocked.text')}</p>
+          <Link to="/owner/profile#charte" className="btn-owner mt-6">{t('owner.launch.blocked.cta')}</Link>
+        </div>
+      </section>
+    )
+
+  const inputCls = (k) => `input ${shown(k) ? 'input-error' : ''}`
+  const aria = (k) => ({ id: `lp-${k}`, 'aria-invalid': !!shown(k), 'aria-describedby': [shown(k) && `lp-${k}-err`, `lp-${k}-hint`].filter(Boolean).join(' ') || undefined })
+  const err = (k) => shown(k) && <p id={`lp-${k}-err`} className="field-error">{shown(k)}</p>
+
+  const text = (k, label, hint, rows = 0) => {
+    const max = LIMITS[k]?.[1]
+    const props = { ...aria(k), value: draft[k], onChange: (e) => set(k, e.target.value), onBlur: () => touch(k), className: `${inputCls(k)} ${rows ? 'py-2.5' : ''}` }
+    return (
+      <div>
+        <label htmlFor={`lp-${k}`} className="label">{label}</label>
+        {rows ? <textarea rows={rows} {...props} /> : <input {...props} />}
+        <div className="mt-1 flex justify-between gap-3 text-xs text-ink-500">
+          <span id={`lp-${k}-hint`}>{hint}</span>
+          {max && <span className="shrink-0 tabular-nums" aria-hidden="true">{t('owner.launch.project.chars', { count: draft[k].length, max })}</span>}
+        </div>
+        {err(k)}
+      </div>
+    )
+  }
+  const select = (k, label, options) => (
+    <div>
+      <label htmlFor={`lp-${k}`} className="label">{label}</label>
+      <select {...aria(k)} value={draft[k]} onChange={(e) => (set(k, e.target.value), touch(k))} onBlur={() => touch(k)} className={inputCls(k)}>
+        <option value="">{t('owner.launch.project.choose')}</option>
+        {options.map((o) => <option key={o.id} value={o.id}>{pick(o.label)}</option>)}
+      </select>
+      {err(k)}
+    </div>
+  )
+
+  const plan = user.subscriptionPlan || 'basic'
+  const previewProject = { name: draft.name || t('owner.launch.company.previewName'), logoDataUrl: draft.logoDataUrl, logo: { shape: 'spark', tone: 'terracotta' } }
+
+  const body = {
+    1: (
+      <>
+        <p className="text-ink-600">{t('owner.launch.identity.text')}</p>
+        <div role="radiogroup" aria-label={t('owner.launch.identity.type')} className="mt-5 inline-flex rounded-full bg-sand-100 p-1">
+          {[['cin', IdCard], ['passport', BookUser]].map(([type, Icon]) => (
+            <button
+              key={type}
+              type="button"
+              role="radio"
+              aria-checked={draft.idType === type}
+              onClick={() => set('idType', type)}
+              className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors ${draft.idType === type ? 'bg-white text-navy-900 shadow-sm' : 'text-ink-600 hover:text-navy-900'}`}
+            >
+              <Icon className="h-4 w-4" aria-hidden />
+              {t(`owner.launch.identity.${type}`)}
+            </button>
+          ))}
+        </div>
+        <div className={`mt-5 grid gap-4 ${draft.idType === 'cin' ? 'sm:grid-cols-2' : 'sm:max-w-sm'}`}>
+          {(draft.idType === 'cin' ? ['cinFront', 'cinBack'] : ['passport']).map((k) => {
+            const label = t(`owner.launch.identity.${k === 'cinFront' ? 'front' : k === 'cinBack' ? 'back' : 'passportPage'}`)
+            return <FileDrop key={k} id={`lp-${k}`} label={label} alt={label} value={draft[k]} onChange={(v) => set(k, v)} error={fileErrors[k]} onError={(m) => setFileErrors((f) => ({ ...f, [k]: m }))} />
+          })}
+        </div>
+        <p className="mt-5 flex items-start gap-2 rounded-2xl bg-emerald-50 p-3 text-sm text-emerald-900">
+          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+          {t('owner.launch.identity.privacy')}
+        </p>
+      </>
+    ),
+    2: (
+      <div className="grid gap-8">
+        <div>
+          <label htmlFor="lp-rne" className="label">{t('owner.launch.company.rne')}</label>
+          <input
+            {...aria('rne')}
+            dir="ltr"
+            inputMode="text"
+            autoComplete="off"
+            maxLength={8}
+            placeholder={RNE_EXAMPLE}
+            value={draft.rne}
+            onChange={(e) => set('rne', e.target.value.toUpperCase().replace(/[^0-9A-Z]/g, '').slice(0, 8))}
+            onBlur={() => touch('rne')}
+            className={`${inputCls('rne')} max-w-xs text-lg font-semibold tracking-[0.2em] tabular-nums`}
+          />
+          <p id="lp-rne-hint" className="mt-1 text-xs text-ink-500">{t('owner.launch.company.rneHint')}</p>
+          {err('rne')}
+          {isValidRne(draft.rne) && (
+            <p className="mt-1.5 flex items-center gap-1.5 text-sm font-medium text-emerald-700" role="status"><Check className="h-4 w-4" aria-hidden />{t('owner.launch.company.valid')}</p>
+          )}
+
+          <figure className="mt-5 rounded-2xl bg-sand-50 p-4 ring-1 ring-sand-200">
+            <figcaption className="text-sm font-semibold text-navy-900">{t('owner.launch.company.anatomy')}</figcaption>
+            <div dir="ltr" className="mt-3 flex gap-1 sm:gap-1.5" aria-hidden="true">
+              {RNE_EXAMPLE.split('').map((ph, i) => {
+                const ch = draft.rne[i]
+                const ok = ch && (i < 7 ? /\d/.test(ch) : /[A-Z]/.test(ch))
+                return (
+                  <span
+                    key={i}
+                    className={`flex h-11 flex-1 items-center justify-center rounded-lg text-base font-bold tabular-nums transition-colors duration-150 sm:h-12 sm:text-lg ${
+                      !ch ? 'bg-white text-ink-300 ring-1 ring-sand-200' : ok ? (i < 7 ? 'bg-navy-900 text-white' : 'bg-terracotta-600 text-white') : 'bg-terracotta-100 text-terracotta-800 ring-1 ring-terracotta-400'
+                    } ${i === 7 ? 'ms-1.5 sm:ms-3' : ''}`}
+                  >
+                    {ch || ph}
+                  </span>
+                )
+              })}
+            </div>
+            <div dir="ltr" className="mt-2 flex gap-1.5 text-xs sm:gap-3">
+              <span className="flex-[7] border-t-2 border-navy-900 pt-1 text-center text-navy-900" dir="auto">{t('owner.launch.company.digits')}</span>
+              <span className="flex-1 border-t-2 border-terracotta-600 pt-1 text-center text-terracotta-700" dir="auto">{t('owner.launch.company.letter')}</span>
+            </div>
+            <p className="mt-3 text-sm text-ink-600">{t('owner.launch.company.example')}</p>
+            <Link to="/legalisation" className="mt-2 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-navy-700 underline-offset-4 hover:underline">
+              <Landmark className="h-4 w-4" aria-hidden />
+              {t('owner.launch.company.legal')}
+            </Link>
+          </figure>
+        </div>
+
+        <div className="grid gap-5 sm:grid-cols-2 sm:items-start">
+          <div>
+            <p className="label" id="lp-logo-label">{t('owner.launch.company.logo')}</p>
+            <input
+              id="lp-logo"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              className="sr-only"
+              aria-labelledby="lp-logo-label"
+              onChange={async (e) => {
+                const file = e.target.files?.[0]
+                e.target.value = ''
+                if (!file) return
+                try {
+                  set('logoDataUrl', await readImage(file, 256, 'image/png'))
+                  setFileErrors((f) => ({ ...f, logo: null }))
+                } catch {
+                  setFileErrors((f) => ({ ...f, logo: t('owner.errors.file') }))
+                }
+              }}
+            />
+            <div className="flex flex-wrap gap-2">
+              <label htmlFor="lp-logo" className="btn-outline cursor-pointer">
+                <Upload className="h-4 w-4" aria-hidden />
+                {draft.logoDataUrl ? t('owner.launch.identity.replace') : t('owner.launch.identity.drop')}
+              </label>
+              {draft.logoDataUrl && (
+                <button type="button" onClick={() => set('logoDataUrl', null)} className="btn-ghost text-terracotta-700">
+                  <Trash2 className="h-4 w-4" aria-hidden />
+                  {t('owner.launch.identity.remove')}
+                </button>
+              )}
+            </div>
+            <p className="mt-1 text-xs text-ink-500">{t('owner.launch.company.logoHint')}</p>
+            {fileErrors.logo && <p className="field-error">{fileErrors.logo}</p>}
+          </div>
+          <figure>
+            <figcaption className="mb-2 text-xs text-ink-500">{t('owner.launch.company.preview')}</figcaption>
+            <div className="flex items-center gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-sand-200">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span key={draft.logoDataUrl || 'none'} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, transition: { duration: 0.12 } }} transition={{ duration: 0.2 }}>
+                  <ProjectLogo project={previewProject} size="lg" />
+                </motion.span>
+              </AnimatePresence>
+              <div className="min-w-0">
+                <p className="truncate text-lg font-semibold text-navy-900">{previewProject.name}</p>
+                <p className="truncate text-sm text-ink-600">{draft.sector ? sectorLabel(draft.sector) : '—'}</p>
+                <span className="pill mt-1.5 bg-gold-100 text-sand-900"><Clock3 className="h-3.5 w-3.5" aria-hidden />{t('ui.status.pending')}</span>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    ),
+    3: (
+      <div className="grid gap-5">
+        {text('name', t('owner.launch.project.name'), '')}
+        <div className="grid gap-5 sm:grid-cols-2">
+          {select('sector', t('owner.launch.project.sector'), referenceData.SECTORS)}
+          {select('governorate', t('owner.launch.project.governorate'), referenceData.GOVERNORATES)}
+        </div>
+        {text('pitch', t('owner.launch.project.pitch'), t('owner.launch.project.pitchHint'), 4)}
+        {text('problem', t('owner.launch.project.problem'), t('owner.launch.project.problemHint'), 3)}
+        {text('solution', t('owner.launch.project.solution'), t('owner.launch.project.solutionHint'), 3)}
+      </div>
+    ),
+    4: (
+      <div className="grid gap-6">
+        <div>
+          <label htmlFor="lp-amountNeeded" className="label">{t('owner.launch.funding.amount')}</label>
+          <input {...aria('amountNeeded')} type="number" inputMode="numeric" min={1000} max={10000000} step={500} value={draft.amountNeeded} onChange={(e) => set('amountNeeded', e.target.value)} onBlur={() => touch('amountNeeded')} className={`${inputCls('amountNeeded')} max-w-xs text-lg tabular-nums`} />
+          <p id="lp-amountNeeded-hint" className="mt-1 text-xs text-ink-500">
+            {Number(draft.amountNeeded) >= 1000 ? formatTND(Number(draft.amountNeeded)) : t('owner.launch.funding.amountHint')}
+          </p>
+          {err('amountNeeded')}
+        </div>
+        {text('useOfFunds', t('owner.launch.funding.useOfFunds'), t('owner.launch.funding.useOfFundsHint'), 3)}
+        <fieldset>
+          <legend className="label">{t('owner.launch.funding.stage')}</legend>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {referenceData.STAGES.map((s) => (
+              <label key={s.id} className={`flex min-h-[48px] cursor-pointer items-center justify-center rounded-xl px-3 text-center text-sm font-semibold ring-1 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-navy-700 ${draft.stage === s.id ? 'bg-terracotta-600 text-white ring-terracotta-600' : 'bg-white text-navy-900 ring-sand-200 hover:bg-sand-100'}`}>
+                <input type="radio" name="stage" value={s.id} checked={draft.stage === s.id} onChange={() => (set('stage', s.id), touch('stage'))} className="sr-only" />
+                {pick(s.label)}
+              </label>
+            ))}
+          </div>
+          {err('stage')}
+        </fieldset>
+        <fieldset>
+          <legend className="label">{t('owner.launch.funding.team')}</legend>
+          <p className="-mt-1 mb-3 text-xs text-ink-500">{t('owner.launch.funding.teamHint')}</p>
+          <ul className="space-y-2">
+            <AnimatePresence initial={false}>
+              {draft.team.map((m, i) => (
+                <motion.li key={m.key} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0, transition: { duration: 0.15 } }} className="flex gap-2">
+                  <input aria-label={t('owner.launch.funding.memberName', { n: i + 1 })} placeholder={t('owner.launch.funding.namePlaceholder')} value={m.name} onChange={(e) => set('team', draft.team.map((x) => (x.key === m.key ? { ...x, name: e.target.value } : x)))} className="input flex-1" />
+                  <input aria-label={t('owner.launch.funding.memberRole', { n: i + 1 })} placeholder={t('owner.launch.funding.rolePlaceholder')} value={m.role} onChange={(e) => set('team', draft.team.map((x) => (x.key === m.key ? { ...x, role: e.target.value } : x)))} className="input flex-1" />
+                  <button type="button" onClick={() => set('team', draft.team.filter((x) => x.key !== m.key))} aria-label={t('owner.launch.funding.removeMember', { n: i + 1 })} className="icon-btn shrink-0 text-ink-600 hover:bg-terracotta-50 hover:text-terracotta-700">
+                    <X className="h-5 w-5" aria-hidden />
+                  </button>
+                </motion.li>
+              ))}
+            </AnimatePresence>
+          </ul>
+          {draft.team.length < 8 && (
+            <button type="button" onClick={() => set('team', [...draft.team, { key: Date.now().toString(36), name: '', role: '' }])} className="btn-outline mt-3">
+              <Plus className="h-4 w-4" aria-hidden />
+              {t('owner.launch.funding.addMember')}
+            </button>
+          )}
+        </fieldset>
+      </div>
+    ),
+  }
+
+  const discount = planById(plan).discount
+  const summary = [
+    [1, [[t('owner.launch.identity.type'), draft.idType === 'cin' ? t('owner.launch.review.idCin') : t('owner.launch.review.idPassport')]]],
+    [2, [[t('owner.launch.company.rne'), <span key="rne" dir="ltr" className="tabular-nums">{draft.rne}</span>], [t('owner.launch.company.logo'), draft.logoDataUrl ? <ProjectLogo key="logo" project={previewProject} size="xs" /> : '—']]],
+    [3, [[t('owner.launch.project.name'), draft.name], [t('owner.launch.project.sector'), draft.sector && sectorLabel(draft.sector)], [t('owner.launch.project.governorate'), draft.governorate && governorateLabel(draft.governorate)], [t('owner.launch.project.pitch'), draft.pitch], [t('owner.launch.project.problem'), draft.problem], [t('owner.launch.project.solution'), draft.solution]]],
+    [4, [[t('owner.launch.funding.amount'), Number(draft.amountNeeded) ? formatTND(Number(draft.amountNeeded)) : '—'], [t('owner.launch.funding.useOfFunds'), draft.useOfFunds], [t('owner.launch.funding.stage'), pick(referenceData.STAGES.find((s) => s.id === draft.stage)?.label)], [t('owner.launch.review.team'), draft.team.filter((m) => m.name.trim()).map((m) => `${m.name}${m.role ? ` (${m.role})` : ''}`).join(', ') || t('owner.launch.review.teamOnlyYou')]]],
+  ]
+
+  body[5] = (
+    <div className="grid gap-4">
+      <p className="text-ink-600">{t('owner.launch.review.text')}</p>
+      {summary.map(([s, rows]) => (
+        <section key={s} aria-labelledby={`rv-${s}`} className={`rounded-2xl p-4 ring-1 ${stepErrors(s).length ? 'bg-terracotta-50 ring-terracotta-300' : 'bg-sand-50 ring-sand-200'}`}>
+          <div className="flex items-center justify-between gap-3">
+            <h3 id={`rv-${s}`} className="text-base">{t(`owner.launch.steps.${s}`)}</h3>
+            <Link to={`?step=${s}`} className="btn-ghost min-h-[44px] px-3 text-sm" aria-label={t('owner.launch.review.editStep', { name: t(`owner.launch.steps.${s}`) })}>
+              <PenLine className="h-4 w-4" aria-hidden />
+              {t('owner.launch.review.edit')}
+            </Link>
+          </div>
+          <dl className="mt-2 grid gap-2 text-sm sm:grid-cols-[10rem_1fr]">
+            {rows.map(([label, value]) => (
+              <div key={label} className="contents">
+                <dt className="text-ink-600">{label}</dt>
+                <dd className="whitespace-pre-line break-words text-ink-900">{value || '—'}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
+
+      <section aria-labelledby="rv-fee" className="rounded-2xl bg-navy-900 p-5 text-white on-dark">
+        <h3 id="rv-fee" className="text-base text-white">{t('owner.launch.review.fee')}</h3>
+        <dl className="mt-3 space-y-1.5 text-sm">
+          <div className="flex justify-between gap-3"><dt className="text-navy-200">{t('owner.launch.review.base')}</dt><dd className="tabular-nums text-navy-200 line-through">{formatTND(launchBaseFee(plan))}</dd></div>
+          <div className="flex justify-between gap-3"><dt className="text-navy-200">{t('owner.launch.review.discount', { plan: t(`ui.plans.${plan}.name`) })}</dt><dd className="tabular-nums text-emerald-300">−{discount}%</dd></div>
+          <div className="flex justify-between gap-3 border-t border-navy-700 pt-2 text-base font-semibold"><dt>{t('owner.launch.review.total')}</dt><dd className="text-2xl tabular-nums text-gold-300">{formatTND(launchFee(plan))}</dd></div>
+        </dl>
+        <button type="button" disabled className="btn mt-4 w-full bg-white/10 text-white">
+          <CreditCard className="h-4 w-4" aria-hidden />
+          {t('owner.launch.review.pay')}
+        </button>
+        <p className="mt-2 flex items-start gap-2 text-xs text-navy-200"><Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />{t('owner.launch.review.payNote')}</p>
+      </section>
+    </div>
+  )
+
+  const blocked = stepErrors(step).length > 0
+  const allValid = Object.keys(errors).length === 0
+
+  return (
+    <div className="min-h-[calc(100dvh-4rem)] bg-sand-50 pb-28 md:pb-16">
+      <div className="container-page pt-6 md:pt-10">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h1 className="text-3xl md:text-4xl">{t('owner.launch.title')}</h1>
+            <p className="mt-1 max-w-prose text-ink-600">{t('owner.launch.intro')}</p>
+          </div>
+          {saved && !launched && (
+            <p className={`inline-flex items-center gap-1.5 text-sm ${saved === 'ok' ? 'text-emerald-700' : 'text-terracotta-700'}`} role="status">
+              {saved === 'ok' ? <CloudCheck className="h-4 w-4" aria-hidden /> : <Info className="h-4 w-4" aria-hidden />}
+              {saved === 'ok' ? t('owner.launch.savedAt') : t('owner.launch.saveFailed')}
+            </p>
+          )}
+        </div>
+
+        <Track step={step} reachable={reachable} launched={!!launched} onGo={go} />
+
+        <div className="mx-auto mt-6 max-w-3xl">
+          {/* No exit-wait: rapid step changes could leave AnimatePresence stuck on the old step. */}
+          <>
+            {launched ? (
+              <motion.section key="success" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: 0.2 }} className="rounded-3xl bg-white p-6 text-start ring-1 ring-sand-200 md:p-10" aria-live="polite">
+                <motion.span initial={{ y: 20 }} animate={{ y: [20, -6, 0] }} transition={{ duration: 0.8 }} className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gold-400 text-navy-950">
+                  <Rocket className="h-8 w-8" aria-hidden />
+                </motion.span>
+                <h2 className="mt-5 text-3xl md:text-4xl">{t('owner.launch.success.title')}</h2>
+                <p className="mt-2 max-w-prose text-lg text-ink-600">{t('owner.launch.success.text', { name: launched.name })}</p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <Link to="/owner/profile#projets" className="btn-owner">{t('owner.launch.success.cta')}</Link>
+                  <Link to="/owner" className="btn-outline">{t('owner.launch.success.home')}</Link>
+                </div>
+              </motion.section>
+            ) : (
+              <motion.section
+                key={step}
+                initial={{ opacity: 0, x: 16 * side }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -12 * side, transition: { duration: 0.15 } }}
+                transition={{ duration: 0.24, ease: 'easeOut' }}
+                aria-labelledby="lp-step-title"
+                className="rounded-3xl bg-white p-5 ring-1 ring-sand-200 sm:p-8"
+              >
+                <p className="text-sm font-medium text-terracotta-700">{t('owner.launch.stepOf', { step })}</p>
+                <h2 id="lp-step-title" ref={headingRef} tabIndex={-1} className="mt-1 text-2xl focus:outline-none md:text-3xl">
+                  {t(`owner.launch.${['identity', 'company', 'project', 'funding', 'review'][step - 1]}.title`)}
+                </h2>
+                <div className="mt-4">{body[step]}</div>
+
+                <div className="mt-8 flex flex-col-reverse gap-3 border-t border-sand-200 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                  {step > 1 ? (
+                    <button type="button" onClick={() => go(step - 1)} className="btn-ghost">
+                      <ChevronLeft className="h-4 w-4 flip-x" aria-hidden />
+                      {t('owner.launch.back')}
+                    </button>
+                  ) : (
+                    <span />
+                  )}
+                  <div className="flex flex-col items-stretch gap-1.5 sm:items-end">
+                    {step < 5 ? (
+                      <button type="button" onClick={() => go(step + 1)} disabled={blocked} aria-describedby={blocked ? 'lp-next-hint' : undefined} className="btn-owner">
+                        {t('owner.launch.next')}
+                        <ChevronRight className="h-4 w-4 flip-x" aria-hidden />
+                      </button>
+                    ) : (
+                      <button type="button" onClick={launch} disabled={!allValid || launching} aria-describedby={!allValid ? 'lp-next-hint' : undefined} className="btn-owner h-14 px-8 text-base">
+                        <Rocket className="h-5 w-5" aria-hidden />
+                        {launching ? t('owner.launch.review.launching') : t('owner.launch.review.launch')}
+                      </button>
+                    )}
+                    {(step < 5 ? blocked : !allValid) && (
+                      <p id="lp-next-hint" className="text-xs text-ink-500">{step < 5 ? t('owner.launch.nextHint') : t('owner.launch.review.missing')}</p>
+                    )}
+                  </div>
+                </div>
+              </motion.section>
+            )}
+          </>
+        </div>
+      </div>
+    </div>
+  )
+}

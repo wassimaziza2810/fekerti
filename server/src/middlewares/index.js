@@ -1,0 +1,55 @@
+import jwt from 'jsonwebtoken'
+import { validationResult } from 'express-validator'
+import User from '../models/User.js'
+
+export class ApiError extends Error {
+  constructor(status, code, fields) {
+    super(code)
+    Object.assign(this, { status, code, fields })
+  }
+}
+
+export async function requireAuth(req, _res, next) {
+  const token = req.headers.authorization?.match(/^Bearer (.+)$/)?.[1]
+  if (!token) return next(new ApiError(401, 'UNAUTHORIZED'))
+  let sub
+  try {
+    ;({ sub } = jwt.verify(token, process.env.JWT_SECRET))
+  } catch (err) {
+    return next(new ApiError(401, err.name === 'TokenExpiredError' ? 'TOKEN_EXPIRED' : 'INVALID_TOKEN'))
+  }
+  // DB errors must stay 500s: turning them into 401 would log every user out during an outage.
+  try {
+    req.user = await User.findByPk(sub)
+  } catch (err) {
+    return next(err)
+  }
+  if (!req.user) return next(new ApiError(401, 'INVALID_TOKEN'))
+  next()
+}
+
+export const requireRole = (...roles) => (req, _res, next) => (roles.includes(req.user.role) ? next() : next(new ApiError(403, 'FORBIDDEN')))
+
+export function validate(req, _res, next) {
+  const result = validationResult(req)
+  if (result.isEmpty()) return next()
+  // fields: { email: 'isEmail', ... } — the client maps each to a translated message.
+  next(new ApiError(422, 'VALIDATION_ERROR', Object.fromEntries(result.array().map((e) => [e.path, e.msg]))))
+}
+
+export function notFound(_req, _res, next) {
+  next(new ApiError(404, 'NOT_FOUND'))
+}
+
+// eslint-disable-next-line no-unused-vars
+export function errorHandler(err, _req, res, _next) {
+  if (err.name === 'SequelizeUniqueConstraintError') err = new ApiError(409, 'EMAIL_TAKEN')
+  if (err.type === 'entity.parse.failed') err = new ApiError(400, 'VALIDATION_ERROR') // malformed JSON body
+  if (!(err instanceof ApiError)) {
+    console.error(err)
+    err = new ApiError(500, 'SERVER_ERROR')
+  }
+  res.status(err.status).json({ code: err.code, ...(err.fields && { fields: err.fields }) })
+}
+
+export const asyncH = (fn) => (req, res, next) => fn(req, res, next).catch(next)

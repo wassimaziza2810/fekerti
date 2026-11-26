@@ -1,0 +1,187 @@
+{
+  "roles": {
+    "owner": "صاحب مشروع",
+    "investor": "مستثمر",
+    "admin": "أدمين",
+    "ownerPlural": "أصحاب المشاريع",
+    "investorPlural": "المستثمرين",
+    "adminPlural": "الأدمين"
+  },
+  "overview": {
+    "intro": "شنوة يستنّى قرار اليوم، وكيفاش حالة المنصّة.",
+    "apiOffline": "الـ API ما تجاوبش",
+    "chartCategory": "الصنف",
+    "chartCount": "المشاريع",
+    "showTable": "ورّي الأرقام في جدول",
+    "sectorDetail": "{{amount}} تلمّو",
+    "tiles": {
+      "users": "المستعملين",
+      "usersSub": "{{owners}} أصحاب مشاريع، {{investors}} مستثمرين",
+      "projects": "المشاريع",
+      "projectsSub": "{{count}} يستنّاو المراجعة",
+      "reports": "بلاغات مفتوحة",
+      "reportsSub": "من {{count}} في المجموع",
+      "raised": "المجموع اللي تلمّ",
+      "raisedSub": "{{count}} مشاريع تموّلت"
+    },
+    "todo": {
+      "title": "اللي لازم يتعمل",
+      "text": "الأكثر استعجال الأوّل.",
+      "pending": "{{count}} مشاريع للمراجعة",
+      "pendingEmpty": "ما فما حتى مشروع يستنّى.",
+      "reports": "{{count}} بلاغات مفتوحة",
+      "reportsEmpty": "ما فما حتى بلاغ يستنّى.",
+      "unverified": "{{count}} حسابات موش مثبّتة",
+      "unverifiedEmpty": "الحسابات الكل مثبّتة.",
+      "seeAll": "شوف الكل"
+    },
+    "statusChart": "المشاريع حسب الحالة",
+    "statusChartText": "{{count}} مشروع على المنصّة.",
+    "sectorChart": "المشاريع حسب القطاع",
+    "sectorChartText": "الحالات الكل. حطّ الماوس على خطّ باش تشوف قدّاش تلمّ."
+  },
+  "users": {
+    "intro": "الحسابات الحقيقية متاع المنصّة. ثبّت الهوية بعد ما تراجع الوثائق.",
+    "all": "الكل",
+    "roleFilter": "فلتر حسب الدور",
+    "search": "الاسم ولا الإيميل",
+    "count": "{{count}} حساب",
+    "emptyTitle": "ما لقينا حتى حساب",
+    "emptyText": "جرّب اسم ولا إيميل ولا دور آخر.",
+    "clearFilters": "نحّي الفلاتر",
+    "cols": {
+      "name": "الاسم",
+      "role": "الدور",
+      "governorate": "الولاية",
+      "plan": "العرض",
+      "verified": "مثبّت",
+      "joined": "التسجيل",
+      "actions": "الإجراءات"
+    },
+    "yes": "إيه",
+    "no": "لا",
+    "joinedOn": "تسجّل في {{date}}",
+    "verify": "ثبّت",
+    "unverify": "نحّي التثبّت",
+    "verifyFor": "ثبّت {{name}}",
+    "unverifyFor": "نحّي التثبّت على {{name}}",
+    "verifiedToast": "{{name}} ولّى مثبّت.",
+    "unverifiedToast": "التثبّت تنحّى على {{name}}.",
+    "back": "ارجع للمستعملين",
+    "notFound": "المستعمل هذا ما لقيناهوش"
+  },
+  "user": {
+    "fields": {
+      "email": "الإيميل",
+      "phone": "التليفون",
+      "governorate": "الولاية",
+      "language": "اللغة المفضّلة",
+      "joined": "التسجيل",
+      "rules": "ميثاق فكرتي",
+      "verified": "الهوية مثبّتة"
+    },
+    "rulesOn": "قبلو في {{date}}",
+    "rulesNo": "مازال ما قبلوش",
+    "projects": "المشاريع متاعو ({{count}})",
+    "noProjects": "مازال ما طلّق حتى مشروع."
+  },
+  "projects": {
+    "intro": "المشاريع اللي تستنّى تجي الأولى، من الأقدم للأجدد.",
+    "all": "الكل",
+    "statusFilter": "فلتر حسب الحالة",
+    "search": "مشروع، صاحبو ولا RNE",
+    "queueEmpty": "ما فما حتى شي",
+    "queueEmptyText": "حتى مشروع ما يستنّى مراجعة. المشاريع الجدد باش يظهرو هوني.",
+    "emptyTitle": "ما لقينا حتى مشروع",
+    "emptyText": "جرّب اسم ولا حالة أخرى.",
+    "rowMeta": "{{owner}}، {{sector}}، {{place}}",
+    "raisedOf": "{{raised}} تلمّو من {{needed}}"
+  },
+  "project": {
+    "docTitle": "مراجعة: {{name}}",
+    "back": "ارجع للقائمة",
+    "notFound": "المشروع هذا ما لقيناهوش",
+    "submitted": "تبعث في {{date}}",
+    "currentReason": "سبب الرفض",
+    "noReason": "ما تسجّل حتى سبب.",
+    "content": "التقديم",
+    "team": "الفريق",
+    "documents": "الوثائق",
+    "noDocuments": "حتى وثيقة ما تزادت.",
+    "documentsNote": "الفيشيات مكتوبين للمراجعة؛ التحميل يجي مع التخزين أونلاين.",
+    "decision": "القرار",
+    "decisionText": {
+      "pending": "المشروع هذا يستنّى في المراجعة متاعك. المستثمرين يشوفوه كي تقبلو.",
+      "active": "المشروع هذا ظاهر. تنجم ديما ترفضو بسبب.",
+      "rejected": "المشروع هذا مرفوض. اقبلو كان صاحبو صلّح المشكل."
+    },
+    "approve": "اقبل المشروع",
+    "reject": "ارفض المشروع",
+    "approvedToast": "{{name}} تقبل وولّى ظاهر للمستثمرين.",
+    "rejectedToast": "{{name}} ترفض. صاحب المشروع وصلو السبب.",
+    "rejectTitle": "ارفض {{name}}",
+    "rejectText": "صاحب المشروع باش يشوف السبب هذا وينجم يصلّح ويعاود يبعث. كون واضح وعاونو.",
+    "reason": "سبب الرفض",
+    "reasonPlaceholder": "مثلا: معرّف RNE ما يتطابقش مع الشركة المقدّمة.",
+    "reasonRequired": "اكتب سبب باش صاحب المشروع يعرف شنوة يصلّح.",
+    "keepPending": "بطّل",
+    "confirmReject": "ارفض المشروع",
+    "rne": "المعرّف الوحيد في السجلّ الوطني للمؤسسات",
+    "rneValid": "الصيغة صحيحة: 7 أرقام وحرف مراقبة واحد.",
+    "rneInvalid": "الصيغة غير صحيحة: المطلوب 7 أرقام وحرف مراقبة واحد (مثال: 0000120H).",
+    "rneNote": "يتمّ التثبّت من الصيغة فقط. التحقّق لدى السجلّ الرسمي سيتوفّر قريبًا.",
+    "rneOpen": "افتح السجلّ الرسمي",
+    "facts": "باختصار",
+    "fields": {
+      "pitch": "التقديم",
+      "problem": "المشكلة",
+      "solution": "الحلّ",
+      "useOfFunds": "وين باش تمشي الفلوس",
+      "sector": "القطاع",
+      "governorate": "الولاية",
+      "stage": "المرحلة",
+      "amountNeeded": "المبلغ المطلوب",
+      "amountRaised": "اللي تلمّ"
+    },
+    "likes": "{{count}} إعجاب",
+    "ratings": "{{avg}} ({{count}} تقييم)",
+    "owner": "صاحب المشروع"
+  },
+  "reports": {
+    "intro": "بلاغات بعثوهم الأعضاء. كل قرار تنجم ترجع فيه.",
+    "filter": "فلتر حسب الحالة",
+    "all": "الكل",
+    "status": {
+      "open": "مفتوح",
+      "dismissed": "مسكّر",
+      "resolved": "المشروع موقوف",
+      "hidden": "المشروع مخبّي"
+    },
+    "reasons": {
+      "misleading": "معلومات مغلّطة",
+      "duplicate": "مشروع مكرّر",
+      "inappropriate": "محتوى موش لايق",
+      "fraud": "شبهة تحيّل",
+      "other": "سبب آخر"
+    },
+    "by": "بلّغ عليه {{name}}، {{when}}",
+    "anonymous": "عضو",
+    "unknownProject": "مشروع تفسخ",
+    "actions": {
+      "dismissed": "سكّر البلاغ",
+      "resolved": "وقّف المشروع",
+      "hidden": "خبّي المشروع",
+      "reopen": "عاود افتح البلاغ"
+    },
+    "toast": {
+      "dismissed": "البلاغ تسكّر.",
+      "resolved": "{{project}} توقّف.",
+      "hidden": "{{project}} تخبّى.",
+      "open": "البلاغ تعاود تفتح."
+    },
+    "emptyOpen": "ما فما حتى بلاغ مفتوح",
+    "emptyOpenText": "كل شي تعمل. البلاغات الجدد باش يظهرو هوني.",
+    "emptyTitle": "حتى بلاغ",
+    "emptyText": "ما فما شي في الصنف هذا للتوّا."
+  }
+}

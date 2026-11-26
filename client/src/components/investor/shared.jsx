@@ -1,0 +1,187 @@
+import { useEffect, useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Sprout, UtensilsCrossed, Palmtree, Cpu, Sun, HeartPulse, GraduationCap, Gem, Shirt, Truck, Wallet, Recycle, MapPin, Check, Hourglass, CircleX, Send } from 'lucide-react'
+import { Modal, ProgressBar } from '../ui'
+import { useToast } from '../../context/ToastContext'
+import { projectService, sectorById, governorateById } from '../../services/projectService'
+import { ratingService } from '../../services/ratingService'
+import { interestService } from '../../services/interestService'
+import { ratingStats } from '../../services/ranking'
+import { pick, formatCompactTND } from '../../services/format'
+
+const SECTOR_ICONS = { Sprout, UtensilsCrossed, Palmtree, Cpu, Sun, HeartPulse, GraduationCap, Gem, Shirt, Truck, Wallet, Recycle }
+
+/** The khatam: 8-point star from Tunisian zellige (two squares at 45deg). Used for medals and locked states. */
+export function Khatam({ className = 'h-10 w-10', children, ...rest }) {
+  const pts = Array.from({ length: 16 }, (_, i) => {
+    const r = i % 2 ? 31 : 48
+    const a = (Math.PI / 8) * i - Math.PI / 2
+    return `${50 + r * Math.cos(a)},${50 + r * Math.sin(a)}`
+  }).join(' ')
+  return (
+    <svg viewBox="0 0 100 100" className={className} aria-hidden="true" {...rest}>
+      <polygon points={pts} />
+      {children}
+    </svg>
+  )
+}
+
+export const sectorLabel = (id) => pick(sectorById(id)?.label) || id
+export const placeLabel = (id) => pick(governorateById(id)?.label) || id
+
+export function SectorIcon({ id, className = 'h-4 w-4' }) {
+  const Icon = SECTOR_ICONS[sectorById(id)?.icon] || Sprout
+  return <Icon className={className} aria-hidden />
+}
+
+/** Sector and governorate as two quiet tags. */
+export function ProjectTags({ project, dark = false }) {
+  const tone = dark ? 'bg-white/10 text-navy-100' : 'bg-navy-50 text-navy-800'
+  return (
+    <div className="flex flex-wrap gap-1.5">
+      <span className={`inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium ${tone}`}>
+        <SectorIcon id={project.sector} className="h-3.5 w-3.5" />
+        {sectorLabel(project.sector)}
+      </span>
+      <span className={`inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium ${tone}`}>
+        <MapPin className="h-3.5 w-3.5" aria-hidden />
+        {placeLabel(project.governorate)}
+      </span>
+    </div>
+  )
+}
+
+export function FundingBar({ project, compact = false }) {
+  const { t } = useTranslation()
+  const pct = Math.min(100, Math.round((project.amountRaised / project.amountNeeded) * 100) || 0)
+  return (
+    <div>
+      <div className="mb-1.5 flex items-baseline justify-between gap-2 text-xs tabular-nums">
+        <span className="text-ink-600">
+          <span className="font-semibold text-navy-900">{formatCompactTND(project.amountRaised)}</span>
+          {!compact && <> {t('investor.card.of', { amount: formatCompactTND(project.amountNeeded) })}</>}
+        </span>
+        <span className="font-semibold text-emerald-700">{pct} %</span>
+      </div>
+      <ProgressBar value={project.amountRaised} max={project.amountNeeded} label={t('investor.card.fundedPct', { pct })} />
+    </div>
+  )
+}
+
+/**
+ * Like, rating and interest state of one project for the logged-in investor.
+ * Like is optimistic. The service's like count excludes the user's own like, and the histogram includes their rating.
+ */
+export function useProjectActions(project, onChange) {
+  const { t } = useTranslation()
+  const toast = useToast()
+  const [liked, setLiked] = useState(project.liked)
+  const [myRating, setMyRating] = useState(project.myRating || 0)
+  const [status, setStatus] = useState(() => interestService.statusFor(project.id))
+
+  const baseRatings = useMemo(() => {
+    const r = { ...project.ratings }
+    if (project.myRating) r[project.myRating] = Math.max(0, (r[project.myRating] || 0) - 1)
+    return r
+  }, [project.ratings, project.myRating])
+  const ratings = { ...baseRatings }
+  if (myRating) ratings[myRating] = (ratings[myRating] || 0) + 1
+  const { average, count } = ratingStats(ratings)
+
+  const toggleLike = () => {
+    const next = !liked
+    setLiked(next)
+    projectService
+      .toggleLike(project.id)
+      .then((v) => (setLiked(v), onChange?.()))
+      .catch(() => (setLiked(!next), toast(t('investor.toast.error'), 'error')))
+  }
+
+  const rate = (stars) => {
+    const prev = myRating
+    setMyRating(stars)
+    ratingService
+      .rate(project.id, stars)
+      .then(() => onChange?.())
+      .catch(() => (setMyRating(prev), toast(t('investor.toast.error'), 'error')))
+  }
+
+  const express = (message) =>
+    interestService.express(project.id, message).then(() => {
+      setStatus('pending')
+      toast(t('investor.interest.sent', { name: project.name }), 'success')
+      onChange?.()
+    })
+
+  return { liked, likeCount: project.likes + (liked ? 1 : 0), toggleLike, myRating, rate, average, count, ratings, status, express }
+}
+
+/** "Express interest" button that reflects the interest status, plus its modal. */
+export function InterestAction({ project, status, onExpress, className = '' }) {
+  const { t } = useTranslation()
+  const [open, setOpen] = useState(false)
+  if (status !== 'none') {
+    const look = {
+      pending: ['bg-gold-100 text-sand-900', Hourglass],
+      accepted: ['bg-emerald-100 text-emerald-800', Check],
+      declined: ['bg-ink-100 text-ink-700', CircleX],
+    }[status] || ['bg-ink-100 text-ink-700', Hourglass]
+    const Icon = look[1]
+    return (
+      <span className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-sm font-semibold ${look[0]} ${className}`}>
+        <Icon className="h-4 w-4" aria-hidden />
+        {t(`investor.interest.status.${status}`)}
+      </span>
+    )
+  }
+  return (
+    <>
+      <button type="button" onClick={() => setOpen(true)} className={`btn-invest ${className}`}>
+        {t('investor.interest.cta')}
+      </button>
+      <InterestModal open={open} onClose={() => setOpen(false)} project={project} onSubmit={onExpress} />
+    </>
+  )
+}
+
+export function InterestModal({ open, onClose, project, onSubmit }) {
+  const { t } = useTranslation()
+  const [message, setMessage] = useState('')
+  const [busy, setBusy] = useState(false)
+  const max = 500
+  const submit = (e) => {
+    e.preventDefault()
+    setBusy(true)
+    onSubmit(message.trim())
+      .then(() => (setMessage(''), onClose()))
+      .finally(() => setBusy(false))
+  }
+  return (
+    <Modal open={open} onClose={onClose} title={t('investor.interest.title', { name: project.name })}>
+      <form onSubmit={submit} className="space-y-4">
+        <p className="text-sm text-ink-600">{t('investor.interest.text')}</p>
+        <div>
+          <label htmlFor={`interest-${project.id}`} className="label">
+            {t('investor.interest.messageLabel')} <span className="font-normal text-ink-500">{t('investor.optional')}</span>
+          </label>
+          <textarea id={`interest-${project.id}`} value={message} maxLength={max} onChange={(e) => setMessage(e.target.value)} rows={4} className="input py-2.5" placeholder={t('investor.interest.placeholder')} aria-describedby={`interest-count-${project.id}`} />
+          <p id={`interest-count-${project.id}`} className="mt-1 text-end text-xs tabular-nums text-ink-500">{message.length} / {max}</p>
+        </div>
+        <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+          <button type="button" onClick={onClose} className="btn-ghost">{t('investor.cancel')}</button>
+          <button type="submit" disabled={busy} className="btn-invest">
+            <Send className="h-4 w-4 flip-x" aria-hidden />
+            {busy ? t('investor.interest.sending') : t('investor.interest.submit')}
+          </button>
+        </div>
+      </form>
+    </Modal>
+  )
+}
+
+/** Sets the tab title. */
+export function useTitle(title) {
+  useEffect(() => {
+    document.title = `${title} | Fekrti`
+  }, [title])
+}

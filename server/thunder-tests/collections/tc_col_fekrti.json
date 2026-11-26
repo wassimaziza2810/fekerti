@@ -1,0 +1,416 @@
+{
+  "_id": "fekrti-col",
+  "colName": "Fekrti API",
+  "created": "2026-11-26T00:00:00.000Z",
+  "sortNum": 10,
+  "folders": [],
+  "settings": {},
+  "requests": [
+    {
+      "_id": "fekrti-1",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "Health",
+      "url": "{{baseUrl}}/health",
+      "method": "GET",
+      "sortNum": 10,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-2",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "Register owner",
+      "url": "{{baseUrl}}/auth/register",
+      "method": "POST",
+      "sortNum": 20,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"fullName\": \"Nour Ayari\",\n  \"email\": \"nour.ayari@example.tn\",\n  \"password\": \"Secret123\",\n  \"role\": \"owner\",\n  \"governorate\": \"bizerte\",\n  \"phone\": \"+216 22 000 111\",\n  \"preferredLanguage\": \"fr\",\n  \"acceptRules\": true\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.token",
+          "action": "setto",
+          "value": "{{token}}"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-3",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "Register duplicate → EMAIL_TAKEN",
+      "url": "{{baseUrl}}/auth/register",
+      "method": "POST",
+      "sortNum": 30,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"fullName\": \"Nour Ayari\",\n  \"email\": \"nour.ayari@example.tn\",\n  \"password\": \"Secret123\",\n  \"role\": \"owner\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "409"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-4",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "Register invalid → VALIDATION_ERROR",
+      "url": "{{baseUrl}}/auth/register",
+      "method": "POST",
+      "sortNum": 40,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"fullName\": \"x\",\n  \"email\": \"bad\",\n  \"password\": \"short\",\n  \"role\": \"admin\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "422"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-5",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "Login wrong password",
+      "url": "{{baseUrl}}/auth/login",
+      "method": "POST",
+      "sortNum": 50,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"owner.pro@fekrti.tn\",\n  \"password\": \"wrong-pass1\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "401"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-6",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "Login owner (demo)",
+      "url": "{{baseUrl}}/auth/login",
+      "method": "POST",
+      "sortNum": 60,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"owner.pro@fekrti.tn\",\n  \"password\": \"{{demoPassword}}\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.token",
+          "action": "setto",
+          "value": "{{token}}"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-7",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "Me",
+      "url": "{{baseUrl}}/auth/me",
+      "method": "GET",
+      "sortNum": 70,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-8",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "Update profile + plan",
+      "url": "{{baseUrl}}/users/me",
+      "method": "PATCH",
+      "sortNum": 80,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"phone\": \"+216 98 112 233\",\n  \"preferredLanguage\": \"ar\",\n  \"subscriptionPlan\": \"proplus\",\n  \"acceptRules\": true\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-9",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "Change password (wrong current)",
+      "url": "{{baseUrl}}/users/me/password",
+      "method": "PATCH",
+      "sortNum": 90,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"currentPassword\": \"nope\",\n  \"newPassword\": \"NewPass123\"\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "400"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-10",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "Admin list as owner → FORBIDDEN",
+      "url": "{{baseUrl}}/admin/users",
+      "method": "GET",
+      "sortNum": 100,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-11",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "Login admin",
+      "url": "{{baseUrl}}/auth/login",
+      "method": "POST",
+      "sortNum": 110,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"admin@fekrti.tn\",\n  \"password\": \"{{adminPassword}}\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.token",
+          "action": "setto",
+          "value": "{{token}}"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-12",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "Admin list owners",
+      "url": "{{baseUrl}}/admin/users?role=owner",
+      "method": "GET",
+      "sortNum": 120,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-13",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "Admin get user 2",
+      "url": "{{baseUrl}}/admin/users/2",
+      "method": "GET",
+      "sortNum": 130,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-14",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "Admin verify user 2",
+      "url": "{{baseUrl}}/admin/users/2/verify",
+      "method": "PATCH",
+      "sortNum": 140,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"isVerified\": true\n}",
+        "form": []
+      },
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{token}}"
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-15",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "Me without token → UNAUTHORIZED",
+      "url": "{{baseUrl}}/auth/me",
+      "method": "GET",
+      "sortNum": 150,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "401"
+        }
+      ]
+    }
+  ]
+}

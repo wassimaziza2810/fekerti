@@ -1,0 +1,140 @@
+{
+  "retry": "Réessayer",
+  "saving": "Enregistrement…",
+  "messages": {
+    "realtimeHint": "Le chat en temps réel arrive bientôt : les nouveaux messages s'affichent quand vous rouvrez la conversation.",
+    "listLabel": "Conversations",
+    "pick": "Choisissez une conversation pour lire et répondre.",
+    "noConvTitle": "Aucune conversation pour l'instant",
+    "emptyUnlocked": "Votre messagerie est ouverte. Une conversation démarre dès qu'un intérêt est accepté.",
+    "noMessages": "Pas encore de message",
+    "unread_one": "{{count}} message non lu",
+    "unread_other": "{{count}} messages non lus",
+    "notFoundTitle": "Conversation introuvable",
+    "notFoundText": "Elle n'existe pas ou vous n'en faites pas partie.",
+    "backToList": "Retour aux conversations",
+    "threadLabel": "Messages avec {{name}}",
+    "firstMessage": "Écrivez le premier message à {{name}}.",
+    "you": "Vous",
+    "composerLabel": "Votre message",
+    "composerPlaceholder": "Écrire un message…",
+    "composerHint": "Entrée pour envoyer, Maj + Entrée pour aller à la ligne.",
+    "send": "Envoyer",
+    "sendError": "Le message n'est pas parti. Réessayez.",
+    "lockedOwner": "Se débloque quand un investisseur montre son intérêt",
+    "lockedOwnerText": "Acceptez une demande d'intérêt pour ouvrir votre première conversation.",
+    "lockedOwnerCta": "Voir mes demandes d'intérêt",
+    "lockedInvestor": "Se débloque quand un porteur accepte votre intérêt",
+    "lockedInvestorText": "Montrez votre intérêt pour un projet : dès que le porteur accepte, vous pouvez lui écrire.",
+    "lockedInvestorCta": "Explorer le Radar",
+    "lockedCta": "Voir où en sont les demandes",
+    "adminTitle": "La messagerie est réservée aux membres",
+    "adminText": "Les porteurs et les investisseurs échangent ici après un intérêt accepté. En tant qu'administrateur, vous suivez les signalements plutôt que les conversations.",
+    "adminCta": "Voir les signalements"
+  },
+  "notifications": {
+    "markAll": "Tout marquer comme lu",
+    "allRead": "Toutes les notifications sont lues.",
+    "unreadCount_one": "{{count}} notification non lue",
+    "unreadCount_other": "{{count}} notifications non lues",
+    "upToDate": "Vous êtes à jour.",
+    "unread": "Non lue",
+    "emptyTitle": "Rien de nouveau",
+    "emptyText": "Les intérêts, notes, messages et décisions de modération apparaîtront ici.",
+    "groups": {
+      "today": "Aujourd'hui",
+      "week": "Cette semaine",
+      "earlier": "Plus tôt"
+    },
+    "types": {
+      "interestReceived": "{{actor}} s'intéresse à {{project}}.",
+      "interestAccepted": "{{actor}} a accepté votre intérêt pour {{project}}. Vous pouvez lui écrire.",
+      "interestDeclined": "{{actor}} a décliné votre intérêt pour {{project}}, merci pour votre attention.",
+      "newRating": "{{actor}} a donné {{stars}} étoiles à {{project}}.",
+      "projectApproved": "{{project}} est validé et visible par les investisseurs.",
+      "projectRejected": "{{project}} n'a pas été validé. Consultez le motif et renvoyez-le.",
+      "newMessage": "Nouveau message de {{actor}} à propos de {{project}}.",
+      "welcome": "Bienvenue sur Fekrti ! Complétez votre profil pour commencer.",
+      "planChanged": "Votre offre a été mise à jour."
+    }
+  },
+  "settings": {
+    "intro": "Langue, mot de passe, offre et compte.",
+    "language": {
+      "title": "Langue",
+      "text": "La langue de l'interface. Elle est enregistrée sur votre compte.",
+      "saved": "Langue enregistrée."
+    },
+    "password": {
+      "title": "Mot de passe",
+      "text": "Changez-le si vous pensez qu'il a été partagé.",
+      "current": "Mot de passe actuel",
+      "new": "Nouveau mot de passe",
+      "confirm": "Confirmer le nouveau mot de passe",
+      "hint": "8 caractères minimum, dont au moins un chiffre.",
+      "submit": "Changer le mot de passe",
+      "show": "Afficher",
+      "hide": "Masquer",
+      "saved": "Mot de passe changé.",
+      "rules": {
+        "required": "Ce champ est obligatoire.",
+        "passwordLength": "Entre 8 et 72 caractères.",
+        "passwordDigit": "Ajoutez au moins un chiffre.",
+        "mismatch": "Les deux mots de passe ne sont pas identiques."
+      }
+    },
+    "plan": {
+      "title": "Offre",
+      "text": "Changez d'offre à tout moment ; le changement est immédiat.",
+      "saved": "Vous êtes passé à l'offre {{plan}}.",
+      "paymentSoon": "Le paiement en ligne arrive bientôt. Pour l'instant, le changement d'offre est gratuit.",
+      "investorNote": "Les comptes investisseurs n'ont pas d'abonnement : l'accès au Radar est inclus.",
+      "adminNote": "Les comptes administrateurs n'ont pas d'offre."
+    },
+    "account": {
+      "title": "Compte",
+      "email": "Adresse e-mail",
+      "emailHint": "Pour changer d'e-mail, contactez l'équipe Fekrti.",
+      "verifyHint": "Pas encore vérifié",
+      "profile": "Voir mon profil"
+    }
+  },
+  "verification": {
+    "intro": "Un compte vérifié inspire confiance aux investisseurs comme aux porteurs.",
+    "stepperLabel": "Étapes de vérification",
+    "status": {
+      "none": "Non vérifié",
+      "pending": "En cours",
+      "verified": "Vérifié"
+    },
+    "stepText": {
+      "none": "Ajoutez votre pièce d'identité.",
+      "pending": "L'équipe examine votre demande.",
+      "verified": "Le badge apparaît sur votre profil."
+    },
+    "whoChecks": "La vérification est faite à la main par l'équipe Fekrti, qui valide votre compte depuis l'espace administrateur.",
+    "verifiedTitle": "Votre compte est vérifié",
+    "verifiedText": "Le badge vérifié s'affiche à côté de votre nom.",
+    "pendingTitle": "Demande envoyée",
+    "pendingText": "L'équipe Fekrti revient vers vous sous 48 h ouvrées. Le statut passera à « Vérifié » dès validation.",
+    "backToSettings": "Retour aux paramètres",
+    "submitted": "Demande de vérification envoyée.",
+    "upload": {
+      "title": "Votre pièce d'identité",
+      "docType": "Type de pièce",
+      "cin": "Carte d'identité (CIN)",
+      "passport": "Passeport",
+      "front": "Recto de la CIN",
+      "back": "Verso de la CIN",
+      "choose": "Choisir une photo",
+      "formats": "JPG ou PNG, {{max}} Mo maximum",
+      "previewAlt": "Aperçu : {{side}}",
+      "remove": "Retirer la photo",
+      "typeError": "Choisissez une image (JPG ou PNG).",
+      "sizeError": "L'image dépasse {{max}} Mo. Choisissez un fichier plus léger.",
+      "missing": "Ajoutez toutes les faces demandées avant d'envoyer.",
+      "localOnly": "Aperçu uniquement : vos photos restent dans ce navigateur et ne sont envoyées à aucun serveur.",
+      "submit": "Demander la vérification"
+    }
+  }
+}
