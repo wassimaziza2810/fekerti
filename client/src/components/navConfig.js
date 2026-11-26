@@ -1,4 +1,4 @@
-import { Home, Hammer, Plus, MessageCircle, UserRound, Radar, Search, Heart, Briefcase, LayoutDashboard, Users, FolderKanban, Flag } from 'lucide-react'
+import { Home, Hammer, Plus, MessageCircle, UserRound, Radar, Search, Heart, Briefcase, LayoutDashboard, Users, FolderKanban, Flag, ShieldCheck } from 'lucide-react'
 
 // Mobile bottom nav: max 5 items per role (brief §9). `primary` renders as the raised center action.
 export const BOTTOM_NAV = {
@@ -16,7 +16,9 @@ export const BOTTOM_NAV = {
     { to: '/messages', key: 'messages', icon: MessageCircle },
     { to: '/investor/profile', key: 'portfolio', icon: Briefcase },
   ],
+  // The Verification Room is the admin's main work page; `badge` shows the pending count.
   admin: [
+    { to: '/admin/verifications', key: 'verifications', icon: ShieldCheck, badge: true },
     { to: '/admin', key: 'overview', icon: LayoutDashboard, end: true },
     { to: '/admin/users', key: 'users', icon: Users },
     { to: '/admin/projects', key: 'projects', icon: FolderKanban },
@@ -37,6 +39,7 @@ export const TOP_NAV = {
     { to: '/messages', key: 'messages' },
   ],
   admin: [
+    { to: '/admin/verifications', key: 'verifications', badge: true },
     { to: '/admin', key: 'overview', end: true },
     { to: '/admin/users', key: 'users' },
     { to: '/admin/projects', key: 'projects' },

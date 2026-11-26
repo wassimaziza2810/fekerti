@@ -59,7 +59,9 @@
       "projectUnfunded": "{{project}} ما لقاش تمويل في الوقت المحدّد.",
       "verificationApproved": "هويتك تثبّتت. شارة «متثبّت» ولّات ظاهرة في البروفيل متاعك.",
       "verificationChangesRequested": "التثبّت من هويتك لازمو تصليحات.",
-      "verificationRejected": "التثبّت من هويتك ترفض. شوف السبب."
+      "verificationRejected": "التثبّت من هويتك ترفض. شوف السبب.",
+      "ratingApproved": "التقييم متاعك على {{project}} تنشر.",
+      "ratingRejected": "التقييم متاعك على {{project}} ما تنشرش."
     }
   },
   "settings": {
@@ -210,6 +212,13 @@
       "pending": "هويتك قاعدة تتثبّت. تنجم تحكي مع صحاب المشاريع أوّل ما تتقبل.",
       "cta": "ثبّت هويتي",
       "toast": "ثبّت هويتك قبل باش تقيّم مشروع."
+    },
+    "status": {
+      "unverified": "موش متثبّت",
+      "pending": "يستنّى في التثبّت",
+      "changes_requested": "لازمو تصليحات",
+      "verified": "متثبّت",
+      "rejected": "مرفوض"
     }
   }
 }

@@ -12,7 +12,8 @@
     "mobileNav": "Navigation rapide",
     "accountMenu": "Menu du compte",
     "skipToContent": "Aller au contenu",
-    "comingSoon": "Bientôt disponible"
+    "comingSoon": "Bientôt disponible",
+    "cancel": "Annuler"
   },
   "lang": {
     "label": "Langue",
@@ -40,7 +41,10 @@
     "overview": "Vue d'ensemble",
     "users": "Utilisateurs",
     "projects": "Projets",
-    "reports": "Signalements"
+    "reports": "Signalements",
+    "verifications": "Vérifications",
+    "insights": "Statistiques",
+    "payments": "Paiements"
   },
   "footer": {
     "blurb": "Fekrti relie les porteurs de projets tunisiens aux investisseurs qui cherchent des idées fiables.",

@@ -196,5 +196,168 @@
     "emptyOpenText": "Tout est traité. Les nouveaux signalements arriveront ici.",
     "emptyTitle": "Aucun signalement",
     "emptyText": "Rien dans cette catégorie pour l'instant."
+  },
+  "room": {
+    "title": "Salle de vérification",
+    "intro": "Tout ce qui attend une décision, du plus ancien au plus récent. Pro et Pro+ passent en premier à âge égal.",
+    "tabsLabel": "Files de vérification",
+    "tabs": {
+      "owners": "Porteurs",
+      "investors": "Investisseurs",
+      "projects": "Projets",
+      "ratings": "Notes",
+      "conflicts": "Conflits RNE"
+    },
+    "search": "Nom, e-mail ou RNE",
+    "pendingCount": "{{count}} éléments en attente",
+    "age": {
+      "hours": "{{count}} h",
+      "days": "{{count}} j"
+    },
+    "empty": {
+      "title": "File vide",
+      "owners": "Aucun porteur en attente.",
+      "investors": "Aucun investisseur en attente.",
+      "projects": "Aucun projet en attente.",
+      "ratings": "Aucune note à modérer.",
+      "conflicts": "Aucun conflit RNE ouvert."
+    },
+    "rneStatus": {
+      "not_checked": "Non vérifié",
+      "verified": "Vérifié au RNE",
+      "mismatch": "Écart",
+      "not_found": "Introuvable",
+      "struck_off": "Radiée"
+    },
+    "kind": {
+      "owner": "Porteur de projet",
+      "investor": "Investisseur"
+    },
+    "ratings": {
+      "line": "{{name}} sur {{project}}",
+      "approve": "Publier",
+      "reject": "Refuser",
+      "reasonLabel": "Motif du refus",
+      "reasonRequired": "Indiquez le motif du refus.",
+      "approved": "Note publiée.",
+      "rejected": "Note refusée."
+    },
+    "conflicts": {
+      "title": "Même RNE :",
+      "attempt": "Tentative",
+      "existing": "Déjà enregistré",
+      "openAccount": "Ouvrir le compte",
+      "resolve": "Marquer comme traité",
+      "dismiss": "Ignorer",
+      "resolved": "Conflit traité.",
+      "dismissed": "Conflit ignoré."
+    },
+    "caseTitle": "Dossier de vérification",
+    "back": "Retour à la salle",
+    "ownerStatus": "Porteur : {{status}}",
+    "projectContent": "Contenu du projet",
+    "viewer": {
+      "none": "Aucune pièce reçue.",
+      "sides": "Pièces",
+      "zoomIn": "Zoomer",
+      "zoomOut": "Dézoomer",
+      "fit": "Taille réelle",
+      "rotate": "Pivoter",
+      "loading": "Chargement…",
+      "error": "Impossible d’ouvrir cette pièce.",
+      "alt": "Pièce d'identité",
+      "pdfTitle": "Pièce d'identité (PDF)",
+      "audited": "Chaque ouverture est enregistrée dans le journal. Suppression des fichiers prévue : {{date}}."
+    },
+    "rne": {
+      "title": "RNE",
+      "copy": "Copier le RNE",
+      "copied": "RNE copié.",
+      "open": "Ouvrir le site du RNE",
+      "how": "Cherchez l'identifiant sur le registre officiel, comparez avec l'entreprise, puis enregistrez le statut.",
+      "set": "Définir le statut RNE",
+      "note": "Note (facultatif)",
+      "save": "Enregistrer",
+      "saved": "Statut RNE enregistré."
+    },
+    "checklist": "Liste de contrôle",
+    "autoOk": "Contrôle automatique : conforme",
+    "autoProblem": "Contrôle automatique : à vérifier",
+    "lineNote": "Note (facultatif)",
+    "marks": {
+      "ok": "Conforme",
+      "problem": "Problème",
+      "unclear": "Pas clair"
+    },
+    "sections": {
+      "identity": "Identité",
+      "company": "Informations de l'entreprise",
+      "rne": "RNE",
+      "payment": "Paiement",
+      "content": "Contenu du projet"
+    },
+    "lines": {
+      "docType": "Type de pièce",
+      "docNumber": "Numéro (CIN : 8 chiffres, ou passeport)",
+      "nameMatch": "Le nom sur la pièce correspond au nom du compte",
+      "adult": "Date de naissance : majeur (18 ans et plus)",
+      "expiry": "Passeport non expiré",
+      "photo": "Photo lisible et non retouchée",
+      "legalName": "Raison sociale",
+      "legalForm": "Forme juridique",
+      "address": "Adresse et gouvernorat",
+      "creationDate": "Date de création",
+      "manager": "Le gérant correspond au titulaire de la pièce",
+      "matricule": "Matricule fiscal cohérent (8 premiers caractères = RNE)",
+      "activity": "L'activité correspond au secteur du projet",
+      "rneFormat": "Format RNE valide",
+      "rneUnique": "RNE unique sur Fekrti",
+      "feePaid": "Frais du projet payés (Flouci)",
+      "complete": "Contenu complet",
+      "notMisleading": "Contenu non trompeur",
+      "sectorAllowed": "Secteur autorisé",
+      "logo": "Logo correct"
+    },
+    "approve": "Approuver",
+    "requestChanges": "Demander des corrections",
+    "reject": "Refuser",
+    "closed": "Ce dossier est clos. Les décisions passées sont dans l’historique.",
+    "history": "Historique",
+    "noHistory": "Aucun événement pour le moment.",
+    "changesTitle": "Demander des corrections",
+    "rejectTitle": "Refuser le dossier",
+    "pickLines": "Marquez au moins une ligne « Problème » ou « Pas clair » à corriger.",
+    "reasonLabel": "Motif (obligatoire, visible par la personne)",
+    "noteLabel": "Message pour la personne (facultatif)",
+    "refundNote": "Un refus déclenche le remboursement de 50 % des frais du projet.",
+    "decided": {
+      "verified": "Identité vérifiée.",
+      "approved": "Projet approuvé.",
+      "changes_requested": "Corrections demandées.",
+      "rejected": "Dossier refusé."
+    },
+    "actions": {
+      "account_created": "Compte créé",
+      "identity_submitted": "Pièces envoyées",
+      "verification_pending": "En attente de vérification",
+      "verification_verified": "Identité vérifiée",
+      "verification_changes_requested": "Corrections demandées",
+      "verification_rejected": "Vérification refusée",
+      "file_viewed": "Pièce consultée",
+      "identity_files_purged": "Fichiers supprimés (délai de conservation)",
+      "project_draft": "Brouillon créé",
+      "project_submitted": "Projet envoyé",
+      "project_in_review": "Examen commencé",
+      "project_approved": "Projet approuvé",
+      "project_changes_requested": "Corrections demandées",
+      "project_rejected": "Projet refusé",
+      "project_unfunded": "Délai de financement écoulé",
+      "rne_status": "Statut RNE modifié",
+      "rne_conflict": "Conflit RNE",
+      "payment_success": "Paiement confirmé",
+      "payment_failed": "Paiement échoué",
+      "refund_due": "Remboursement à effectuer",
+      "refund_done": "Remboursement effectué"
+    }
   }
 }

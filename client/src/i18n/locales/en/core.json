@@ -12,7 +12,8 @@
     "mobileNav": "Quick navigation",
     "accountMenu": "Account menu",
     "skipToContent": "Skip to content",
-    "comingSoon": "Coming soon"
+    "comingSoon": "Coming soon",
+    "cancel": "Cancel"
   },
   "lang": {
     "label": "Language",
@@ -40,7 +41,10 @@
     "overview": "Overview",
     "users": "Users",
     "projects": "Projects",
-    "reports": "Reports"
+    "reports": "Reports",
+    "verifications": "Verifications",
+    "insights": "Insights",
+    "payments": "Payments"
   },
   "footer": {
     "blurb": "Fekrti connects Tunisian project owners with investors looking for reliable ideas.",

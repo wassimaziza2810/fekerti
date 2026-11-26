@@ -133,10 +133,22 @@
     "reasonLabel": "Quel est le problème ?",
     "reasonError": "Choisissez un motif.",
     "reasons": {
-      "misleading": { "label": "Informations trompeuses", "hint": "Chiffres, équipe ou traction inexacts." },
-      "duplicate": { "label": "Doublon", "hint": "Le même projet est publié plusieurs fois." },
-      "inappropriate": { "label": "Contenu inapproprié", "hint": "Texte ou image choquant ou hors sujet." },
-      "fraud": { "label": "Suspicion de fraude", "hint": "Le projet semble faux ou malhonnête." }
+      "misleading": {
+        "label": "Informations trompeuses",
+        "hint": "Chiffres, équipe ou traction inexacts."
+      },
+      "duplicate": {
+        "label": "Doublon",
+        "hint": "Le même projet est publié plusieurs fois."
+      },
+      "inappropriate": {
+        "label": "Contenu inapproprié",
+        "hint": "Texte ou image choquant ou hors sujet."
+      },
+      "fraud": {
+        "label": "Suspicion de fraude",
+        "hint": "Le projet semble faux ou malhonnête."
+      }
     },
     "detailsLabel": "Détails",
     "detailsPlaceholder": "Décrivez ce que vous avez constaté.",
@@ -218,5 +230,18 @@
   },
   "toast": {
     "error": "L'action n'a pas abouti. Réessayez."
+  },
+  "rating": {
+    "title": "Noter {{name}}",
+    "stars": "Votre note",
+    "comment": "Votre avis",
+    "hint": "20 caractères minimum. Restez factuel et respectueux.",
+    "starsRequired": "Choisissez une note de 1 à 5.",
+    "commentLength": "Écrivez au moins {{count}} caractères.",
+    "send": "Envoyer mon avis",
+    "sending": "Envoi…",
+    "sent": "Merci ! Votre avis sera publié après la vérification de l'équipe Fekrti.",
+    "awaiting": "en attente de vérification",
+    "rejected": "non publié"
   }
 }

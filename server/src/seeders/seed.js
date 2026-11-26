@@ -81,6 +81,8 @@ await Company.bulkCreate(
     rneStatus: 'verified', rneNote: 'Seed', rneCheckedAt: new Date(p.createdAt),
   })),
 )
+// Link every project to its company (same RNE).
+for (const c of await Company.findAll({ raw: true })) await Project.update({ companyId: c.id }, { where: { rne: c.rne } })
 await Investment.bulkCreate(PROJECTS.flatMap((p) => p.investments.map((x) => ({ projectId: p.id, investorId: inv(x.investorId), amount: x.amount, date: x.date, confirmedByOwner: true, confirmedByInvestor: true, createdAt: new Date(x.date), updatedAt: new Date(x.date) }))))
 await Rating.bulkCreate(FEEDBACK.map((f) => ({ projectId: f.projectId, investorId: inv(f.investorId), stars: f.stars, comment: f.comment, status: 'approved', moderatedAt: new Date(f.at), createdAt: new Date(f.at), updatedAt: new Date(f.at) })))
 await Interest.bulkCreate(INTERESTS.map((i) => ({ projectId: i.projectId, investorId: inv(i.investorId), message: i.message, status: i.status, createdAt: new Date(i.at), updatedAt: new Date(i.at) })))

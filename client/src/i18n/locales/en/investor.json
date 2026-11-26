@@ -133,10 +133,22 @@
     "reasonLabel": "What's wrong?",
     "reasonError": "Choose a reason.",
     "reasons": {
-      "misleading": { "label": "Misleading information", "hint": "Wrong figures, team or traction." },
-      "duplicate": { "label": "Duplicate", "hint": "The same project is posted more than once." },
-      "inappropriate": { "label": "Inappropriate content", "hint": "Offensive or off-topic text or image." },
-      "fraud": { "label": "Suspected fraud", "hint": "The project looks fake or dishonest." }
+      "misleading": {
+        "label": "Misleading information",
+        "hint": "Wrong figures, team or traction."
+      },
+      "duplicate": {
+        "label": "Duplicate",
+        "hint": "The same project is posted more than once."
+      },
+      "inappropriate": {
+        "label": "Inappropriate content",
+        "hint": "Offensive or off-topic text or image."
+      },
+      "fraud": {
+        "label": "Suspected fraud",
+        "hint": "The project looks fake or dishonest."
+      }
     },
     "detailsLabel": "Details",
     "detailsPlaceholder": "Describe what you noticed.",
@@ -218,5 +230,18 @@
   },
   "toast": {
     "error": "That didn't go through. Try again."
+  },
+  "rating": {
+    "title": "Rate {{name}}",
+    "stars": "Your rating",
+    "comment": "Your review",
+    "hint": "20 characters minimum. Stay factual and respectful.",
+    "starsRequired": "Choose a rating from 1 to 5.",
+    "commentLength": "Write at least {{count}} characters.",
+    "send": "Send my review",
+    "sending": "Sending…",
+    "sent": "Thank you! Your review will be published after the Fekrti team checks it.",
+    "awaiting": "awaiting review",
+    "rejected": "not published"
   }
 }

@@ -24,7 +24,7 @@ const ADMIN_DECISIONS = ['approved', 'changes_requested', 'rejected']
 /** Project fields the admin can flag, and that the owner may then change. */
 export const PROJECT_FIELDS = ['name', 'tagline', 'pitch', 'problem', 'solution', 'useOfFunds', 'amountNeeded', 'sector', 'governorate', 'stage', 'logo', 'rne', 'legalName', 'legalForm', 'matriculeFiscal', 'address', 'creationDate', 'managerName', 'activity']
 
-export async function moveProject(project, to, { actor = null, note = '', requestedChanges = null, transaction } = {}) {
+export async function moveProject(project, to, { actor = null, note = '', requestedChanges = null, checklist = null, transaction } = {}) {
   const from = project.status
   if (!PROJECT_FLOW[from]?.includes(to)) throw new ApiError(409, 'INVALID_TRANSITION')
   if (to === 'rejected' && !note.trim()) throw new ApiError(422, 'REASON_REQUIRED')
@@ -40,7 +40,7 @@ export async function moveProject(project, to, { actor = null, note = '', reques
   if (to === 'submitted') patch.rejectionReason = null
   await project.update(patch, { transaction })
   if (ADMIN_DECISIONS.includes(to)) {
-    await Verification.create({ subjectType: 'project', subjectId: project.id, status: to, decisionNote: note.trim() || null, requestedChanges, decidedBy: actor?.id, decidedAt: now }, { transaction })
+    await Verification.create({ subjectType: 'project', subjectId: project.id, status: to, checklist, decisionNote: note.trim() || null, requestedChanges, decidedBy: actor?.id, decidedAt: now }, { transaction })
   }
   await audit(actor?.id, `project.${to}`, 'project', project.id, { from, ...(note && { note }), ...(requestedChanges && { requestedChanges }) }, { transaction })
   await notify(project.ownerId, PROJECT_NOTE[to], { projectId: project.id, meta: requestedChanges ? { fields: requestedChanges } : null }, { transaction })
@@ -61,7 +61,7 @@ const USER_NOTE = { verified: 'verificationApproved', changes_requested: 'verifi
 /** ID fields the admin can flag for a new upload. */
 export const IDENTITY_FIELDS = ['type', 'documentNumber', 'fullNameOnId', 'birthDate', 'expiryDate', 'cinFront', 'cinBack', 'passport', 'company']
 
-export async function moveUser(user, to, { actor = null, note = '', requestedChanges = null, transaction } = {}) {
+export async function moveUser(user, to, { actor = null, note = '', requestedChanges = null, checklist = null, transaction } = {}) {
   const from = user.verificationStatus || 'unverified'
   if (from === to && to === 'pending') return user // a new upload while already waiting
   if (!USER_FLOW[from]?.includes(to)) throw new ApiError(409, 'INVALID_TRANSITION')
@@ -76,7 +76,7 @@ export async function moveUser(user, to, { actor = null, note = '', requestedCha
       const final = to === 'verified' || to === 'rejected'
       await doc.update({ status: to, reviewedBy: actor?.id, reviewedAt: now, purgeAfter: final ? new Date(now.getTime() + days('ID_RETENTION_DAYS', 30) * DAY) : null }, { transaction })
     }
-    await Verification.create({ subjectType: user.role, subjectId: String(user.id), status: to, decisionNote: note.trim() || null, requestedChanges, decidedBy: actor?.id, decidedAt: now }, { transaction })
+    await Verification.create({ subjectType: user.role, subjectId: String(user.id), status: to, checklist, decisionNote: note.trim() || null, requestedChanges, decidedBy: actor?.id, decidedAt: now }, { transaction })
     await notify(user.id, USER_NOTE[to], { meta: requestedChanges ? { fields: requestedChanges } : null }, { transaction })
   }
   await audit(actor?.id ?? user.id, `verification.${to}`, 'user', user.id, { from, ...(note && { note }), ...(requestedChanges && { requestedChanges }) }, { transaction })

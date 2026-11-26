@@ -61,7 +61,9 @@
       "projectUnfunded": "{{project}} found no funding within the deadline.",
       "verificationApproved": "Your identity is verified. The Verified badge now shows on your profile.",
       "verificationChangesRequested": "Your identity check needs changes.",
-      "verificationRejected": "Your identity check was rejected. See the reason."
+      "verificationRejected": "Your identity check was rejected. See the reason.",
+      "ratingApproved": "Your rating of {{project}} is published.",
+      "ratingRejected": "Your rating of {{project}} was not published."
     }
   },
   "settings": {
@@ -212,6 +214,13 @@
       "pending": "Your identity is being checked. You can contact owners as soon as it is verified.",
       "cta": "Verify my identity",
       "toast": "Verify your identity first to rate a project."
+    },
+    "status": {
+      "unverified": "Not verified",
+      "pending": "Waiting for review",
+      "changes_requested": "Changes requested",
+      "verified": "Verified",
+      "rejected": "Rejected"
     }
   }
 }

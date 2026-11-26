@@ -36,6 +36,8 @@ const AdminUser = lazy(() => import('./pages/admin/AdminUser'))
 const AdminProjects = lazy(() => import('./pages/admin/AdminProjects'))
 const AdminProject = lazy(() => import('./pages/admin/AdminProject'))
 const AdminReports = lazy(() => import('./pages/admin/AdminReports'))
+const VerificationRoom = lazy(() => import('./pages/admin/VerificationRoom'))
+const VerificationCase = lazy(() => import('./pages/admin/VerificationCase'))
 
 const Loading = () => (
   <div className="container-page space-y-4 py-16" aria-busy="true">
@@ -98,6 +100,8 @@ export default function App() {
                     <Route path="/admin/projects" element={<AdminProjects />} />
                     <Route path="/admin/projects/:id" element={<AdminProject />} />
                     <Route path="/admin/reports" element={<AdminReports />} />
+                    <Route path="/admin/verifications" element={<VerificationRoom />} />
+                    <Route path="/admin/verifications/:kind/:id" element={<VerificationCase />} />
                   </Route>
                 </Route>
               </Route>

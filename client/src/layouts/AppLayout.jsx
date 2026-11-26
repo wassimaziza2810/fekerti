@@ -7,6 +7,7 @@ import LanguageSwitcher from '../components/LanguageSwitcher'
 import Avatar from '../components/Avatar'
 import Ambient from '../components/Ambient'
 import { BOTTOM_NAV, TOP_NAV } from '../components/navConfig'
+import { useAdminPending } from '../hooks/useAdminPending'
 import { FloatingHelp } from '../components/Contact'
 import { useAuth } from '../context/AuthContext'
 import { homeFor } from '../services/authService'
@@ -56,6 +57,7 @@ function UserMenu() {
 }
 
 export default function AppLayout() {
+  const pending = useAdminPending()
   const { t } = useTranslation()
   const { user } = useAuth()
   const loc = useLocation()
@@ -78,6 +80,7 @@ export default function AppLayout() {
             {TOP_NAV[role].map((l) => (
               <NavLink key={l.to} to={l.to} end={l.end} className={({ isActive }) => `whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition-colors ${isActive ? 'bg-navy-50 text-navy-900' : 'text-ink-600 hover:text-navy-900'}`}>
                 {t(`nav.${l.key}`)}
+                {l.badge && pending > 0 && <span className="ms-1.5 rounded-full bg-terracotta-600 px-1.5 py-0.5 text-[11px] font-bold tabular-nums text-white" aria-label={t('admin.room.pendingCount', { count: pending })}>{pending}</span>}
               </NavLink>
             ))}
           </nav>
@@ -104,7 +107,7 @@ export default function AppLayout() {
                   {item.primary ? (
                     <span className="-mt-6 flex h-12 w-12 items-center justify-center rounded-full bg-terracotta-600 text-white shadow-lg shadow-terracotta-600/30 ring-4 ring-white/80"><Icon className="h-6 w-6" aria-hidden /></span>
                   ) : (
-                    <Icon className={`h-5 w-5 ${active ? 'stroke-[2.4]' : ''}`} aria-hidden />
+                    <span className="relative"><Icon className={`h-5 w-5 ${active ? 'stroke-[2.4]' : ''}`} aria-hidden />{item.badge && pending > 0 && <span className="absolute -end-2.5 -top-1.5 rounded-full bg-terracotta-600 px-1 text-[10px] font-bold tabular-nums text-white" aria-label={t('admin.room.pendingCount', { count: pending })}>{pending}</span>}</span>
                   )}
                   {t(`nav.${item.key}`)}
                 </Link>

@@ -185,5 +185,168 @@
     "emptyOpenText": "كل شي تعمل. البلاغات الجدد باش يظهرو هوني.",
     "emptyTitle": "حتى بلاغ",
     "emptyText": "ما فما شي في الصنف هذا للتوّا."
+  },
+  "room": {
+    "title": "قاعة التثبّت",
+    "intro": "كل شي يستنّى قرار، من الأقدم للأجدد. Pro وPro+ يتعدّاو الأوّلين كي يكونو قد قد في المدّة.",
+    "tabsLabel": "قوائم التثبّت",
+    "tabs": {
+      "owners": "صحاب المشاريع",
+      "investors": "المستثمرين",
+      "projects": "المشاريع",
+      "ratings": "التقييمات",
+      "conflicts": "تعارض RNE"
+    },
+    "search": "الإسم، الإيمايل ولا RNE",
+    "pendingCount": "{{count}} حاجة تستنّى",
+    "age": {
+      "hours": "{{count}} س",
+      "days": "{{count}} ي"
+    },
+    "empty": {
+      "title": "القائمة فارغة",
+      "owners": "حتى صاحب مشروع يستنّى.",
+      "investors": "حتى مستثمر يستنّى.",
+      "projects": "حتى مشروع يستنّى.",
+      "ratings": "حتى تقييم للمراجعة.",
+      "conflicts": "حتى تعارض RNE مفتوح."
+    },
+    "rneStatus": {
+      "not_checked": "لم يتم التحقق",
+      "verified": "موجود في السجل",
+      "mismatch": "عدم تطابق",
+      "not_found": "غير موجود",
+      "struck_off": "مشطوبة"
+    },
+    "kind": {
+      "owner": "صاحب مشروع",
+      "investor": "مستثمر"
+    },
+    "ratings": {
+      "line": "{{name}} على {{project}}",
+      "approve": "انشر",
+      "reject": "ارفض",
+      "reasonLabel": "سبب الرفض",
+      "reasonRequired": "اكتب سبب الرفض.",
+      "approved": "التقييم تنشر.",
+      "rejected": "التقييم ترفض."
+    },
+    "conflicts": {
+      "title": "نفس الـRNE:",
+      "attempt": "المحاولة",
+      "existing": "مسجّل من قبل",
+      "openAccount": "حلّ الحساب",
+      "resolve": "علّم كمعالج",
+      "dismiss": "تجاهل",
+      "resolved": "التعارض تعالج.",
+      "dismissed": "التعارض تتجاهل."
+    },
+    "caseTitle": "ملف التثبّت",
+    "back": "ارجع للقاعة",
+    "ownerStatus": "صاحب المشروع: {{status}}",
+    "projectContent": "محتوى المشروع",
+    "viewer": {
+      "none": "حتى وثيقة ما وصلت.",
+      "sides": "الوثائق",
+      "zoomIn": "كبّر",
+      "zoomOut": "صغّر",
+      "fit": "الحجم الحقيقي",
+      "rotate": "دوّر",
+      "loading": "قاعد يتحمّل…",
+      "error": "ما نجمناش نحلّو الوثيقة هذي.",
+      "alt": "وثيقة الهوية",
+      "pdfTitle": "وثيقة الهوية (PDF)",
+      "audited": "كل فتحة تتسجّل في السجلّ. الفيشيات تتفسخ نهار: {{date}}."
+    },
+    "rne": {
+      "title": "السجل الوطني للمؤسسات",
+      "copy": "انسخ المعرّف",
+      "copied": "المعرّف تنسخ.",
+      "open": "حلّ موقع السجل",
+      "how": "ابحث عن المعرّف في السجل الرسمي، وقارن مع معلومات الشركة، ثم سجّل الحالة.",
+      "set": "حدّد حالة السجل",
+      "note": "ملاحظة (اختيارية)",
+      "save": "سجّل",
+      "saved": "حالة السجل تسجّلت."
+    },
+    "checklist": "قائمة المراقبة",
+    "autoOk": "مراقبة آلية: مطابق",
+    "autoProblem": "مراقبة آلية: ثبّت مليح",
+    "lineNote": "ملاحظة (اختيارية)",
+    "marks": {
+      "ok": "مطابق",
+      "problem": "مشكل",
+      "unclear": "موش واضح"
+    },
+    "sections": {
+      "identity": "الهوية",
+      "company": "معلومات الشركة",
+      "rne": "السجل الوطني للمؤسسات",
+      "payment": "الخلاص",
+      "content": "محتوى المشروع"
+    },
+    "lines": {
+      "docType": "نوع الوثيقة",
+      "docNumber": "الرقم (بطاقة التعريف: 8 أرقام، ولا الباسبور)",
+      "nameMatch": "الإسم في الوثيقة كيف إسم الحساب",
+      "adult": "تاريخ الولادة: عمرو 18 سنة ولا أكثر",
+      "expiry": "جواز السفر ساري المفعول",
+      "photo": "التصويرة واضحة وما تبدّلتش",
+      "legalName": "التسمية الاجتماعية",
+      "legalForm": "الشكل القانوني",
+      "address": "العنوان والولاية",
+      "creationDate": "تاريخ التأسيس",
+      "manager": "المسيّر هو صاحب الوثيقة",
+      "matricule": "المعرّف الجبائي متطابق (أول 8 رموز = المعرّف الوحيد)",
+      "activity": "النشاط يتماشى مع قطاع المشروع",
+      "rneFormat": "صيغة المعرّف صحيحة",
+      "rneUnique": "المعرّف فريد على فكرتي",
+      "feePaid": "معلوم المشروع تخلّص (Flouci)",
+      "complete": "المحتوى كامل",
+      "notMisleading": "المحتوى موش مغلّط",
+      "sectorAllowed": "القطاع مسموح",
+      "logo": "اللوغو باهي"
+    },
+    "approve": "اقبل",
+    "requestChanges": "اطلب تصليحات",
+    "reject": "ارفض",
+    "closed": "الملف هذا تسكّر. القرارات القديمة في التاريخ.",
+    "history": "التاريخ",
+    "noHistory": "حتى حاجة للوقت هذا.",
+    "changesTitle": "اطلب تصليحات",
+    "rejectTitle": "ارفض الملف",
+    "pickLines": "علّم سطر واحد على الأقل «مشكل» ولا «موش واضح» باش يتصلّح.",
+    "reasonLabel": "السبب (لازم، الشخص يشوفو)",
+    "noteLabel": "ميساج للشخص (اختياري)",
+    "refundNote": "الرفض يرجّع 50% من معلوم المشروع.",
+    "decided": {
+      "verified": "الهوية تثبّتت.",
+      "approved": "المشروع تقبل.",
+      "changes_requested": "التصليحات تطلبت.",
+      "rejected": "الملف ترفض."
+    },
+    "actions": {
+      "account_created": "الحساب تعمل",
+      "identity_submitted": "الوثائق تبعثت",
+      "verification_pending": "يستنّى في التثبّت",
+      "verification_verified": "الهوية تثبّتت",
+      "verification_changes_requested": "تصليحات مطلوبة",
+      "verification_rejected": "التثبّت ترفض",
+      "file_viewed": "الوثيقة تحلّت",
+      "identity_files_purged": "الفيشيات تفسخت (مدّة الحفظ)",
+      "project_draft": "مسودّة تعملت",
+      "project_submitted": "المشروع تبعث",
+      "project_in_review": "المراجعة بدات",
+      "project_approved": "المشروع تقبل",
+      "project_changes_requested": "تصليحات مطلوبة",
+      "project_rejected": "المشروع ترفض",
+      "project_unfunded": "مدّة التمويل وفات",
+      "rne_status": "حالة السجل تبدّلت",
+      "rne_conflict": "تعارض RNE",
+      "payment_success": "الخلاص تأكّد",
+      "payment_failed": "الخلاص ما نجحش",
+      "refund_due": "استرجاع لازم يتعمل",
+      "refund_done": "الاسترجاع تعمل"
+    }
   }
 }

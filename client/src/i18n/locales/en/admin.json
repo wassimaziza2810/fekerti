@@ -196,5 +196,168 @@
     "emptyOpenText": "All handled. New reports will show up here.",
     "emptyTitle": "No reports",
     "emptyText": "Nothing in this category yet."
+  },
+  "room": {
+    "title": "Verification Room",
+    "intro": "Everything waiting for a decision, oldest first. Pro and Pro+ come first among items of the same age.",
+    "tabsLabel": "Verification queues",
+    "tabs": {
+      "owners": "Owners",
+      "investors": "Investors",
+      "projects": "Projects",
+      "ratings": "Ratings",
+      "conflicts": "RNE conflicts"
+    },
+    "search": "Name, email or RNE",
+    "pendingCount": "{{count}} items waiting",
+    "age": {
+      "hours": "{{count}} h",
+      "days": "{{count}} d"
+    },
+    "empty": {
+      "title": "Queue empty",
+      "owners": "No owner waiting.",
+      "investors": "No investor waiting.",
+      "projects": "No project waiting.",
+      "ratings": "No rating to moderate.",
+      "conflicts": "No open RNE conflict."
+    },
+    "rneStatus": {
+      "not_checked": "Not checked",
+      "verified": "Verified on RNE",
+      "mismatch": "Mismatch",
+      "not_found": "Not found",
+      "struck_off": "Struck off"
+    },
+    "kind": {
+      "owner": "Project owner",
+      "investor": "Investor"
+    },
+    "ratings": {
+      "line": "{{name}} on {{project}}",
+      "approve": "Publish",
+      "reject": "Reject",
+      "reasonLabel": "Reason for rejecting",
+      "reasonRequired": "Give the reason for rejecting.",
+      "approved": "Rating published.",
+      "rejected": "Rating rejected."
+    },
+    "conflicts": {
+      "title": "Same RNE:",
+      "attempt": "Attempt",
+      "existing": "Already registered",
+      "openAccount": "Open the account",
+      "resolve": "Mark as handled",
+      "dismiss": "Dismiss",
+      "resolved": "Conflict handled.",
+      "dismissed": "Conflict dismissed."
+    },
+    "caseTitle": "Verification case",
+    "back": "Back to the room",
+    "ownerStatus": "Owner: {{status}}",
+    "projectContent": "Project content",
+    "viewer": {
+      "none": "No document received.",
+      "sides": "Documents",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fit": "Actual size",
+      "rotate": "Rotate",
+      "loading": "Loading…",
+      "error": "This document could not be opened.",
+      "alt": "ID document",
+      "pdfTitle": "ID document (PDF)",
+      "audited": "Every view is recorded in the audit log. Files scheduled for deletion: {{date}}."
+    },
+    "rne": {
+      "title": "RNE",
+      "copy": "Copy RNE",
+      "copied": "RNE copied.",
+      "open": "Open the RNE site",
+      "how": "Search the identifier on the official register, compare with the company, then save the status.",
+      "set": "Set the RNE status",
+      "note": "Note (optional)",
+      "save": "Save",
+      "saved": "RNE status saved."
+    },
+    "checklist": "Checklist",
+    "autoOk": "Automatic check: OK",
+    "autoProblem": "Automatic check: look closer",
+    "lineNote": "Note (optional)",
+    "marks": {
+      "ok": "OK",
+      "problem": "Problem",
+      "unclear": "Unclear"
+    },
+    "sections": {
+      "identity": "Identity",
+      "company": "Company details",
+      "rne": "RNE",
+      "payment": "Payment",
+      "content": "Project content"
+    },
+    "lines": {
+      "docType": "Document type",
+      "docNumber": "Number (CIN: 8 digits, or passport)",
+      "nameMatch": "Name on the ID matches the account name",
+      "adult": "Date of birth: adult (18+)",
+      "expiry": "Passport not expired",
+      "photo": "Photo readable and not edited",
+      "legalName": "Legal name",
+      "legalForm": "Legal form",
+      "address": "Address and governorate",
+      "creationDate": "Creation date",
+      "manager": "Manager matches the ID holder",
+      "matricule": "Tax ID consistent (first 8 characters = RNE)",
+      "activity": "Activity matches the project sector",
+      "rneFormat": "RNE format valid",
+      "rneUnique": "RNE unique on Fekrti",
+      "feePaid": "Project fee paid (Flouci)",
+      "complete": "Content complete",
+      "notMisleading": "Content not misleading",
+      "sectorAllowed": "Allowed sector",
+      "logo": "Logo fine"
+    },
+    "approve": "Approve",
+    "requestChanges": "Request changes",
+    "reject": "Reject",
+    "closed": "This case is closed. Past decisions are in the history.",
+    "history": "History",
+    "noHistory": "Nothing yet.",
+    "changesTitle": "Request changes",
+    "rejectTitle": "Reject the case",
+    "pickLines": "Mark at least one line as \"Problem\" or \"Unclear\" to fix.",
+    "reasonLabel": "Reason (required, the person sees it)",
+    "noteLabel": "Message for the person (optional)",
+    "refundNote": "Rejecting triggers a 50% refund of the project fee.",
+    "decided": {
+      "verified": "Identity verified.",
+      "approved": "Project approved.",
+      "changes_requested": "Changes requested.",
+      "rejected": "Case rejected."
+    },
+    "actions": {
+      "account_created": "Account created",
+      "identity_submitted": "Documents sent",
+      "verification_pending": "Waiting for review",
+      "verification_verified": "Identity verified",
+      "verification_changes_requested": "Changes requested",
+      "verification_rejected": "Verification rejected",
+      "file_viewed": "Document viewed",
+      "identity_files_purged": "Files deleted (retention period)",
+      "project_draft": "Draft created",
+      "project_submitted": "Project submitted",
+      "project_in_review": "Review started",
+      "project_approved": "Project approved",
+      "project_changes_requested": "Changes requested",
+      "project_rejected": "Project rejected",
+      "project_unfunded": "Funding window ended",
+      "rne_status": "RNE status changed",
+      "rne_conflict": "RNE conflict",
+      "payment_success": "Payment confirmed",
+      "payment_failed": "Payment failed",
+      "refund_due": "Refund due",
+      "refund_done": "Refund done"
+    }
   }
 }

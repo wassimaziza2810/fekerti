@@ -142,15 +142,13 @@ export async function rate(req, res) {
     await Rating.destroy({ where })
     return res.json({ stars: 0 })
   }
+  // Stars + a written comment (20+ characters). New ratings and edits wait for the admin (status pending).
+  if (!comment || String(comment).trim().length < 20) throw new ApiError(422, 'VALIDATION_ERROR', { comment: 'commentLength' })
   const existing = await Rating.findOne({ where })
-  // ponytail: ratings count at once (status approved) until the Phase 5 moderation queue lands.
-  if (existing) await existing.update({ stars, comment: comment ?? existing.comment, status: 'approved' })
-  else {
-    await Rating.create({ ...where, stars, comment, status: 'approved' })
-    await notify(project.ownerId, 'newRating', { projectId: project.id, actor: req.user.fullName, stars })
-    track('rating_submitted', req.user.id, { stars })
-  }
-  res.json({ stars })
+  if (existing) await existing.update({ stars, comment: String(comment).trim(), status: 'pending', rejectionReason: null, moderatedBy: null, moderatedAt: null })
+  else await Rating.create({ ...where, stars, comment: String(comment).trim(), status: 'pending' })
+  await audit(req.user.id, 'rating.submitted', 'rating', (existing || (await Rating.findOne({ where }))).id, { stars })
+  res.json({ stars, status: 'pending' })
 }
 
 export async function myRatings(req, res) {

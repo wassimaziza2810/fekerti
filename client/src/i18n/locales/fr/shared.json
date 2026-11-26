@@ -61,7 +61,9 @@
       "projectUnfunded": "{{project}} n'a pas trouvé de financement dans le délai.",
       "verificationApproved": "Votre identité est vérifiée. Le badge Vérifié apparaît sur votre profil.",
       "verificationChangesRequested": "Votre vérification d'identité demande des corrections.",
-      "verificationRejected": "Votre vérification d'identité est refusée. Consultez le motif."
+      "verificationRejected": "Votre vérification d'identité est refusée. Consultez le motif.",
+      "ratingApproved": "Votre note sur {{project}} est publiée.",
+      "ratingRejected": "Votre note sur {{project}} n'a pas été publiée."
     }
   },
   "settings": {
@@ -212,6 +214,13 @@
       "pending": "Votre identité est en cours de vérification. Vous pourrez contacter les porteurs dès qu'elle est validée.",
       "cta": "Vérifier mon identité",
       "toast": "Vérifiez d'abord votre identité pour noter un projet."
+    },
+    "status": {
+      "unverified": "Non vérifié",
+      "pending": "En attente de vérification",
+      "changes_requested": "Corrections demandées",
+      "verified": "Vérifié",
+      "rejected": "Refusé"
     }
   }
 }

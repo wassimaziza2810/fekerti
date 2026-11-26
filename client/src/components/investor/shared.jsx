@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Sprout, UtensilsCrossed, Palmtree, Cpu, Sun, HeartPulse, GraduationCap, Gem, Shirt, Truck, Wallet, Recycle, MapPin, Check, Hourglass, CircleX, Send } from 'lucide-react'
-import { Modal, ProgressBar } from '../ui'
+import { Modal, ProgressBar, StarRating } from '../ui'
 import { Link } from 'react-router-dom'
 import { useToast } from '../../context/ToastContext'
 import { useAuth } from '../../context/AuthContext'
@@ -72,7 +72,8 @@ export function FundingBar({ project, compact = false }) {
 
 /**
  * Like, rating and interest state of one project for the logged-in investor.
- * Like is optimistic. The service's like count excludes the user's own like, and the histogram includes their rating.
+ * Like is optimistic. The service's like count excludes the user's own like; the histogram includes their rating only once approved.
+ * Rating = stars + a comment (20+ chars) in a modal; it waits for the admin ("awaiting review") before it counts.
  */
 export function useProjectActions(project, onChange) {
   const { t } = useTranslation()
@@ -81,6 +82,8 @@ export function useProjectActions(project, onChange) {
   const verified = Boolean(user?.isVerified)
   const [liked, setLiked] = useState(project.liked)
   const [myRating, setMyRating] = useState(project.myRating || 0)
+  const [myStatus, setMyStatus] = useState(project.myRatingStatus || null)
+  const [draft, setDraft] = useState(null) // { stars, comment } while the rating modal is open
   const [status, setStatus] = useState('none')
   useEffect(() => {
     let live = true
@@ -92,11 +95,11 @@ export function useProjectActions(project, onChange) {
 
   const baseRatings = useMemo(() => {
     const r = { ...project.ratings }
-    if (project.myRating) r[project.myRating] = Math.max(0, (r[project.myRating] || 0) - 1)
+    if (project.myRating && project.myRatingStatus === 'approved') r[project.myRating] = Math.max(0, (r[project.myRating] || 0) - 1)
     return r
-  }, [project.ratings, project.myRating])
+  }, [project.ratings, project.myRating, project.myRatingStatus])
   const ratings = { ...baseRatings }
-  if (myRating) ratings[myRating] = (ratings[myRating] || 0) + 1
+  if (myRating && myStatus === 'approved') ratings[myRating] = (ratings[myRating] || 0) + 1
   const { average, count } = ratingStats(ratings)
 
   const toggleLike = () => {
@@ -110,13 +113,17 @@ export function useProjectActions(project, onChange) {
 
   const rate = (stars) => {
     if (!verified) return toast(t('shared.verify.gate.toast'), 'info')
-    const prev = myRating
-    setMyRating(stars)
-    ratingService
-      .rate(project.id, stars)
-      .then(() => onChange?.())
-      .catch(() => (setMyRating(prev), toast(t('investor.toast.error'), 'error')))
+    setDraft({ stars, comment: typeof project.myComment === 'string' ? project.myComment : '' })
   }
+  const submitRating = async ({ stars, comment }) => {
+    await ratingService.rate(project.id, stars, comment.trim())
+    setMyRating(stars)
+    setMyStatus('pending')
+    setDraft(null)
+    toast(t('investor.rating.sent'), 'success')
+    onChange?.()
+  }
+  const ratingModal = <RatingModal open={!!draft} draft={draft} name={project.name} onClose={() => setDraft(null)} onSubmit={submitRating} />
 
   const express = (message) =>
     interestService.express(project.id, message).then(() => {
@@ -125,7 +132,52 @@ export function useProjectActions(project, onChange) {
       onChange?.()
     })
 
-  return { liked, likeCount: project.likes + (liked ? 1 : 0), toggleLike, myRating, rate, average, count, ratings, status, express }
+  return { liked, likeCount: project.likes + (liked ? 1 : 0), toggleLike, myRating, myStatus, rate, ratingModal, average, count, ratings, status, express }
+}
+
+/** Stars + a written comment (20 characters minimum), sent to the admin for review. */
+export function RatingModal({ open, draft, name, onClose, onSubmit }) {
+  const { t } = useTranslation()
+  const [stars, setStars] = useState(0)
+  const [comment, setComment] = useState('')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  useEffect(() => {
+    if (open) (setStars(draft?.stars || 0), setComment(draft?.comment || ''), setError(''))
+  }, [open, draft])
+  const send = async (e) => {
+    e.preventDefault()
+    if (!stars) return setError(t('investor.rating.starsRequired'))
+    if (comment.trim().length < 20) return setError(t('investor.rating.commentLength', { count: 20 }))
+    setBusy(true)
+    try {
+      await onSubmit({ stars, comment })
+    } catch (err) {
+      setError(t(`errors.${err.code || 'SERVER_ERROR'}`))
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <Modal open={open} onClose={onClose} title={t('investor.rating.title', { name })}>
+      <form onSubmit={send} noValidate className="space-y-4">
+        <div>
+          <p className="label">{t('investor.rating.stars')}</p>
+          <StarRating value={stars} onRate={setStars} label={t('investor.card.rateLabel', { name })} />
+        </div>
+        <div>
+          <label htmlFor="rating-comment" className="label">{t('investor.rating.comment')}</label>
+          <textarea id="rating-comment" rows={4} maxLength={1000} value={comment} onChange={(e) => setComment(e.target.value)} aria-describedby="rating-hint" className="input py-2.5" />
+          <p id="rating-hint" className="mt-1 flex justify-between text-xs text-ink-500"><span>{t('investor.rating.hint')}</span><span className="tabular-nums">{comment.trim().length}/20+</span></p>
+        </div>
+        {error && <p role="alert" className="field-error">{error}</p>}
+        <div className="flex justify-end gap-2">
+          <button type="button" onClick={onClose} className="btn-ghost">{t('common.cancel', { defaultValue: 'Cancel' })}</button>
+          <button type="submit" disabled={busy} className="btn-invest">{busy ? t('investor.rating.sending') : t('investor.rating.send')}</button>
+        </div>
+      </form>
+    </Modal>
+  )
 }
 
 /** "Express interest" button that reflects the interest status, plus its modal. */

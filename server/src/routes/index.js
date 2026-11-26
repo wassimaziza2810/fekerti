@@ -10,6 +10,7 @@ import * as projects from '../controllers/projectController.js'
 import * as social from '../controllers/socialController.js'
 import * as verification from '../controllers/verificationController.js'
 import { identityUpload } from '../middlewares/upload.js'
+import * as room from '../controllers/roomController.js'
 
 const router = Router()
 
@@ -101,7 +102,20 @@ router.patch('/admin/projects/:id/status', ...adminOnly, pid, body('status').isI
 router.get('/admin/reports', ...adminOnly, asyncH(projects.reports))
 router.patch('/admin/reports/:id', ...adminOnly, param('id').isInt(), body('status').isIn(['open', 'dismissed', 'resolved', 'hidden']).withMessage('status'), validate, asyncH(projects.setReportStatus))
 
-router.get('/admin/users',requireAuth, requireRole('admin'), query('role').optional().isIn(ROLES), validate, asyncH(admin.listUsers))
+// ---- admin Verification Room ----
+const adminGuard = [requireAuth, requireRole('admin')]
+router.get('/admin/verifications', ...adminGuard, query('tab').optional().isIn(room.TABS), query('q').optional().isString().isLength({ max: 120 }), validate, asyncH(room.list))
+router.get('/admin/verifications/counts', ...adminGuard, asyncH(room.counts))
+router.get('/admin/verifications/users/:id', ...adminGuard, param('id').isInt(), validate, asyncH(room.userCase))
+router.get('/admin/verifications/projects/:id', ...adminGuard, param('id').isString().isLength({ max: 24 }), validate, asyncH(room.projectCase))
+const decision = [body('note').optional().isString().isLength({ max: 1000 }), body('requestedChanges').optional({ values: 'null' }).isArray({ max: 20 }), body('checklist').optional({ values: 'null' }).isObject()]
+router.post('/admin/verifications/users/:id/decision', ...adminGuard, param('id').isInt(), body('status').isIn(['verified', 'changes_requested', 'rejected']).withMessage('status'), ...decision, validate, asyncH(room.decideUser))
+router.post('/admin/verifications/projects/:id/decision', ...adminGuard, param('id').isString().isLength({ max: 24 }), body('status').isIn(['approved', 'changes_requested', 'rejected']).withMessage('status'), ...decision, validate, asyncH(room.decideProject))
+router.patch('/admin/companies/:id/rne', ...adminGuard, param('id').isInt(), body('rneStatus').isIn(['not_checked', 'verified', 'mismatch', 'not_found', 'struck_off']).withMessage('status'), body('rneNote').optional().isString().isLength({ max: 1000 }), validate, asyncH(room.setRneStatus))
+router.patch('/admin/ratings/:id', ...adminGuard, param('id').isInt(), body('status').isIn(['approved', 'rejected']).withMessage('status'), body('reason').optional().isString().isLength({ max: 500 }), validate, asyncH(room.moderateRating))
+router.patch('/admin/rne-conflicts/:id', ...adminGuard, param('id').isInt(), body('status').isIn(['dismissed', 'resolved']).withMessage('status'), body('note').optional().isString().isLength({ max: 500 }), validate, asyncH(room.setConflictStatus))
+
+router.get('/admin/users', requireAuth, requireRole('admin'), query('role').optional().isIn(ROLES), validate, asyncH(admin.listUsers))
 router.get('/admin/users/:id', requireAuth, requireRole('admin'), param('id').isInt(), validate, asyncH(admin.getUser))
 router.patch('/admin/users/:id/verification', requireAuth, requireRole('admin'), param('id').isInt(), body('status').isIn(['verified', 'changes_requested', 'rejected']).withMessage('status'), body('note').optional().isString().isLength({ max: 1000 }), body('requestedChanges').optional().isArray({ max: 20 }), validate, asyncH(admin.decideUser))
 router.patch('/admin/users/:id/verify', requireAuth, requireRole('admin'), param('id').isInt(), body('isVerified').optional().isBoolean().toBoolean(), validate, asyncH(admin.verifyUser))

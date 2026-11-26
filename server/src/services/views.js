@@ -55,10 +55,12 @@ export async function serializeProjects(rows, viewer) {
   return rows.map((p) => {
     const histogram = { ...(p.seedRatings || {}) }
     let myRating = 0
+    let myRatingStatus = null
+    let myComment = null
     for (const r of ratings) {
       if (r.projectId !== p.id) continue
       if (r.status === 'approved') histogram[r.stars] = (histogram[r.stars] || 0) + 1
-      if (viewer && r.investorId === viewer.id) myRating = r.stars
+      if (viewer && r.investorId === viewer.id) [myRating, myRatingStatus, myComment] = [r.stars, r.status, r.comment]
     }
     const inv = investments.filter((i) => i.projectId === p.id).map((i) => ({ investorId: i.investorId, investorName: i.investor?.fullName, amount: i.amount, date: i.date }))
     const stats = ratingStats(histogram)
@@ -71,7 +73,7 @@ export async function serializeProjects(rows, viewer) {
       ownerId: p.ownerId, ownerName: p.owner?.fullName, ownerPlan: p.owner?.subscriptionPlan || 'basic', ownerVerified: Boolean(p.owner?.isVerified),
       ownerEmail: own ? p.owner?.email : null, // emails stay private: only the owner and the admin see it
       // The viewer's own like is not in `likes`: the client adds it back optimistically.
-      likes: (p.likesBase || 0) + (likes[p.id] || 0) - (liked.has(p.id) ? 1 : 0), liked: liked.has(p.id), ratings: histogram, ratingAvg: stats.average, ratingCount: stats.count, myRating,
+      likes: (p.likesBase || 0) + (likes[p.id] || 0) - (liked.has(p.id) ? 1 : 0), liked: liked.has(p.id), ratings: histogram, ratingAvg: stats.average, ratingCount: stats.count, myRating, myRatingStatus, myComment,
       investments: inv,
       ...(own && {
         company: (({ legalName, legalForm, rne, matriculeFiscal, address, governorate, creationDate, managerName, activity, rneStatus }) => ({ legalName, legalForm, rne, matriculeFiscal, address, governorate, creationDate, managerName, activity, rneStatus }))(companies.find((c) => c.id === p.companyId) || {}),

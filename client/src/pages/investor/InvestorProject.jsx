@@ -147,8 +147,9 @@ function Ratings({ actions, name }) {
         <p className="text-sm font-semibold text-navy-900">{actions.myRating ? t('investor.ratings.change') : t('investor.ratings.rateIt')}</p>
         <div className="mt-1 flex items-center gap-3">
           <StarRating value={actions.myRating} onRate={actions.rate} label={t('investor.card.rateLabel', { name })} />
-          {actions.myRating > 0 && <span className="text-sm text-emerald-700" aria-live="polite">{t('investor.card.yours', { count: actions.myRating })}</span>}
+          {actions.myRating > 0 && <span className="text-sm text-emerald-700" aria-live="polite">{t('investor.card.yours', { count: actions.myRating })}{actions.myStatus === 'pending' && ` · ${t('investor.rating.awaiting')}`}{actions.myStatus === 'rejected' && ` · ${t('investor.rating.rejected')}`}</span>}
         </div>
+        {actions.ratingModal}
       </div>
     </section>
   )

@@ -12,7 +12,8 @@
     "mobileNav": "تنقّل سريع",
     "accountMenu": "قائمة الحساب",
     "skipToContent": "إمشي للمحتوى",
-    "comingSoon": "قريب يوصل"
+    "comingSoon": "قريب يوصل",
+    "cancel": "بطّل"
   },
   "lang": {
     "label": "اللغة",
@@ -40,7 +41,10 @@
     "overview": "نظرة عامة",
     "users": "المستعملين",
     "projects": "المشاريع",
-    "reports": "البلاغات"
+    "reports": "البلاغات",
+    "verifications": "التثبّت",
+    "insights": "الإحصائيات",
+    "payments": "الخلاص"
   },
   "footer": {
     "blurb": "فكرتي تربط أصحاب المشاريع في تونس بالمستثمرين اللي يلوّجو على أفكار موثوقة.",

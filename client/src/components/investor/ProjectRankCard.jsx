@@ -17,8 +17,9 @@ export function RatingLine({ actions, name }) {
       <p className="text-xs tabular-nums text-ink-600" aria-live="polite">
         <span className="font-semibold text-navy-900">{actions.average ? actions.average.toFixed(1) : '–'}</span>
         <span> {t('investor.card.avg', { count: actions.count })}</span>
-        {actions.myRating > 0 && <span className="ms-2 text-emerald-700">{t('investor.card.yours', { count: actions.myRating })}</span>}
+        {actions.myRating > 0 && <span className="ms-2 text-emerald-700">{t('investor.card.yours', { count: actions.myRating })}{actions.myStatus === 'pending' && ` · ${t('investor.rating.awaiting')}`}</span>}
       </p>
+      {actions.ratingModal}
     </div>
   )
 }

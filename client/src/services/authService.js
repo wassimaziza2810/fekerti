@@ -21,4 +21,4 @@ export const authService = {
   },
 }
 
-export const homeFor = (role) => ({ owner: '/owner', investor: '/investor', admin: '/admin' })[role] || '/'
+export const homeFor = (role) => ({ owner: '/owner', investor: '/investor', admin: '/admin/verifications' })[role] || '/'
