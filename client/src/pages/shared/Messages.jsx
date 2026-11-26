@@ -37,7 +37,10 @@ function Room({ user, id }) {
   const { t } = useTranslation()
   const list = useAsync(() => messageService.list(user), [user.id])
   const convs = list.data || []
-  const unlocked = useMemo(() => interestService.hasAccepted(user), [user])
+  const [unlocked, setUnlocked] = useState(false)
+  useEffect(() => {
+    interestService.hasAccepted(user).then(setUnlocked, () => {})
+  }, [user])
 
   // Opening a conversation marks it read in the service; mirror that in the list.
   useEffect(() => {

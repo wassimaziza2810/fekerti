@@ -760,7 +760,7 @@ export const PROJECTS = [
       ar: 'نشريو ستوك أوندولورات ونخدمو زوز فرق تركيب.',
     },
     sector: 'energy', governorate: 'sfax', stage: 'launched',
-    amountNeeded: 200000, amountRaised: 50000, rne: '1659012U',
+    amountNeeded: 200000, amountRaised: 50000, rne: '1659012V',
     status: 'active', rejectionReason: null,
     ownerEmail: 'fares.masmoudi@example.tn', ownerName: 'Fares Masmoudi',
     team: [
@@ -1382,7 +1382,7 @@ export const PROJECTS = [
       ar: 'نحضّرو محتوى الماط والفيزيك ونخدمو عشرة أساتذة.',
     },
     sector: 'education', governorate: 'beja', stage: 'prototype',
-    amountNeeded: 40000, amountRaised: 0, rne: '1806937I',
+    amountNeeded: 40000, amountRaised: 0, rne: '1806937J',
     status: 'active', rejectionReason: null,
     ownerEmail: 'sofiene.kchaou@example.tn', ownerName: 'Sofiene Kchaou',
     team: [
@@ -1630,7 +1630,7 @@ export const PROJECTS = [
       ar: 'نموّلو ثلاثة كوليكسيونات وبوب أب في المرسى.',
     },
     sector: 'crafts', governorate: 'tunis', stage: 'launched',
-    amountNeeded: 30000, amountRaised: 10000, rne: '1715248O',
+    amountNeeded: 30000, amountRaised: 10000, rne: '1715248P',
     status: 'active', rejectionReason: null,
     ownerEmail: 'ines.belkhodja@example.tn', ownerName: 'Ines Belkhodja',
     team: [
@@ -1872,7 +1872,7 @@ export const PROJECTS = [
       ar: 'نركّبو أول 15 خزانة ونمضيو مع ثلاثة شركات توصيل.',
     },
     sector: 'logistics', governorate: 'ariana', stage: 'idea',
-    amountNeeded: 70000, amountRaised: 0, rne: '1856034U',
+    amountNeeded: 70000, amountRaised: 0, rne: '1856034W',
     status: 'pending', rejectionReason: null,
     ownerEmail: 'iheb.chtioui@example.tn', ownerName: 'Iheb Chtioui',
     team: [

@@ -1,24 +1,14 @@
-import { REPORTS } from '../data/activity'
-import { PROJECTS } from '../data/projects'
-import { store, delay } from './store'
-import { projectService } from './projectService'
-import { notificationService } from './notificationService'
+import api from './api'
+import { invalidateProjects } from './projectService'
 
 export const adminDataService = {
-  /** Approve -> active; reject requires a reason (validated in the UI and here). */
+  /** Approve -> active; reject requires a reason (checked in the UI and on the server). */
   moderate(projectId, status, reason = '') {
     if (status === 'rejected' && !reason.trim()) return Promise.reject(Object.assign(new Error('REASON_REQUIRED'), { code: 'REASON_REQUIRED' }))
-    store.setShared('moderation', { ...store.shared('moderation', {}), [projectId]: { status, reason: reason.trim() || null, at: new Date().toISOString() } })
-    return projectService.getById(projectId).then((p) => {
-      notificationService.push({ type: status === 'active' ? 'projectApproved' : 'projectRejected', toOwner: p?.ownerEmail, projectId, actor: 'Fekrti' })
-      return p
-    })
+    return api.patch(`/admin/projects/${encodeURIComponent(projectId)}/status`, { status, reason }).then((r) => (invalidateProjects(), r.data.project))
   },
 
-  reports() {
-    const status = store.shared('reportStatus', {})
-    return delay([...REPORTS, ...store.shared('reports', [])].map((r) => ({ ...r, status: status[r.id] || r.status, project: PROJECTS.find((p) => p.id === r.projectId) || store.shared('launched', []).find((p) => p.id === r.projectId) })).sort((a, b) => new Date(b.at) - new Date(a.at)))
-  },
-  /** dismiss | resolved (suspend) | hidden */
-  setReportStatus: (id, status) => delay(store.setShared('reportStatus', { ...store.shared('reportStatus', {}), [id]: status })),
+  reports: () => api.get('/admin/reports').then((r) => r.data.reports),
+  /** dismissed | resolved (suspend) | hidden */
+  setReportStatus: (id, status) => api.patch(`/admin/reports/${id}`, { status }).then(() => true),
 }

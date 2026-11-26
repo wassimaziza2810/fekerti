@@ -1,6 +1,7 @@
 import bcrypt from 'bcrypt'
 import jwt from 'jsonwebtoken'
-import User from '../models/User.js'
+import { User, InvestorProfile } from '../models/index.js'
+import { notify, track } from '../services/record.js'
 import { ApiError } from '../middlewares/index.js'
 
 export const sign = (user) => jwt.sign({ sub: user.id, role: user.role }, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRES_IN || '7d' })
@@ -18,6 +19,9 @@ export async function register(req, res) {
     passwordHash: await bcrypt.hash(password, 12),
     acceptedRulesAt: acceptRules ? new Date() : null,
   })
+  if (role === 'investor') await InvestorProfile.create({ userId: user.id, joinedAt: new Date() })
+  await notify(user.id, 'welcome')
+  track('signup', user.id, { role, governorate: governorate || null })
   res.status(201).json({ token: sign(user), user })
 }
 

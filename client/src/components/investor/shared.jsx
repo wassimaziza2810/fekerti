@@ -77,7 +77,14 @@ export function useProjectActions(project, onChange) {
   const toast = useToast()
   const [liked, setLiked] = useState(project.liked)
   const [myRating, setMyRating] = useState(project.myRating || 0)
-  const [status, setStatus] = useState(() => interestService.statusFor(project.id))
+  const [status, setStatus] = useState('none')
+  useEffect(() => {
+    let live = true
+    interestService.statusFor(project.id).then((s) => live && setStatus(s), () => {})
+    return () => {
+      live = false
+    }
+  }, [project.id])
 
   const baseRatings = useMemo(() => {
     const r = { ...project.ratings }

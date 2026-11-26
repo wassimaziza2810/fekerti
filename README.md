@@ -48,7 +48,8 @@ Requirements: Node 20+, MySQL 8 (or PostgreSQL).
    cd server
    copy .env.example .env   # then fill DB_PASSWORD and JWT_SECRET
    npm install
-   npm run seed             # creates the tables and the demo accounts
+   npm run migrate          # creates/updates the tables (migrations)
+   npm run seed             # demo accounts + demo data (resets the demo data)
    npm run dev              # http://localhost:5000/api/health
    ```
 3. **Web app.**
@@ -77,7 +78,7 @@ Step-by-step with all variables: [`docs/DEPLOY_CHECKLIST.md`](docs/DEPLOY_CHECKL
    For PostgreSQL: `npm --prefix server install pg pg-hstore` and set `DB_DIALECT=postgres`.
 2. **Backend on Render/Railway:** root directory `server`, build `npm install`, start `npm start`.
    Environment: everything from `server/.env.example`, with `CLIENT_ORIGIN=https://<your-site>.netlify.app`
-   (comma-separate several origins). Run `npm run seed` once from the service shell.
+   (comma-separate several origins). `npm start` runs the migrations; run `npm run seed` once from the service shell.
 3. **Frontend on Netlify:** `netlify.toml` at the repo root already sets base `client`, command `npm run build`,
    publish `dist`, and the single-page-app redirect. Add the environment variable
    `VITE_API_URL=https://<your-api-host>/api` in *Site settings → Environment variables*, then deploy.
@@ -172,7 +173,8 @@ Requirements: Node 20+, MySQL 8 (or PostgreSQL).
    cd server
    copy .env.example .env   # then fill DB_PASSWORD and JWT_SECRET
    npm install
-   npm run seed             # creates the tables and the demo accounts
+   npm run migrate          # creates/updates the tables (migrations)
+   npm run seed             # demo accounts + demo data (resets the demo data)
    npm run dev              # http://localhost:5000/api/health
    ```
 3. **Web app.**
@@ -191,7 +193,7 @@ Requirements: Node 20+, MySQL 8 (or PostgreSQL).
    For PostgreSQL: `npm --prefix server install pg pg-hstore` and set `DB_DIALECT=postgres`.
 2. **Backend on Render/Railway:** root directory `server`, build `npm install`, start `npm start`.
    Environment: everything from `server/.env.example`, with `CLIENT_ORIGIN=https://<your-site>.netlify.app`
-   (comma-separate several origins). Run `npm run seed` once from the service shell.
+   (comma-separate several origins). `npm start` runs the migrations; run `npm run seed` once from the service shell.
 3. **Frontend on Netlify:** `netlify.toml` at the repo root already sets base `client`, command `npm run build`,
    publish `dist`, and the single-page-app redirect. Add the environment variable
    `VITE_API_URL=https://<your-api-host>/api` in *Site settings → Environment variables*, then deploy.

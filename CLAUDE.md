@@ -43,5 +43,5 @@ Decisions: `docs/adr-001-stack.md`, `adr-002-mysql-and-private-storage.md`, `adr
 ## Run
 - MySQL: local server, data dir `%LOCALAPPDATA%\fekrti-mysql\data`. Start:
   `& "C:\Program Files\MySQL\MySQL Server 8.4\bin\mysqld.exe" --datadir="$env:LOCALAPPDATA\fekrti-mysql\data" --console`
-- `npm --prefix server run dev` (port 5000) · `npm --prefix server run seed`
+- `npm --prefix server run migrate` (schema) · `npm --prefix server run seed` (demo data, resets it) · `npm --prefix server run dev` (port 5000)
 - `npm --prefix client run dev` (port 5173) · `npm --prefix client run build`

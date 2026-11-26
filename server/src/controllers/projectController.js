@@ -1,0 +1,170 @@
+import { ApiError } from '../middlewares/index.js'
+import { Project, Like, Report, Rating, Investment, InvestorProfile, User } from '../models/index.js'
+import { loadProjects, PUBLIC_PROJECT, ratingStats, projectsById } from '../services/views.js'
+import { notify, audit, track } from '../services/record.js'
+
+const text = (v) => (typeof v === 'string' ? { fr: v, en: v, ar: v } : v)
+const TEXT_FIELDS = ['tagline', 'pitch', 'problem', 'solution', 'useOfFunds']
+
+async function ownedProject(req) {
+  const p = await Project.findByPk(req.params.id)
+  if (!p) throw new ApiError(404, 'NOT_FOUND')
+  if (p.ownerId !== req.user.id) throw new ApiError(403, 'FORBIDDEN')
+  return p
+}
+
+export const list = async (req, res) => res.json({ projects: await loadProjects(req.user) })
+
+export async function get(req, res) {
+  const [project] = await loadProjects(req.user, { id: req.params.id })
+  if (!project) throw new ApiError(404, 'NOT_FOUND')
+  res.json({ project })
+}
+
+/** Platform counters on the public pages. */
+export async function stats(_req, res) {
+  const [launched, raised, activeInvestors] = await Promise.all([
+    Project.count({ where: PUBLIC_PROJECT, include: [{ model: User, as: 'owner', attributes: [] }] }),
+    Investment.sum('amount', { where: { confirmedByOwner: true, confirmedByInvestor: true } }),
+    InvestorProfile.count({ where: { isActive: true } }),
+  ])
+  res.json({ launched, raised: raised || 0, activeInvestors })
+}
+
+/** Launch pad submit. ID files are never part of this payload. */
+export async function launch(req, res) {
+  const d = req.body
+  const me = req.user
+  const project = await Project.create({
+    id: `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`,
+    ownerId: me.id,
+    name: d.name,
+    tagline: text(d.tagline || d.pitch.slice(0, 60)),
+    pitch: text(d.pitch), problem: text(d.problem), solution: text(d.solution), useOfFunds: text(d.useOfFunds),
+    sector: d.sector, governorate: d.governorate, stage: d.stage, amountNeeded: Number(d.amountNeeded), rne: d.rne,
+    status: 'pending',
+    team: [{ name: me.fullName, role: text('Fondateur·rice') }, ...(d.team || []).filter((m) => m?.name).map((m) => ({ name: String(m.name).slice(0, 120), role: text(String(m.role || '').slice(0, 80)) }))],
+    logo: { shape: 'spark', tone: 'terracotta' },
+    logoDataUrl: d.logoDataUrl || null, // ponytail: logo as a data URL in the row; Phase 3 moves logos to the public file endpoint
+    documents: [{ name: 'Business plan.pdf', size: '—' }],
+  })
+  await audit(me.id, 'project.submitted', 'project', project.id)
+  track('project_submitted', me.id, { sector: project.sector, governorate: project.governorate })
+  const [view] = await loadProjects(me, { id: project.id })
+  res.status(201).json({ project: view })
+}
+
+/** Rejected -> edit & resubmit: back to pending with the edited fields. */
+export async function resubmit(req, res) {
+  const p = await ownedProject(req)
+  const patch = {}
+  for (const [k, v] of Object.entries(req.body)) {
+    if (TEXT_FIELDS.includes(k)) patch[k] = text(v)
+    else if (['name', 'sector', 'governorate', 'stage', 'rne', 'logoDataUrl'].includes(k)) patch[k] = v
+    else if (k === 'amountNeeded') patch[k] = Number(v)
+  }
+  await p.update({ ...patch, status: 'pending', rejectionReason: null })
+  await audit(req.user.id, 'project.resubmitted', 'project', p.id)
+  res.json({ ok: true })
+}
+
+export async function toggleLike(req, res) {
+  const where = { projectId: req.params.id, userId: req.user.id }
+  const removed = await Like.destroy({ where })
+  if (!removed) {
+    if (!(await Project.findByPk(req.params.id))) throw new ApiError(404, 'NOT_FOUND')
+    await Like.create(where)
+  }
+  res.json({ liked: !removed })
+}
+
+export async function report(req, res) {
+  if (!(await Project.findByPk(req.params.id))) throw new ApiError(404, 'NOT_FOUND')
+  const { reason, details = '' } = req.body
+  await Report.create({ projectId: req.params.id, reporterId: req.user.id, reporterName: req.user.fullName, reason, details: text(details) })
+  res.status(201).json({ ok: true })
+}
+
+/** Investor rates 1..5 (can change it; 0 removes it). */
+export async function rate(req, res) {
+  const { stars, comment = null } = req.body
+  const project = await Project.findByPk(req.params.id)
+  if (!project) throw new ApiError(404, 'NOT_FOUND')
+  const where = { projectId: project.id, investorId: req.user.id }
+  if (!stars) {
+    await Rating.destroy({ where })
+    return res.json({ stars: 0 })
+  }
+  const existing = await Rating.findOne({ where })
+  // ponytail: ratings count at once (status approved) until the Phase 5 moderation queue lands.
+  if (existing) await existing.update({ stars, comment: comment ?? existing.comment, status: 'approved' })
+  else {
+    await Rating.create({ ...where, stars, comment, status: 'approved' })
+    await notify(project.ownerId, 'newRating', { projectId: project.id, actor: req.user.fullName, stars })
+    track('rating_submitted', req.user.id, { stars })
+  }
+  res.json({ stars })
+}
+
+export async function myRatings(req, res) {
+  const rows = await Rating.findAll({ where: { investorId: req.user.id }, raw: true })
+  res.json({ ratings: Object.fromEntries(rows.map((r) => [r.projectId, r.stars])) })
+}
+
+/** Ratings received by an owner across their projects (approved only). Admin may ask for any owner. */
+export async function received(req, res) {
+  let ownerId = req.user.id
+  if (req.user.role === 'admin' && req.query.ownerEmail) ownerId = (await User.findOne({ where: { email: req.query.ownerEmail } }))?.id
+  const projects = await Project.findAll({ where: { ownerId: ownerId ?? -1 }, raw: true })
+  const ids = projects.map((p) => p.id)
+  const rows = await Rating.findAll({ where: { projectId: ids, status: 'approved' }, include: [{ model: User, as: 'investor', attributes: ['id', 'fullName'] }], order: [['createdAt', 'DESC']] })
+  const histogram = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 }
+  projects.forEach((p) => [1, 2, 3, 4, 5].forEach((k) => (histogram[k] += (p.seedRatings || {})[k] || 0)))
+  rows.forEach((r) => (histogram[r.stars] += 1))
+  const feedback = rows.filter((r) => r.comment).map((r) => ({ id: r.id, projectId: r.projectId, investorId: r.investorId, investorName: r.investor?.fullName, stars: r.stars, comment: r.comment, at: r.createdAt }))
+  res.json({ histogram, ...ratingStats(histogram), feedback })
+}
+
+/** Investor portfolio: confirmed investments. */
+export async function portfolio(req, res) {
+  const rows = await Investment.findAll({ where: { investorId: req.user.id, confirmedByOwner: true, confirmedByInvestor: true }, order: [['date', 'DESC']], raw: true })
+  const map = await projectsById(rows.map((r) => r.projectId), req.user)
+  const items = rows.filter((r) => map[r.projectId]).map((r) => ({ investorId: r.investorId, amount: r.amount, date: r.date, project: map[r.projectId] }))
+  const bySector = {}
+  items.forEach((i) => (bySector[i.project.sector] = (bySector[i.project.sector] || 0) + i.amount))
+  res.json({ items, total: items.reduce((s, i) => s + i.amount, 0), count: new Set(items.map((i) => i.project.id)).size, bySector })
+}
+
+export async function top5(req, res) {
+  const rows = await Rating.findAll({ where: { investorId: req.user.id }, order: [['stars', 'DESC'], ['updatedAt', 'DESC']], limit: 5, raw: true })
+  const map = await projectsById(rows.map((r) => r.projectId), req.user)
+  res.json({ items: rows.filter((r) => map[r.projectId]).map((r) => ({ project: map[r.projectId], stars: r.stars })) })
+}
+
+/** Admin moderation: active | rejected (reason required). */
+export async function moderate(req, res) {
+  const { status, reason = '' } = req.body
+  if (status === 'rejected' && !reason.trim()) throw new ApiError(422, 'REASON_REQUIRED')
+  const p = await Project.findByPk(req.params.id)
+  if (!p) throw new ApiError(404, 'NOT_FOUND')
+  await p.update({ status, rejectionReason: status === 'rejected' ? text(reason.trim()) : null, ...(status === 'active' && !p.publishedAt && { publishedAt: new Date() }) })
+  await audit(req.user.id, `project.${status === 'active' ? 'approved' : 'rejected'}`, 'project', p.id, status === 'rejected' ? { reason: reason.trim() } : null)
+  await notify(p.ownerId, status === 'active' ? 'projectApproved' : 'projectRejected', { projectId: p.id })
+  if (status === 'active') track('project_approved', p.ownerId, { sector: p.sector })
+  const [view] = await loadProjects(req.user, { id: p.id })
+  res.json({ project: view })
+}
+
+export async function reports(req, res) {
+  const rows = await Report.findAll({ order: [['createdAt', 'DESC']], raw: true })
+  const map = await projectsById(rows.map((r) => r.projectId), req.user)
+  res.json({ reports: rows.map((r) => ({ id: r.id, projectId: r.projectId, project: map[r.projectId] || null, reason: r.reason, details: r.details, reporterId: r.reporterId, reporterName: r.reporterName, at: r.createdAt, status: r.status })) })
+}
+
+export async function setReportStatus(req, res) {
+  const r = await Report.findByPk(req.params.id)
+  if (!r) throw new ApiError(404, 'NOT_FOUND')
+  await r.update({ status: req.body.status })
+  await audit(req.user.id, 'report.status', 'report', r.id, { status: req.body.status })
+  res.json({ ok: true })
+}

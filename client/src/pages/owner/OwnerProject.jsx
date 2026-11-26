@@ -9,7 +9,6 @@ import Avatar from '../../components/Avatar'
 import ResubmitModal from '../../components/owner/ResubmitModal'
 import { StatusPill, sectorLabel, governorateLabel, useDocumentTitle } from '../../components/owner/kit'
 import { projectService, referenceData } from '../../services/projectService'
-import { investorService } from '../../services/investorService'
 import { interestService } from '../../services/interestService'
 import { formatTND, formatDate, timeAgo, pick } from '../../services/format'
 
@@ -187,7 +186,7 @@ export default function OwnerProject() {
               {timeline.map((inv, i) => (
                 <li key={i} className="relative">
                   <span className="absolute -start-[27px] top-1.5 h-3 w-3 rounded-full bg-emerald-500 ring-4 ring-white" aria-hidden="true" />
-                  <p className="font-semibold text-navy-900">{investorService.byIdSync(inv.investorId)?.name || t('owner.trophies.unknownInvestor')}</p>
+                  <p className="font-semibold text-navy-900">{inv.investorName || t('owner.trophies.unknownInvestor')}</p>
                   <p className="text-sm text-ink-600"><span className="font-semibold tabular-nums text-emerald-700">{formatTND(inv.amount)}</span>, {formatDate(inv.date)}</p>
                 </li>
               ))}

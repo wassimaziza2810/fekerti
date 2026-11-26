@@ -28,6 +28,9 @@ export async function requireAuth(req, _res, next) {
   next()
 }
 
+/** Public routes that personalise when a token is sent (liked, myRating, own projects). */
+export const optionalAuth = (req, res, next) => (req.headers.authorization ? requireAuth(req, res, next) : next())
+
 export const requireRole = (...roles) => (req, _res, next) => (roles.includes(req.user.role) ? next() : next(new ApiError(403, 'FORBIDDEN')))
 
 export function validate(req, _res, next) {
@@ -43,7 +46,7 @@ export function notFound(_req, _res, next) {
 
 // eslint-disable-next-line no-unused-vars
 export function errorHandler(err, _req, res, _next) {
-  if (err.name === 'SequelizeUniqueConstraintError') err = new ApiError(409, 'EMAIL_TAKEN')
+  if (err.name === 'SequelizeUniqueConstraintError') err = new ApiError(409, err.fields?.email || err.errors?.some((e) => e.path === 'email') ? 'EMAIL_TAKEN' : 'CONFLICT')
   if (err.type === 'entity.parse.failed') err = new ApiError(400, 'VALIDATION_ERROR') // malformed JSON body
   if (!(err instanceof ApiError)) {
     console.error(err)

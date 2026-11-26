@@ -19,7 +19,6 @@ import { StatusPill, sectorLabel, useDocumentTitle } from '../../components/owne
 import { usePlanSelect } from '../../components/owner/usePlanSelect'
 import { projectService } from '../../services/projectService'
 import { ratingService } from '../../services/ratingService'
-import { investorService } from '../../services/investorService'
 import { interestService } from '../../services/interestService'
 import { userService } from '../../services/userService'
 import { planById, launchFee, launchBaseFee } from '../../services/planService'
@@ -210,7 +209,7 @@ function Trophies({ projects, loading }) {
                   {timeline.map((inv, i) => (
                     <li key={i} className="relative text-sm">
                       <span className="absolute -start-[21px] top-1.5 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-navy-900" aria-hidden="true" />
-                      <span className="font-medium text-white">{investorService.byIdSync(inv.investorId)?.name || t('owner.trophies.unknownInvestor')}</span>
+                      <span className="font-medium text-white">{inv.investorName || t('owner.trophies.unknownInvestor')}</span>
                       <span className="block text-xs text-navy-200">
                         <span className="tabular-nums">{formatTND(inv.amount)}</span>, {formatDate(inv.date)}
                       </span>
@@ -272,7 +271,7 @@ function Ratings({ data, loading, projects }) {
                     </div>
                     <p className="mt-1.5 text-sm text-ink-800">{pick(f.comment)}</p>
                     <p className="mt-1 text-xs text-ink-600">
-                      {investorService.byIdSync(f.investorId)?.name} {nameOf(f.projectId) && t('owner.ratings.on', { project: nameOf(f.projectId) })}
+                      {f.investorName} {nameOf(f.projectId) && t('owner.ratings.on', { project: nameOf(f.projectId) })}
                     </p>
                   </li>
                 ))}
@@ -427,7 +426,10 @@ export default function Atelier() {
   const projects = useAsync(() => projectService.byOwner(user.email), [user.email])
   const ratings = useAsync(() => ratingService.receivedBy(user.email), [user.email])
   const interests = useAsync(() => interestService.forOwner(user.email), [user.email])
-  const [unlocked, setUnlocked] = useState(() => interestService.hasAccepted(user))
+  const [unlocked, setUnlocked] = useState(false)
+  useEffect(() => {
+    interestService.hasAccepted(user).then(setUnlocked, () => {})
+  }, [user])
   const [resubmit, setResubmit] = useState(null)
 
   // Deep links (#charte, #projets...) once the cards are in the page.

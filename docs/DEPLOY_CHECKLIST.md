@@ -34,7 +34,7 @@ API = Express + Sequelize on Railway · DB = Railway MySQL.
    | `SEED_ADMIN_PASSWORD`, `SEED_DEMO_PASSWORD` | strong values (not the README demo ones) |
    `PORT` is injected by Railway — do not set it.
 5. Settings → Networking → **Generate Domain** → note `https://<api>.up.railway.app`
-6. Seed once: Railway service → **Shell** (or `railway run npm run seed`)
+6. Migrations run on every `npm start`. Seed once: Railway service → **Shell** (or `railway run npm run seed`)
 
 ## D. Deploy + smoke test
 - [ ] `https://<api>.up.railway.app/api/health` → `{"status":"ok"}`

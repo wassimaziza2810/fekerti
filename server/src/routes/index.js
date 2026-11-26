@@ -1,11 +1,13 @@
 import { Router } from 'express'
 import { body, param, query } from 'express-validator'
 import rateLimit from 'express-rate-limit'
-import { asyncH, requireAuth, requireRole, validate } from '../middlewares/index.js'
+import { asyncH, optionalAuth, requireAuth, requireRole, validate } from '../middlewares/index.js'
 import { GOVERNORATES, LANGUAGES, PLANS, ROLES } from '../config/db.js'
 import * as auth from '../controllers/authController.js'
 import * as users from '../controllers/userController.js'
 import * as admin from '../controllers/adminController.js'
+import * as projects from '../controllers/projectController.js'
+import * as social from '../controllers/socialController.js'
 
 const router = Router()
 
@@ -38,7 +40,55 @@ router.get('/auth/me', requireAuth, auth.me)
 router.patch('/users/me', requireAuth, ...profileFields, body('subscriptionPlan').optional().isIn(PLANS).withMessage('plan'), body('acceptRules').optional().isBoolean().toBoolean(), validate, asyncH(users.updateMe))
 router.patch('/users/me/password', requireAuth, body('currentPassword').isString().notEmpty().withMessage('required'), password('newPassword'), validate, asyncH(users.changePassword))
 
-router.get('/admin/users', requireAuth, requireRole('admin'), query('role').optional().isIn(ROLES), validate, asyncH(admin.listUsers))
+// ---- projects, ratings, investors (v3: business data from MySQL) ----
+const owner = [requireAuth, requireRole('owner')]
+const investor = [requireAuth, requireRole('investor')]
+const adminOnly = [requireAuth, requireRole('admin')]
+const pid = param('id').isString().isLength({ min: 1, max: 24 })
+const str = (f, max, min = 1) => body(f).isString().trim().isLength({ min, max }).withMessage('required')
+
+router.get('/stats', asyncH(projects.stats))
+router.get('/projects', optionalAuth, asyncH(projects.list))
+router.get('/projects/:id', optionalAuth, pid, validate, asyncH(projects.get))
+router.post(
+  '/projects', ...owner,
+  str('name', 120, 2), str('pitch', 2000, 10), str('problem', 2000), str('solution', 2000), str('useOfFunds', 2000),
+  body('tagline').optional().isString().isLength({ max: 160 }),
+  body('sector').isString().isLength({ min: 2, max: 30 }), body('governorate').isIn(GOVERNORATES).withMessage('governorate'), body('stage').isString().isLength({ min: 2, max: 30 }),
+  body('amountNeeded').isInt({ min: 1000, max: 100000000 }).withMessage('amount').toInt(),
+  body('rne').optional({ values: 'falsy' }).isString().isLength({ max: 8 }),
+  body('team').optional().isArray({ max: 10 }),
+  body('logoDataUrl').optional({ values: 'null' }).isString().isLength({ max: 900000 }).matches(/^data:image\/(png|jpeg|webp|svg\+xml);base64,/).withMessage('logo'),
+  validate, asyncH(projects.launch),
+)
+router.patch('/projects/:id', ...owner, pid, validate, asyncH(projects.resubmit))
+router.post('/projects/:id/like', requireAuth, pid, validate, asyncH(projects.toggleLike))
+router.post('/projects/:id/report', requireAuth, pid, body('reason').isIn(['fraud', 'misleading', 'inappropriate', 'duplicate', 'other']).withMessage('reason'), body('details').optional().isString().isLength({ max: 1000 }), validate, asyncH(projects.report))
+router.post('/projects/:id/rating', ...investor, pid, body('stars').isInt({ min: 0, max: 5 }).toInt(), body('comment').optional({ values: 'null' }).isString().isLength({ max: 1000 }), validate, asyncH(projects.rate))
+router.get('/ratings/mine', ...investor, asyncH(projects.myRatings))
+router.get('/ratings/received', requireAuth, requireRole('owner', 'admin'), asyncH(projects.received))
+
+router.get('/investors', asyncH(social.investors))
+router.get('/investors/me/portfolio', ...investor, asyncH(projects.portfolio))
+router.get('/investors/me/top5', ...investor, asyncH(projects.top5))
+router.get('/investors/:id', param('id').isInt(), validate, asyncH(social.investor))
+
+router.get('/interests', requireAuth, asyncH(social.listInterests))
+router.post('/interests', ...investor, body('projectId').isString().isLength({ min: 1, max: 24 }), body('message').optional().isString().isLength({ max: 1000 }), validate, asyncH(social.expressInterest))
+router.patch('/interests/:id', ...owner, param('id').isInt(), body('accept').isBoolean().toBoolean(), validate, asyncH(social.respondInterest))
+
+router.get('/conversations', requireAuth, requireRole('owner', 'investor'), asyncH(social.listConversations))
+router.get('/conversations/:id', requireAuth, requireRole('owner', 'investor'), param('id').isInt(), validate, asyncH(social.getConversation))
+router.post('/conversations/:id/messages', requireAuth, requireRole('owner', 'investor'), param('id').isInt(), str('text', 4000), validate, asyncH(social.sendMessage))
+
+router.get('/notifications', requireAuth, asyncH(social.notifications))
+router.post('/notifications/read-all', requireAuth, asyncH(social.readAllNotifications))
+
+router.patch('/admin/projects/:id/status', ...adminOnly, pid, body('status').isIn(['active', 'rejected']).withMessage('status'), body('reason').optional().isString().isLength({ max: 1000 }), validate, asyncH(projects.moderate))
+router.get('/admin/reports', ...adminOnly, asyncH(projects.reports))
+router.patch('/admin/reports/:id', ...adminOnly, param('id').isInt(), body('status').isIn(['open', 'dismissed', 'resolved', 'hidden']).withMessage('status'), validate, asyncH(projects.setReportStatus))
+
+router.get('/admin/users',requireAuth, requireRole('admin'), query('role').optional().isIn(ROLES), validate, asyncH(admin.listUsers))
 router.get('/admin/users/:id', requireAuth, requireRole('admin'), param('id').isInt(), validate, asyncH(admin.getUser))
 router.patch('/admin/users/:id/verify', requireAuth, requireRole('admin'), param('id').isInt(), body('isVerified').optional().isBoolean().toBoolean(), validate, asyncH(admin.verifyUser))
 

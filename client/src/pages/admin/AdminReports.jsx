@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Ban, ChevronRight, EyeOff, FlagOff, Undo2, X } from 'lucide-react'
 import { adminDataService } from '../../services/adminDataService'
-import { investorService } from '../../services/investorService'
 import { pick, timeAgo } from '../../services/format'
 import { useToast } from '../../context/ToastContext'
 import { useAsync, Skeleton, EmptyState } from '../../components/ui'
@@ -42,7 +41,7 @@ export default function AdminReports() {
     }
   }
 
-  const reporter = (r) => r.reporterName || investorService.byIdSync(r.reporterId)?.name || t('admin.reports.anonymous')
+  const reporter = (r) => r.reporterName || t('admin.reports.anonymous')
 
   return (
     <div className="container-page max-w-4xl py-8 md:py-12">
