@@ -12,6 +12,8 @@ export const app = express()
 app.use(helmet())
 app.use(cors({ origin: (process.env.CLIENT_ORIGIN || 'http://localhost:5173').split(',') }))
 app.use(express.json({ limit: '100kb' }))
+// The API root is often opened by mistake instead of the website: say where to go.
+app.get(['/', '/api'], (_req, res) => res.json({ name: 'Fekrti API', health: '/api/health', website: 'http://127.0.0.1:5500 (Live Server) or http://localhost:5173 (npm run dev)' }))
 app.use('/api', routes)
 app.use(notFound)
 app.use(errorHandler)
