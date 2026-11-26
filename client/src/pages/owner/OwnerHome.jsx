@@ -175,7 +175,7 @@ export default function OwnerHome() {
           ) : similar.data?.length ? (
             <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
               {similar.data.map((p) => (
-                <li key={p.id} className="flex flex-col items-start gap-3 rounded-2xl bg-white p-4 ring-1 ring-sand-200">
+                <li key={p.id} data-tilt className="flex flex-col items-start gap-3 rounded-2xl bg-white p-4 ring-1 ring-sand-200">
                   <ProjectLogo project={p} size="md" />
                   <div className="min-w-0">
                     <p className="truncate font-semibold text-navy-900">{p.name}</p>

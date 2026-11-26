@@ -29,7 +29,7 @@ export default function ProjectRankCard({ project, onChange, showRank = true }) 
   const a = useProjectActions(project, onChange)
   const to = `/investor/projects/${project.id}`
   return (
-    <article className="group relative grid gap-4 rounded-xl border border-navy-100 bg-white p-4 transition-colors hover:border-navy-300 sm:grid-cols-[auto_1fr] sm:p-5 lg:grid-cols-[auto_1fr_15rem]" aria-labelledby={`p-${project.id}`}>
+    <article data-tilt className="group relative grid gap-4 rounded-xl border border-navy-100 bg-white p-4 transition-colors hover:border-navy-300 sm:grid-cols-[auto_1fr] sm:p-5 lg:grid-cols-[auto_1fr_15rem]" aria-labelledby={`p-${project.id}`}>
       <div className="flex items-center gap-3 sm:flex-col sm:items-center sm:gap-2">
         {showRank && (
           <span className="w-10 text-center text-2xl font-semibold tabular-nums text-navy-900 sm:text-3xl">

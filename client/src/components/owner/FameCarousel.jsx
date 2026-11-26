@@ -66,7 +66,7 @@ export default function FameCarousel({ investors }) {
       >
         {investors.map((inv, i) => (
           <li key={inv.id} className="w-[78%] shrink-0 snap-start sm:w-[44%] lg:w-[30%]">
-            <article className="relative flex h-full flex-col rounded-2xl border border-sand-200 bg-white p-5">
+            <article data-tilt className="relative flex h-full flex-col rounded-2xl border border-sand-200 bg-white p-5">
               <span className="absolute end-4 top-4 text-sm font-semibold tabular-nums text-sand-600" aria-hidden="true">{i + 1}</span>
               <div className="flex items-center gap-3">
                 <Avatar name={inv.name} size="md" />

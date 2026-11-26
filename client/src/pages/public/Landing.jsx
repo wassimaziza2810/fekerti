@@ -97,7 +97,7 @@ function Hero({ top }) {
   const { t } = useTranslation()
   const lead = top?.[0]
   return (
-    <section className="bg-sand-50">
+    <section>
       <div className="container-page grid items-center gap-10 py-12 md:py-20 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
         <div>
           <h1 className="text-4xl leading-[1.08] rtl:leading-[1.3] md:text-6xl">{t('public.landing.hero.title')}</h1>
@@ -109,14 +109,15 @@ function Hero({ top }) {
           <Stats />
         </div>
 
-        <div className="relative mx-auto w-full max-w-md">
-          <div dir="ltr" className="relative aspect-[9/11] overflow-hidden rounded-[2rem]" aria-label={t('public.landing.hero.visual')} role="img">
+        <div data-tilt className="relative mx-auto w-full max-w-md rounded-[2rem]">
+          <div aria-hidden className="absolute -inset-6 -z-10 rounded-[3rem] bg-gradient-to-br from-emerald-400/40 via-navy-400/20 to-terracotta-300/40 blur-2xl" />
+          <div dir="ltr" className="relative aspect-[9/11] overflow-hidden rounded-[2rem] shadow-lift ring-1 ring-white/20" aria-label={t('public.landing.hero.visual')} role="img">
             <SeedToFunding pct={72} />
             <span className="absolute bottom-[3%] left-[48%] text-sm font-semibold text-sand-900" aria-hidden>{t('public.landing.hero.seed')}</span>
             <span className="absolute left-[6%] top-[8%] flex items-center gap-1.5 text-sm font-semibold text-gold-300" aria-hidden><Khatam className="h-3 w-3 fill-gold-400" />{t('public.landing.hero.goal')}</span>
           </div>
           {lead && (
-            <Link to={`/projects/${lead.id}`} className="absolute -bottom-6 end-4 start-4 flex items-center gap-3 rounded-2xl border border-ink-100 bg-white p-3 shadow-lg shadow-navy-950/10 sm:start-10">
+            <Link data-depth style={{ '--depth': '60px' }} to={`/projects/${lead.id}`} className="absolute -bottom-6 end-4 start-4 flex items-center gap-3 rounded-2xl border border-white/70 bg-white/75 p-3 shadow-lift backdrop-blur-xl sm:start-10">
               <ProjectLogo project={lead} size="sm" />
               <div className="min-w-0 flex-1">
                 <p className="text-xs text-ink-600">{t('public.landing.hero.liveNow')}</p>
@@ -185,7 +186,7 @@ function LiveStrip({ top, loading }) {
                 const sector = sectorById(p.sector)
                 return (
                   <li key={p.id} className="w-[78%] shrink-0 snap-start sm:w-[45%] md:w-auto">
-                    <Link to={`/projects/${p.id}`} className="flex h-full flex-col gap-4 rounded-2xl border border-ink-100 p-4 transition-colors duration-200 hover:border-navy-300">
+                    <Link data-tilt to={`/projects/${p.id}`} className="flex h-full flex-col gap-4 rounded-2xl border border-ink-100 p-4 transition-colors duration-200 hover:border-navy-300">
                       <div className="flex items-start gap-3">
                         <ProjectLogo project={p} size="sm" />
                         <div className="min-w-0 flex-1">
@@ -227,7 +228,7 @@ function Steps() {
 function PlansTeaser() {
   const { t } = useTranslation()
   return (
-    <section className="bg-sand-50 py-16 md:py-24">
+    <section className="bg-sand-50/40 py-16 md:py-24">
       <div className="container-page">
         <h2 className="text-3xl md:text-4xl">{t('public.landing.plans.title')}</h2>
         <p className="mt-3 max-w-prose text-ink-600">{t('public.landing.plans.text')}</p>

@@ -13,7 +13,7 @@ function ProjectCard({ p }) {
   const sector = sectorById(p.sector)
   return (
     <li>
-      <Link to={`/projects/${p.id}`} className="flex h-full flex-col rounded-2xl border border-ink-100 bg-white p-5 transition-colors duration-200 hover:border-navy-300">
+      <Link data-tilt to={`/projects/${p.id}`} className="flex h-full flex-col rounded-2xl border border-ink-100 bg-white p-5 transition-colors duration-200 hover:border-navy-300">
         <div className="flex items-start gap-3">
           <ProjectLogo project={p} size="md" />
           <div className="min-w-0">

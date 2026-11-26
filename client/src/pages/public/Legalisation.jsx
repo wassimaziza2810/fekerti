@@ -80,7 +80,7 @@ export default function Legalisation() {
 
   return (
     <>
-      <section className="bg-sand-50">
+      <section className="bg-sand-50/40">
         <div className="container-page py-12 md:py-20">
           <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-navy-900 text-white"><Landmark className="h-6 w-6" aria-hidden /></span>
           <h1 className="mt-5 text-4xl md:text-5xl">{t('pages.legalisation.title')}</h1>

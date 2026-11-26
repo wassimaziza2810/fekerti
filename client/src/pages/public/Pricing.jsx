@@ -23,7 +23,7 @@ export default function Pricing() {
 
   return (
     <>
-      <section className="bg-sand-50">
+      <section className="bg-sand-50/40">
         <div className="container-page py-12 md:py-20">
           <h1 className="text-4xl md:text-5xl">{t('pages.pricing.title')}</h1>
           <p className="mt-4 max-w-prose text-lg text-ink-700">{t('public.pricing.lead')}</p>

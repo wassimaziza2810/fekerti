@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { MotionConfig } from 'framer-motion'
 import './i18n'
+import './effects'
 import './index.css'
 import App from './App.jsx'
 

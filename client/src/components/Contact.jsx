@@ -59,7 +59,7 @@ export function FloatingHelp() {
             initial={{ opacity: 0, y: 8, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: 0.2 } }}
             exit={{ opacity: 0, y: 6, transition: { duration: 0.14 } }}
-            className="absolute bottom-16 end-0 w-72 rounded-3xl border border-ink-100 bg-white p-4 shadow-2xl shadow-navy-900/15"
+            className="absolute bottom-16 end-0 w-72 rounded-3xl border border-white/60 bg-white/80 p-4 shadow-lift backdrop-blur-2xl"
           >
             <p className="font-semibold text-navy-900">{t('ui.contact.title')}</p>
             <p className="mb-3 mt-1 text-sm text-ink-600">{t('ui.contact.text')}</p>

@@ -47,7 +47,7 @@ export default function PlanCards({ currentPlan, onSelect, busy }) {
         const current = plan.id === currentPlan
         const lower = currentPlan && order.indexOf(plan.id) < order.indexOf(currentPlan)
         return (
-          <article
+          <article data-tilt
             key={plan.id}
             className={`relative flex w-[82%] shrink-0 snap-center flex-col rounded-3xl border p-6 sm:w-[60%] md:w-auto ${
               plan.id === 'proplus' ? 'border-gold-400 bg-navy-900 text-white on-dark' : current ? 'border-emerald-500 bg-white ring-2 ring-emerald-500' : 'border-ink-100 bg-white'

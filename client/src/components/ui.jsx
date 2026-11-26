@@ -97,7 +97,7 @@ export function Modal({ open, onClose, title, children, wide = false }) {
     <AnimatePresence>
       {open && (
         <div className="fixed inset-0 z-[80] flex items-end justify-center sm:items-center sm:p-6">
-          <motion.div className="absolute inset-0 bg-navy-950/50" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.15 } }} onClick={onClose} />
+          <motion.div className="absolute inset-0 bg-navy-950/40 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.15 } }} onClick={onClose} />
           <motion.div
             ref={ref}
             role="dialog"
@@ -106,7 +106,7 @@ export function Modal({ open, onClose, title, children, wide = false }) {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0, transition: { duration: 0.24 } }}
             exit={{ opacity: 0, y: 16, transition: { duration: 0.15 } }}
-            className={`relative max-h-[90dvh] w-full overflow-y-auto rounded-t-3xl bg-white p-5 shadow-2xl sm:rounded-3xl sm:p-6 ${wide ? 'sm:max-w-2xl' : 'sm:max-w-md'}`}
+            className={`relative max-h-[90dvh] w-full overflow-y-auto rounded-t-3xl border border-white/60 bg-white/85 p-5 shadow-lift backdrop-blur-2xl sm:rounded-3xl sm:p-6 ${wide ? 'sm:max-w-2xl' : 'sm:max-w-md'}`}
           >
             <div className="mb-4 flex items-start justify-between gap-4">
               <h2 className="text-xl">{title}</h2>

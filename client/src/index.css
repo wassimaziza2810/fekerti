@@ -11,10 +11,11 @@
   html { -webkit-text-size-adjust: 100%; }
   body { @apply bg-white font-sans text-ink-900 antialiased; line-height: 1.6; }
   html[lang='ar'] body { line-height: 1.75; }
-  h1, h2, h3 { @apply text-navy-900; letter-spacing: -0.02em; font-weight: 650; text-wrap: balance; }
+  h1, h2, h3 { @apply text-navy-900; letter-spacing: -0.025em; font-weight: 680; text-wrap: balance; }
   html[lang='ar'] :is(h1, h2, h3) { letter-spacing: 0; font-weight: 700; }
   :focus-visible { @apply outline-none ring-2 ring-navy-700 ring-offset-2; }
   .on-dark :focus-visible { @apply ring-emerald-400 ring-offset-navy-950; }
+  ::selection { @apply bg-emerald-200 text-navy-950; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   }
@@ -22,20 +23,83 @@
 
 @layer components {
   .container-page { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
-  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 text-sm font-semibold transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60; }
-  .btn-primary { @apply btn bg-navy-900 text-white hover:bg-navy-800; }
-  .btn-owner { @apply btn bg-terracotta-600 text-white hover:bg-terracotta-700; }
-  .btn-invest { @apply btn bg-emerald-600 text-white hover:bg-emerald-700; }
-  .btn-ghost { @apply btn text-navy-900 hover:bg-navy-50; }
-  .btn-outline { @apply btn border border-ink-200 bg-white text-navy-900 hover:border-navy-300; }
-  .icon-btn { @apply inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-200; }
+
+  /* Buttons: glossy depth, glow, lift on hover, press feedback, light sheen sweep. */
+  .btn {
+    @apply relative inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full px-5 text-sm font-semibold
+      transition-[transform,box-shadow,background-color,border-color,color] duration-200 ease-out
+      hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]
+      disabled:pointer-events-none disabled:opacity-60;
+  }
+  .btn::after {
+    content: ''; @apply pointer-events-none absolute inset-y-0 -start-1/2 w-1/2 bg-gradient-to-r from-transparent via-white/35 to-transparent opacity-0;
+  }
+  .btn:hover::after { @apply animate-sheen opacity-100; }
+  .btn-primary { @apply btn bg-gradient-to-b from-navy-700 to-navy-900 text-white shadow-glow-navy ring-1 ring-inset ring-white/10 hover:shadow-lift; }
+  .btn-owner { @apply btn bg-gradient-to-b from-terracotta-500 to-terracotta-700 text-white shadow-glow-terracotta ring-1 ring-inset ring-white/15; }
+  .btn-invest { @apply btn bg-gradient-to-b from-emerald-500 to-emerald-700 text-white shadow-glow-emerald ring-1 ring-inset ring-white/15; }
+  .btn-ghost { @apply btn text-navy-900 hover:bg-white/70 hover:shadow-glass; }
+  .btn-outline { @apply btn border border-white/70 bg-white/60 text-navy-900 shadow-glass backdrop-blur-md hover:border-navy-200 hover:bg-white/85; }
+  .icon-btn { @apply inline-flex h-11 w-11 items-center justify-center rounded-full transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-0.5 active:scale-95; }
+
   .card { @apply rounded-2xl border border-ink-100 bg-white; }
+  .glass { @apply border border-white/60 bg-white/60 shadow-glass backdrop-blur-xl; }
   .label { @apply mb-1.5 block text-sm font-medium text-ink-800; }
-  .input { @apply min-h-[44px] w-full rounded-xl border border-ink-200 bg-white px-3.5 text-base text-ink-900 placeholder:text-ink-400 focus:border-navy-700 focus:outline-none focus:ring-2 focus:ring-navy-700/20; }
+  .input {
+    @apply min-h-[44px] w-full rounded-xl border border-ink-200/80 bg-white/75 px-3.5 text-base text-ink-900 shadow-[inset_0_1px_2px_rgb(12_30_60/0.06)] backdrop-blur-md
+      transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-ink-400
+      hover:border-ink-300 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-500/15;
+  }
   .input-error { @apply border-terracotta-600 focus:border-terracotta-600 focus:ring-terracotta-600/20; }
   .field-error { @apply mt-1.5 text-sm text-terracotta-700; }
   .pill { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium; }
-  .skeleton { @apply relative overflow-hidden rounded-lg bg-ink-100; }
+  .skeleton { @apply relative overflow-hidden rounded-lg bg-ink-100/80; }
   .skeleton::after { content: ''; @apply absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/60 to-transparent; }
   .flip-x { @apply rtl:-scale-x-100; }
+}
+
+/*
+ * Glass + depth layer (outside @layer so it wins over utilities).
+ * Every rounded white surface inside <main> becomes frosted glass with a cursor spotlight
+ * (--mx/--my are set by src/effects.js). Surfaces sitting on dark panels stay opaque for contrast.
+ */
+main :is(.rounded-2xl, .rounded-3xl, .card)[class~="bg-white"]:not(:is(.bg-navy-950, .bg-navy-900, .on-dark) *) {
+  background-color: rgb(255 255 255 / 0.62);
+  background-image: radial-gradient(420px circle at var(--mx, -500px) var(--my, -500px), rgb(47 196 138 / 0.10), transparent 60%);
+  border-color: rgb(255 255 255 / 0.7);
+  box-shadow: 0 1px 0 0 rgb(255 255 255 / 0.7) inset, 0 10px 30px -12px rgb(12 30 60 / 0.16), 0 2px 6px -2px rgb(12 30 60 / 0.05);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+}
+
+/* Dark panels: inner highlight edge, deep shadow, emerald spotlight. */
+main :is(.rounded-2xl, .rounded-3xl):is(.bg-navy-950, .bg-navy-900) {
+  background-image: radial-gradient(520px circle at var(--mx, -500px) var(--my, -500px), rgb(47 196 138 / 0.16), transparent 60%);
+  box-shadow: 0 1px 0 0 rgb(255 255 255 / 0.08) inset, 0 30px 60px -25px rgb(7 20 40 / 0.55);
+}
+
+/* Interactive surfaces lift toward the viewer on hover. */
+main :is(a, button):is(.rounded-2xl, .rounded-3xl),
+[data-tilt] {
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.25s ease;
+}
+main :is(a, button):is(.rounded-2xl, .rounded-3xl):hover {
+  transform: translateY(-4px);
+  box-shadow: 0 1px 0 0 rgb(255 255 255 / 0.8) inset, 0 28px 60px -20px rgb(12 30 60 / 0.3), 0 10px 20px -10px rgb(12 30 60 / 0.12);
+}
+
+/* 3D tilt (effects.js writes --rx/--ry); flat on touch screens and under reduced motion. */
+[data-tilt] { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0); transform-style: preserve-3d; will-change: transform; }
+[data-tilt]:hover { box-shadow: 0 1px 0 0 rgb(255 255 255 / 0.8) inset, 0 36px 70px -24px rgb(12 30 60 / 0.35); }
+[data-tilt] [data-depth] { transform: translateZ(var(--depth, 30px)); }
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  [data-tilt] { transform: none !important; }
+  main :is(a, button):is(.rounded-2xl, .rounded-3xl):hover { transform: none; }
+}
+
+/* Lighter blur on small screens keeps scrolling smooth. */
+@media (max-width: 640px) {
+  main :is(.rounded-2xl, .rounded-3xl, .card)[class~="bg-white"]:not(:is(.bg-navy-950, .bg-navy-900, .on-dark) *) {
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
 }

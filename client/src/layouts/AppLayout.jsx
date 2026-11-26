@@ -5,6 +5,7 @@ import { Bell, LogOut, Settings, ShieldCheck } from 'lucide-react'
 import Logo from '../components/Logo'
 import LanguageSwitcher from '../components/LanguageSwitcher'
 import Avatar from '../components/Avatar'
+import Ambient from '../components/Ambient'
 import { BOTTOM_NAV, TOP_NAV } from '../components/navConfig'
 import { FloatingHelp } from '../components/Contact'
 import { useAuth } from '../context/AuthContext'
@@ -40,7 +41,7 @@ function UserMenu() {
         <Avatar name={user.fullName} src={user.avatarUrl} size="sm" />
       </button>
       {open && (
-        <div role="menu" className="absolute end-0 top-12 z-50 w-60 rounded-2xl border border-ink-100 bg-white p-2 shadow-xl shadow-navy-900/10">
+        <div role="menu" className="absolute end-0 top-12 z-50 w-60 rounded-2xl border border-white/60 bg-white/80 p-2 shadow-lift backdrop-blur-2xl">
           <div className="border-b border-ink-100 px-3 pb-3 pt-1">
             <p className="truncate font-semibold text-navy-900">{user.fullName}</p>
             <p className="truncate text-sm text-ink-600">{user.email}</p>
@@ -66,10 +67,12 @@ export default function AppLayout() {
   }, [loc.pathname, loc.hash])
 
   return (
-    <div className={`min-h-dvh pb-20 md:pb-0 ${WORLD_BG[role]}`} data-world={role}>
+    <div className={`relative isolate min-h-dvh pb-24 md:pb-0 ${WORLD_BG[role]}`} data-world={role}>
+      <Ambient world={role} />
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-[70] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2">{t('common.skipToContent')}</a>
-      <header className="sticky top-0 z-40 border-b border-ink-100 bg-white/90 backdrop-blur">
-        <div className="container-page flex h-16 items-center justify-between gap-3">
+      <header className="sticky top-0 z-40 px-2 pt-2 sm:px-4 sm:pt-3">
+        <div className="mx-auto max-w-6xl rounded-2xl border border-white/60 bg-white/55 shadow-glass backdrop-blur-2xl backdrop-saturate-150">
+        <div className="flex h-16 items-center justify-between gap-3 px-3 sm:px-4">
           <Logo to={homeFor(role)} />
           <nav aria-label={t('common.mainNav')} className="hidden items-center gap-1 md:flex">
             {TOP_NAV[role].map((l) => (
@@ -84,12 +87,13 @@ export default function AppLayout() {
             <UserMenu />
           </div>
         </div>
+        </div>
       </header>
 
       <main id="main"><Outlet /></main>
       <FloatingHelp />
 
-      <nav aria-label={t('common.mobileNav')} className="fixed inset-x-0 bottom-0 z-40 border-t border-ink-100 bg-white pb-[env(safe-area-inset-bottom)] md:hidden">
+      <nav aria-label={t('common.mobileNav')} className="fixed inset-x-2 bottom-2 z-40 rounded-3xl border border-white/60 bg-white/70 pb-[env(safe-area-inset-bottom)] shadow-lift backdrop-blur-2xl backdrop-saturate-150 md:hidden">
         <ul className="flex h-16 items-stretch justify-around">
           {BOTTOM_NAV[role].map((item) => {
             const active = isItemActive(item, loc)
@@ -98,7 +102,7 @@ export default function AppLayout() {
               <li key={item.key} className="flex flex-1 justify-center">
                 <Link to={item.to} aria-current={active ? 'page' : undefined} className={`flex min-w-[56px] flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${active ? 'text-navy-900' : 'text-ink-500'}`}>
                   {item.primary ? (
-                    <span className="-mt-6 flex h-12 w-12 items-center justify-center rounded-full bg-terracotta-600 text-white shadow-lg shadow-terracotta-600/30 ring-4 ring-white"><Icon className="h-6 w-6" aria-hidden /></span>
+                    <span className="-mt-6 flex h-12 w-12 items-center justify-center rounded-full bg-terracotta-600 text-white shadow-lg shadow-terracotta-600/30 ring-4 ring-white/80"><Icon className="h-6 w-6" aria-hidden /></span>
                   ) : (
                     <Icon className={`h-5 w-5 ${active ? 'stroke-[2.4]' : ''}`} aria-hidden />
                   )}

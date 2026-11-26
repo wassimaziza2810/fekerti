@@ -22,7 +22,7 @@ function Place({ project, onChange }) {
   const to = `/investor/projects/${project.id}`
   return (
     <motion.li className={`flex flex-col ${look.order}`} initial={{ opacity: 0, y: 48 }} animate={{ opacity: 1, y: 0 }} transition={{ ...spring, delay: look.delay }}>
-      <article aria-labelledby={`podium-${project.id}`} className={`relative flex flex-1 flex-col gap-3 rounded-xl border-t-4 bg-white p-5 pt-8 shadow-xl shadow-navy-950/40 ${look.edge}`}>
+      <article data-tilt aria-labelledby={`podium-${project.id}`} className={`relative flex flex-1 flex-col gap-3 rounded-xl border-t-4 bg-white p-5 pt-8 shadow-xl shadow-navy-950/40 ${look.edge}`}>
         <span className="absolute -top-6 start-5 grid place-items-center">
           <Khatam className={`h-12 w-12 drop-shadow ${look.medal}`} />
           <span className="absolute text-lg font-bold tabular-nums text-navy-950">
