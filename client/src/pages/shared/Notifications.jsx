@@ -25,6 +25,14 @@ const ICONS = {
   verificationApproved: [BadgeCheck, 'bg-emerald-50 text-emerald-700'],
   verificationChangesRequested: [PenLine, 'bg-gold-100 text-sand-900'],
   verificationRejected: [ShieldAlert, 'bg-terracotta-50 text-terracotta-700'],
+  conversationClosed: [MessageCircle, 'bg-ink-100 text-ink-600'],
+  refundDue: [Hourglass, 'bg-gold-100 text-sand-900'],
+  refundDone: [CircleCheck, 'bg-emerald-50 text-emerald-700'],
+  investmentRecorded: [Handshake, 'bg-emerald-50 text-emerald-700'],
+  investmentConfirmed: [Handshake, 'bg-emerald-50 text-emerald-700'],
+  ratingApproved: [Star, 'bg-gold-100 text-sand-900'],
+  ratingRejected: [Star, 'bg-ink-100 text-ink-600'],
+  planExpired: [Sparkles, 'bg-ink-100 text-ink-600'],
 }
 
 function linkFor(n, role) {

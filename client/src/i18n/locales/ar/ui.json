@@ -58,7 +58,8 @@
     "in_review": "في المراجعة",
     "changes_requested": "لازمو تصليح",
     "approved": "منشور",
-    "unfunded": "ما تموّلش"
+    "unfunded": "ما تموّلش",
+    "withdrawn": "مسحوب"
   },
   "stage": {
     "idea": "فكرة",

@@ -377,6 +377,16 @@
           "id": "inpdp",
           "title": "Réclamation auprès de l'INPDP",
           "body": "Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir l'Instance Nationale de Protection des Données Personnelles (INPDP), autorité tunisienne de contrôle."
+        },
+        {
+          "id": "pieces-identite",
+          "title": "Pièces d'identité",
+          "body": "Votre CIN ou votre passeport est rangé dans un espace privé. Seul l'administrateur de Fekrti peut l'ouvrir, dans la salle de vérification, et chaque consultation est enregistrée. Les fichiers sont supprimés 30 jours après la décision : nous ne gardons que le résultat de la vérification."
+        },
+        {
+          "id": "vos-donnees",
+          "title": "Télécharger ou supprimer vos données",
+          "body": "Dans Paramètres, « Mes données » vous permet de télécharger tout ce que nous gardons sur vous et de supprimer votre compte. Après une suppression, vos pièces d'identité sont effacées tout de suite et vos informations personnelles anonymisées après 30 jours. Les paiements restent enregistrés, sans votre nom, pour la comptabilité."
         }
       ]
     },

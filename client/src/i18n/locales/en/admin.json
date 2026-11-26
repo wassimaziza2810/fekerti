@@ -370,5 +370,44 @@
     "note": "Note (transfer, date…)",
     "markRefunded": "Mark as refunded",
     "refunded": "Refund recorded."
+  },
+  "insights": {
+    "title": "Insights",
+    "intro": "The key moments on the platform. Every chart exports as CSV.",
+    "csvFor": "Export “{{title}}” as CSV",
+    "table": "Show as a table",
+    "legend": "Legend",
+    "week": "Week",
+    "roles": {
+      "owner": "Owners",
+      "investor": "Investors"
+    },
+    "signups": "Sign-ups per week",
+    "signupsText": "Last 12 weeks.",
+    "signupsAria": "Sign-ups over 12 weeks: {{owners}} owners and {{investors}} investors.",
+    "funnel": "Project funnel",
+    "funnelText": "Number of projects that reached each step.",
+    "stages": {
+      "submitted": "Submitted",
+      "approved": "Approved",
+      "interest": "With an expression of interest",
+      "accepted": "With an accepted interest",
+      "funded": "Funded"
+    },
+    "interestSectors": "Sectors investors are interested in",
+    "bySector": "Projects by sector",
+    "byGovernorate": "Projects by governorate",
+    "heard": "How they heard about Fekrti",
+    "heardText": "{{count}} people did not answer.",
+    "heardEmpty": "No answers yet.",
+    "empty": "No data yet.",
+    "revenueNet": "Net revenue",
+    "revenueSub": "Fees {{fees}} · plans {{plans}} · refunded {{refunds}}",
+    "reviewTime": "Average review time",
+    "hours": "{{count}} h",
+    "lessThanHour": "Under 1 h",
+    "reviewSub": "Over {{count}} decisions",
+    "submitted": "Projects submitted",
+    "funded": "Projects funded"
   }
 }

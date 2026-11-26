@@ -58,7 +58,8 @@
     "in_review": "En examen",
     "changes_requested": "Corrections demandées",
     "approved": "En ligne",
-    "unfunded": "Non financé"
+    "unfunded": "Non financé",
+    "withdrawn": "Retiré"
   },
   "stage": {
     "idea": "Idée",

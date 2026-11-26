@@ -11,7 +11,7 @@ const investorUser = { model: User, as: 'investor', attributes: ['id', 'fullName
 // ---- investors (public directory) ----
 export async function investors(req, res) {
   const limit = Math.min(Number(req.query.limit) || 50, 100)
-  const rows = await User.findAll({ where: { role: 'investor' }, include: [{ ...investorInclude, required: true }], order: [[{ model: InvestorProfile, as: 'investorProfile' }, 'fameScore', 'DESC']], limit })
+  const rows = await User.findAll({ where: { role: 'investor', deletedAt: null }, include: [{ ...investorInclude, required: true }], order: [[{ model: InvestorProfile, as: 'investorProfile' }, 'fameScore', 'DESC']], limit })
   res.json({ investors: rows.map(investorView) })
 }
 export async function investor(req, res) {

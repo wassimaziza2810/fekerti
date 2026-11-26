@@ -58,7 +58,8 @@
     "in_review": "In review",
     "changes_requested": "Changes requested",
     "approved": "Live",
-    "unfunded": "Unfunded"
+    "unfunded": "Unfunded",
+    "withdrawn": "Withdrawn"
   },
   "stage": {
     "idea": "Idea",

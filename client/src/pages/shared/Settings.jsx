@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useForm } from 'react-hook-form'
-import { Check, ChevronRight, CreditCard, Eye, EyeOff, KeyRound, Languages, LogOut, ShieldCheck, UserRound } from 'lucide-react'
+import { Check, ChevronRight, CreditCard, Eye, EyeOff, KeyRound, Languages, LogOut, ShieldCheck, UserRound, Download, Trash2 } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
 import { userService } from '../../services/userService'
@@ -46,6 +46,7 @@ export default function Settings() {
         <LanguageSection />
         <PasswordSection />
         <PlanSection user={user} />
+        <MyDataSection user={user} />
         <AccountSection user={user} />
       </div>
     </div>
@@ -260,6 +261,62 @@ function AccountSection({ user }) {
         <LogOut className="h-4 w-4 flip-x" aria-hidden />
         {t('common.logout')}
       </button>
+    </Section>
+  )
+}
+
+/** My data (brief v3 §9): download everything about me as JSON (never the ID files), or delete the account. */
+function MyDataSection({ user }) {
+  const { t } = useTranslation()
+  const { logout } = useAuth()
+  const toast = useToast()
+  const [confirm, setConfirm] = useState('')
+  const [open, setOpen] = useState(false)
+  const [busy, setBusy] = useState(false)
+
+  const download = async () => {
+    try {
+      const { data } = await api.get('/me/export', { responseType: 'blob' })
+      const url = URL.createObjectURL(data)
+      Object.assign(document.createElement('a'), { href: url, download: `fekrti-my-data-${user.id}.json` }).click()
+      URL.revokeObjectURL(url)
+    } catch (err) {
+      toast(t(`errors.${err.code || 'SERVER_ERROR'}`), 'error')
+    }
+  }
+  const remove = async (e) => {
+    e.preventDefault()
+    setBusy(true)
+    try {
+      await api.delete('/me', { data: { confirmEmail: confirm } })
+      logout(t('shared.myData.deleted'))
+    } catch (err) {
+      toast(t(err.code === 'VALIDATION_ERROR' ? 'shared.myData.emailMismatch' : `errors.${err.code || 'SERVER_ERROR'}`), 'error')
+      setBusy(false)
+    }
+  }
+
+  return (
+    <Section id="my-data" icon={Download} title={t('shared.myData.title')} text={t('shared.myData.text')}>
+      <button type="button" onClick={download} className="btn-outline"><Download className="h-4 w-4" aria-hidden />{t('shared.myData.download')}</button>
+      <p className="mt-2 text-xs text-ink-600">{t('shared.myData.downloadNote')}</p>
+      {user.role !== 'admin' && (
+        <div className="mt-6 rounded-2xl border border-terracotta-200 bg-terracotta-50 p-4">
+          <h3 className="flex items-center gap-2 text-base text-terracotta-900"><Trash2 className="h-4 w-4" aria-hidden />{t('shared.myData.deleteTitle')}</h3>
+          <p className="mt-1 text-sm text-terracotta-900">{t('shared.myData.deleteText')}</p>
+          {open ? (
+            <form onSubmit={remove} className="mt-3 grid gap-2 sm:grid-cols-[1fr_auto] sm:items-end">
+              <div>
+                <label htmlFor="del-email" className="label">{t('shared.myData.typeEmail', { email: user.email })}</label>
+                <input id="del-email" type="email" autoComplete="off" value={confirm} onChange={(e) => setConfirm(e.target.value)} className="input" />
+              </div>
+              <button type="submit" disabled={busy || confirm.trim().toLowerCase() !== user.email.toLowerCase()} className="btn bg-terracotta-600 text-white hover:bg-terracotta-700">{t('shared.myData.deleteConfirm')}</button>
+            </form>
+          ) : (
+            <button type="button" onClick={() => setOpen(true)} className="btn mt-3 border border-terracotta-300 bg-white text-terracotta-700 hover:bg-terracotta-100">{t('shared.myData.deleteStart')}</button>
+          )}
+        </div>
+      )}
     </Section>
   )
 }

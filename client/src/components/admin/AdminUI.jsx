@@ -12,6 +12,7 @@ export const PROJECT_STATUS = {
   changes_requested: { icon: PenLine, pill: 'bg-gold-200 text-sand-900', fill: 'fill-gold-500', dot: 'bg-gold-500' },
   approved: { icon: CircleCheck, pill: 'bg-emerald-50 text-emerald-800', fill: 'fill-emerald-600', dot: 'bg-emerald-600' },
   unfunded: { icon: CircleX, pill: 'bg-ink-100 text-ink-700', fill: 'fill-ink-400', dot: 'bg-ink-400' },
+  withdrawn: { icon: CircleX, pill: 'bg-ink-100 text-ink-700', fill: 'fill-ink-400', dot: 'bg-ink-400' },
   rejected: { icon: CircleX, pill: 'bg-terracotta-50 text-terracotta-800', fill: 'fill-terracotta-500', dot: 'bg-terracotta-500' },
 }
 

@@ -27,7 +27,7 @@ export const referenceData = { SECTORS, GOVERNORATES, STAGES }
  * Project state machine (brief v3 §3.2): draft -> submitted -> in_review -> changes_requested -> submitted ... -> approved | rejected (+ unfunded).
  * statusGroup() folds it into the 3 columns the boards and admin tabs show.
  */
-export const statusGroup = (status) => ({ approved: 'approved', rejected: 'rejected', unfunded: 'rejected' })[status] || 'in_review'
+export const statusGroup = (status) => ({ approved: 'approved', rejected: 'rejected', unfunded: 'rejected', withdrawn: 'rejected' })[status] || 'in_review'
 export const sectorById = (id) => SECTORS.find((s) => s.id === id)
 export const governorateById = (id) => GOVERNORATES.find((g) => g.id === id)
 

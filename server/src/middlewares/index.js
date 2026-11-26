@@ -24,7 +24,7 @@ export async function requireAuth(req, _res, next) {
   } catch (err) {
     return next(err)
   }
-  if (!req.user) return next(new ApiError(401, 'INVALID_TOKEN'))
+  if (!req.user || req.user.deletedAt) return next(new ApiError(401, 'INVALID_TOKEN')) // deleted accounts lose every session
   next()
 }
 

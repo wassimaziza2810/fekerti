@@ -370,5 +370,44 @@
     "note": "Note (virement, date…)",
     "markRefunded": "Marquer comme remboursé",
     "refunded": "Remboursement enregistré."
+  },
+  "insights": {
+    "title": "Statistiques",
+    "intro": "Les moments clés de la plateforme. Chaque graphique s’exporte en CSV.",
+    "csvFor": "Exporter « {{title}} » en CSV",
+    "table": "Voir sous forme de tableau",
+    "legend": "Légende",
+    "week": "Semaine",
+    "roles": {
+      "owner": "Porteurs",
+      "investor": "Investisseurs"
+    },
+    "signups": "Inscriptions par semaine",
+    "signupsText": "12 dernières semaines.",
+    "signupsAria": "Inscriptions sur 12 semaines : {{owners}} porteurs et {{investors}} investisseurs.",
+    "funnel": "Entonnoir des projets",
+    "funnelText": "Nombre de projets ayant atteint chaque étape.",
+    "stages": {
+      "submitted": "Envoyés",
+      "approved": "Approuvés",
+      "interest": "Avec une marque d'intérêt",
+      "accepted": "Avec un intérêt accepté",
+      "funded": "Financés"
+    },
+    "interestSectors": "Secteurs qui attirent l'intérêt des investisseurs",
+    "bySector": "Projets par secteur",
+    "byGovernorate": "Projets par gouvernorat",
+    "heard": "Comment ils ont connu Fekrti",
+    "heardText": "{{count}} personnes n’ont pas répondu.",
+    "heardEmpty": "Pas encore de réponses.",
+    "empty": "Pas encore de données.",
+    "revenueNet": "Revenus nets",
+    "revenueSub": "Frais {{fees}} · formules {{plans}} · remboursés {{refunds}}",
+    "reviewTime": "Délai moyen d'examen",
+    "hours": "{{count}} h",
+    "lessThanHour": "Moins d’1 h",
+    "reviewSub": "Sur {{count}} décisions",
+    "submitted": "Projets envoyés",
+    "funded": "Projets financés"
   }
 }

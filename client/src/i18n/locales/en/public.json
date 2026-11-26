@@ -377,6 +377,16 @@
           "id": "inpdp",
           "title": "Complaints to the INPDP",
           "body": "If you believe your rights are not respected, you can contact the Instance Nationale de Protection des Données Personnelles (INPDP), the Tunisian supervisory authority."
+        },
+        {
+          "id": "id-documents",
+          "title": "ID documents",
+          "body": "Your CIN or passport is kept in a private space. Only the Fekrti administrator can open it, in the verification room, and every view is recorded. The files are deleted 30 days after the decision: we keep only the result of the check."
+        },
+        {
+          "id": "your-data",
+          "title": "Download or delete your data",
+          "body": "In Settings, “My data” lets you download everything we keep about you and delete your account. After a deletion, your ID documents are erased right away and your personal details anonymized after 30 days. Payments stay on record, without your name, for accounting."
         }
       ]
     },

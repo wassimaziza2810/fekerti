@@ -39,6 +39,7 @@ const AdminReports = lazy(() => import('./pages/admin/AdminReports'))
 const VerificationRoom = lazy(() => import('./pages/admin/VerificationRoom'))
 const VerificationCase = lazy(() => import('./pages/admin/VerificationCase'))
 const AdminPayments = lazy(() => import('./pages/admin/AdminPayments'))
+const AdminInsights = lazy(() => import('./pages/admin/AdminInsights'))
 const PaymentReturn = lazy(() => import('./pages/payments/PaymentReturn'))
 const CardCheckout = lazy(() => import('./pages/payments/CardCheckout'))
 
@@ -108,6 +109,7 @@ export default function App() {
                     <Route path="/admin/verifications" element={<VerificationRoom />} />
                     <Route path="/admin/verifications/:kind/:id" element={<VerificationCase />} />
                     <Route path="/admin/payments" element={<AdminPayments />} />
+                    <Route path="/admin/insights" element={<AdminInsights />} />
                   </Route>
                 </Route>
               </Route>

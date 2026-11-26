@@ -68,7 +68,8 @@
       "refundDone": "The {{project}} fee refund is done.",
       "planExpired": "Your plan ended: you are back on Basic.",
       "investmentRecorded": "{{actor}} recorded an investment in {{project}}. Confirm it.",
-      "investmentConfirmed": "{{actor}} confirmed your investment in {{project}}."
+      "investmentConfirmed": "{{actor}} confirmed your investment in {{project}}.",
+      "conversationClosed": "The conversation about {{project}} is closed: {{actor}}’s account was deleted."
     }
   },
   "settings": {
@@ -236,5 +237,18 @@
       "verified": "Verified",
       "rejected": "Rejected"
     }
+  },
+  "myData": {
+    "title": "My data",
+    "text": "Download everything Fekrti keeps about you, or delete your account.",
+    "download": "Download my data (JSON)",
+    "downloadNote": "Your ID documents are not included: only the result of their check is.",
+    "deleteTitle": "Delete my account",
+    "deleteText": "Your projects are withdrawn, your conversations closed and your ID documents erased right away. Your personal details are anonymized after 30 days. Payments stay on record, anonymized, for accounting.",
+    "deleteStart": "Delete my account…",
+    "typeEmail": "To confirm, type your email: {{email}}",
+    "deleteConfirm": "Delete for good",
+    "emailMismatch": "The email does not match your account.",
+    "deleted": "Your account is deleted. Goodbye."
   }
 }

@@ -19,6 +19,9 @@ const User = sequelize.define(
     avatarUrl: { type: DataTypes.STRING(500) },
     acceptedRulesAt: { type: DataTypes.DATE },
     planExpiresAt: { type: DataTypes.DATE }, // paid plans: 30 days per verified payment
+    heardFrom: { type: DataTypes.STRING(20) }, // optional sign-up question (insights)
+    deletedAt: { type: DataTypes.DATE }, // soft delete: login refused from then on
+    anonymizeAfter: { type: DataTypes.DATE }, // personal data replaced by the daily job after this date
   },
   { tableName: 'users' },
 )

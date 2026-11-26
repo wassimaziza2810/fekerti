@@ -12,6 +12,8 @@ import * as verification from '../controllers/verificationController.js'
 import { identityUpload } from '../middlewares/upload.js'
 import * as room from '../controllers/roomController.js'
 import * as payments from '../controllers/paymentController.js'
+import * as account from '../controllers/accountController.js'
+import { insights } from '../controllers/insightsController.js'
 
 const router = Router()
 
@@ -34,6 +36,7 @@ router.post(
   password('password'),
   body('fullName').trim().isLength({ min: 2, max: 120 }).withMessage('fullNameLength'),
   body('role').isIn(['owner', 'investor']).withMessage('role'),
+  body('heardFrom').optional({ values: 'falsy' }).isIn(['social', 'friend', 'university', 'event', 'search', 'other']).withMessage('heardFrom'),
   ...profileFields,
   validate,
   asyncH(auth.register),
@@ -115,6 +118,11 @@ router.patch('/admin/payments/:id/refunded', requireAuth, requireRole('admin'), 
 router.get('/investments', requireAuth, requireRole('owner', 'investor'), asyncH(payments.myInvestments))
 router.post('/investments', requireAuth, requireRole('investor'), requireVerified, body('projectId').isString().isLength({ min: 1, max: 24 }), body('amount').isInt({ min: 100, max: 100000000 }).toInt(), body('date').isISO8601().withMessage('date'), validate, asyncH(payments.recordInvestment))
 router.patch('/investments/:id/confirm', requireAuth, requireRole('owner'), requireVerified, param('id').isInt(), validate, asyncH(payments.confirmInvestment))
+
+// ---- my data, account deletion, insights ----
+router.get('/me/export', requireAuth, asyncH(account.exportMine))
+router.delete('/me', requireAuth, body('confirmEmail').isString().isLength({ max: 190 }), validate, asyncH(account.deleteMine))
+router.get('/admin/insights', requireAuth, requireRole('admin'), asyncH(insights))
 
 // ---- admin Verification Room ----
 const adminGuard = [requireAuth, requireRole('admin')]

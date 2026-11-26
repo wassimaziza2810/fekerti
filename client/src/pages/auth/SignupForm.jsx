@@ -32,7 +32,7 @@ export default function SignupForm({ role = 'owner' }) {
   const onSubmit = async ({ terms: _terms, phone, ...values }) => {
     setFormError(null)
     try {
-      const user = await authService.register({ ...values, phone: phone.trim() || undefined, role })
+      const user = await authService.register({ ...values, heardFrom: values.heardFrom || undefined, phone: phone.trim() || undefined, role })
       signIn(user)
       toast(t('auth.form.welcome', { name: user.fullName.split(' ')[0] }), 'success')
       navigate(homeFor(user.role), { replace: true })
@@ -112,6 +112,14 @@ export default function SignupForm({ role = 'owner' }) {
           <label htmlFor="su-preferredLanguage" className="label">{t('auth.form.language')}</label>
           <select id="su-preferredLanguage" className="input" {...register('preferredLanguage')}>
             {LANGS.map((l) => <option key={l} value={l}>{t(`lang.${l}`)}</option>)}
+          </select>
+        </div>
+
+        <div>
+          <label htmlFor="su-heardFrom" className="label">{t('auth.heardFrom.label')} <span className="font-normal text-ink-500">({t('auth.form.optional')})</span></label>
+          <select id="su-heardFrom" className="input" {...register('heardFrom')}>
+            <option value="">{t('auth.heardFrom.none')}</option>
+            {['social', 'friend', 'university', 'event', 'search', 'other'].map((k) => <option key={k} value={k}>{t(`auth.heardFrom.options.${k}`)}</option>)}
           </select>
         </div>
 

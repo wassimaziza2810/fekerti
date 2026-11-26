@@ -6,6 +6,7 @@ import { moveProject } from './services/workflow.js'
 import { notify } from './services/record.js'
 import { storage } from './services/storage.js'
 import { audit } from './services/record.js'
+import { anonymizeDeleted } from './controllers/accountController.js'
 
 /** ID files are deleted after purgeAfter (decision + ID_RETENTION_DAYS); the review result stays. */
 export async function purgeIdentityFiles(now = new Date()) {
@@ -42,7 +43,7 @@ export async function expirePlans(now = new Date()) {
   return users.length
 }
 
-const JOBS = [purgeIdentityFiles, markUnfunded, expirePlans]
+const JOBS = [purgeIdentityFiles, markUnfunded, expirePlans, anonymizeDeleted]
 
 export function startJobs() {
   const run = () => JOBS.forEach((job) => job().catch((err) => console.error(`job ${job.name}:`, err.message)))

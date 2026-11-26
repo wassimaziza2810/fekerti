@@ -68,7 +68,8 @@
       "refundDone": "Le remboursement des frais de {{project}} est effectué.",
       "planExpired": "Votre formule est terminée : vous êtes repassé en Basic.",
       "investmentRecorded": "{{actor}} a enregistré un investissement dans {{project}}. Confirmez-le.",
-      "investmentConfirmed": "{{actor}} a confirmé votre investissement dans {{project}}."
+      "investmentConfirmed": "{{actor}} a confirmé votre investissement dans {{project}}.",
+      "conversationClosed": "La conversation sur {{project}} est fermée : le compte de {{actor}} a été supprimé."
     }
   },
   "settings": {
@@ -236,5 +237,18 @@
       "verified": "Vérifié",
       "rejected": "Refusé"
     }
+  },
+  "myData": {
+    "title": "Mes données",
+    "text": "Téléchargez tout ce que Fekrti garde sur vous, ou supprimez votre compte.",
+    "download": "Télécharger mes données (JSON)",
+    "downloadNote": "Vos pièces d'identité n'y figurent pas : seul le résultat de leur vérification est inclus.",
+    "deleteTitle": "Supprimer mon compte",
+    "deleteText": "Vos projets sont retirés, vos conversations fermées et vos pièces d'identité effacées tout de suite. Vos informations personnelles sont anonymisées après 30 jours. Les paiements restent enregistrés, anonymisés, pour la comptabilité.",
+    "deleteStart": "Supprimer mon compte…",
+    "typeEmail": "Pour confirmer, tapez votre e-mail : {{email}}",
+    "deleteConfirm": "Supprimer définitivement",
+    "emailMismatch": "L'e-mail ne correspond pas à votre compte.",
+    "deleted": "Votre compte est supprimé. Au revoir."
   }
 }

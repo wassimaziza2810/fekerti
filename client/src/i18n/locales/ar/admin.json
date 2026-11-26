@@ -359,5 +359,44 @@
     "note": "ملاحظة (تحويل، تاريخ…)",
     "markRefunded": "علّم كمُسترجَع",
     "refunded": "تمّ تسجيل الاسترجاع."
+  },
+  "insights": {
+    "title": "الإحصائيات",
+    "intro": "أهم اللحظات في المنصّة. كل رسم بياني ينجم يتصدّر CSV.",
+    "csvFor": "صدّر «{{title}}» CSV",
+    "table": "شوفو كجدول",
+    "legend": "المفتاح",
+    "week": "الأسبوع",
+    "roles": {
+      "owner": "صحاب المشاريع",
+      "investor": "المستثمرين"
+    },
+    "signups": "التسجيلات في الأسبوع",
+    "signupsText": "آخر 12 أسبوع.",
+    "signupsAria": "التسجيلات في 12 أسبوع: {{owners}} صاحب مشروع و{{investors}} مستثمر.",
+    "funnel": "مسار المشاريع",
+    "funnelText": "عدد المشاريع اللي وصلت لكل مرحلة.",
+    "stages": {
+      "submitted": "تبعثو",
+      "approved": "تقبلو",
+      "interest": "فيهم اهتمام",
+      "accepted": "فيهم اهتمام مقبول",
+      "funded": "تموّلو"
+    },
+    "interestSectors": "القطاعات اللي تجلب المستثمرين",
+    "bySector": "المشاريع حسب القطاع",
+    "byGovernorate": "المشاريع حسب الولاية",
+    "heard": "كيفاش سمعو بفكرتي",
+    "heardText": "{{count}} ما جاوبوش.",
+    "heardEmpty": "ما ثمّاش أجوبة للوقت هذا.",
+    "empty": "ما ثمّاش معطيات للوقت هذا.",
+    "revenueNet": "المداخيل الصافية",
+    "revenueSub": "معاليم {{fees}} · صيغ {{plans}} · مُسترجَع {{refunds}}",
+    "reviewTime": "معدّل مدّة المراجعة",
+    "hours": "{{count}} س",
+    "lessThanHour": "أقل من ساعة",
+    "reviewSub": "على {{count}} قرار",
+    "submitted": "مشاريع تبعثت",
+    "funded": "مشاريع تموّلت"
   }
 }

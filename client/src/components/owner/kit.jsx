@@ -33,6 +33,7 @@ const STATUS = {
   approved: ['bg-emerald-100 text-emerald-800', CheckCircle2],
   rejected: ['bg-terracotta-100 text-terracotta-800', XCircle],
   unfunded: ['bg-ink-100 text-ink-700', XCircle],
+  withdrawn: ['bg-ink-100 text-ink-700', XCircle],
 }
 
 export function StatusPill({ status, className = '' }) {
