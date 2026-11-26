@@ -12,7 +12,8 @@ const User = sequelize.define(
     phone: { type: DataTypes.STRING(30) },
     governorate: { type: DataTypes.ENUM(...GOVERNORATES) },
     preferredLanguage: { type: DataTypes.ENUM(...LANGUAGES), allowNull: false, defaultValue: 'fr' },
-    isVerified: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false },
+    isVerified: { type: DataTypes.BOOLEAN, allowNull: false, defaultValue: false }, // true only when verificationStatus = verified (set by the admin)
+    verificationStatus: { type: DataTypes.STRING(20), allowNull: false, defaultValue: 'unverified' }, // unverified | pending | changes_requested | verified | rejected
     // Only meaningful for owners; investors and admins keep the default.
     subscriptionPlan: { type: DataTypes.ENUM(...PLANS), allowNull: false, defaultValue: 'basic' },
     avatarUrl: { type: DataTypes.STRING(500) },

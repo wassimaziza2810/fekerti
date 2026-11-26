@@ -30,9 +30,9 @@
       "discount": "−{{value}} % sur les frais de lancement",
       "ranking": "Visible jusqu'au Top {{value}}",
       "newsletter": "Newsletter par e-mail",
-      "verified": "Badge vérifié",
       "noAds": "Sans publicité",
-      "offers": "Offres spéciales"
+      "offers": "Offres spéciales",
+      "priorityReview": "Examen prioritaire de vos dossiers"
     }
   },
   "contact": {
@@ -49,7 +49,13 @@
   "status": {
     "pending": "En attente",
     "active": "Activé",
-    "rejected": "Refusé"
+    "rejected": "Refusé",
+    "draft": "Brouillon",
+    "submitted": "Envoyé",
+    "in_review": "En examen",
+    "changes_requested": "Corrections demandées",
+    "approved": "En ligne",
+    "unfunded": "Non financé"
   },
   "stage": {
     "idea": "Idée",

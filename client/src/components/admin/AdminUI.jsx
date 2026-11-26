@@ -3,18 +3,22 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { governorateById } from '../../services/projectService'
 import { pick } from '../../services/format'
-import { ArrowLeft, CircleCheck, CircleX, Clock, EyeOff, Ban, Flag } from 'lucide-react'
+import { ArrowLeft, CircleCheck, CircleX, Clock, EyeOff, Ban, Flag, PenLine } from 'lucide-react'
 
 export const PROJECT_STATUS = {
-  pending: { icon: Clock, pill: 'bg-gold-100 text-sand-900', fill: 'fill-gold-400', dot: 'bg-gold-400' },
-  active: { icon: CircleCheck, pill: 'bg-emerald-50 text-emerald-800', fill: 'fill-emerald-600', dot: 'bg-emerald-600' },
+  draft: { icon: Clock, pill: 'bg-ink-100 text-ink-700', fill: 'fill-ink-300', dot: 'bg-ink-300' },
+  submitted: { icon: Clock, pill: 'bg-gold-100 text-sand-900', fill: 'fill-gold-400', dot: 'bg-gold-400' },
+  in_review: { icon: Clock, pill: 'bg-gold-100 text-sand-900', fill: 'fill-gold-400', dot: 'bg-gold-400' },
+  changes_requested: { icon: PenLine, pill: 'bg-gold-200 text-sand-900', fill: 'fill-gold-500', dot: 'bg-gold-500' },
+  approved: { icon: CircleCheck, pill: 'bg-emerald-50 text-emerald-800', fill: 'fill-emerald-600', dot: 'bg-emerald-600' },
+  unfunded: { icon: CircleX, pill: 'bg-ink-100 text-ink-700', fill: 'fill-ink-400', dot: 'bg-ink-400' },
   rejected: { icon: CircleX, pill: 'bg-terracotta-50 text-terracotta-800', fill: 'fill-terracotta-500', dot: 'bg-terracotta-500' },
 }
 
 /** Project status pill: icon + label, never color alone. */
 export function StatusPill({ status }) {
   const { t } = useTranslation()
-  const s = PROJECT_STATUS[status] || PROJECT_STATUS.pending
+  const s = PROJECT_STATUS[status] || PROJECT_STATUS.in_review
   const Icon = s.icon
   return (
     <span className={`pill ${s.pill}`}>

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { CircleAlert, CircleCheck, CircleX, ExternalLink, FileText, FolderX, Heart, Star } from 'lucide-react'
-import { projectService, referenceData, sectorById } from '../../services/projectService'
+import { projectService, referenceData, sectorById, statusGroup } from '../../services/projectService'
 import { adminDataService } from '../../services/adminDataService'
 import { formatCompactTND, formatDate, formatTND, pick } from '../../services/format'
 import { useToast } from '../../context/ToastContext'
@@ -30,7 +30,7 @@ export default function AdminProject() {
     setBusy(true)
     try {
       await adminDataService.moderate(id, status, reason)
-      toast(t(status === 'active' ? 'admin.project.approvedToast' : 'admin.project.rejectedToast', { name: p.name }), status === 'active' ? 'success' : 'info')
+      toast(t(status === 'approved' ? 'admin.project.approvedToast' : 'admin.project.rejectedToast', { name: p.name }), status === 'approved' ? 'success' : 'info')
       setRejectOpen(false)
       navigate('/admin/projects')
     } catch (err) {
@@ -137,15 +137,15 @@ export default function AdminProject() {
         <aside className="space-y-5 lg:col-span-4">
           <section className="card p-5 sm:p-6">
             <h2 className="text-lg">{t('admin.project.decision')}</h2>
-            <p className="mt-1 text-sm text-ink-600">{t(`admin.project.decisionText.${p.status}`)}</p>
+            <p className="mt-1 text-sm text-ink-600">{t(`admin.project.decisionText.${statusGroup(p.status)}`)}</p>
             <div className="mt-4 grid gap-2">
-              {p.status !== 'active' && (
-                <button type="button" onClick={() => moderate('active')} disabled={busy} className="btn-invest">
+              {['submitted', 'in_review'].includes(p.status) && (
+                <button type="button" onClick={() => moderate('approved')} disabled={busy} className="btn-invest">
                   <CircleCheck className="h-4 w-4" aria-hidden />
                   {t('admin.project.approve')}
                 </button>
               )}
-              {p.status !== 'rejected' && (
+              {['submitted', 'in_review', 'approved'].includes(p.status) && (
                 <button type="button" onClick={() => (setReasonError(''), setRejectOpen(true))} disabled={busy} className="btn border border-terracotta-200 bg-white text-terracotta-700 hover:bg-terracotta-50">
                   <CircleX className="h-4 w-4" aria-hidden />
                   {t('admin.project.reject')}

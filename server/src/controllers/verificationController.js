@@ -1,11 +1,12 @@
 // Identity documents (private files), companies and RNE rules, public logos.
 import jwt from 'jsonwebtoken'
 import { ApiError } from '../middlewares/index.js'
-import { IdentityDocument, Company, RneConflict, User } from '../models/index.js'
+import { sequelize, IdentityDocument, Company, RneConflict, User, InvestorProfile, AuditLog } from '../models/index.js'
 import { storage, CONTENT_TYPES } from '../services/storage.js'
 import { sniff, stripMetadata } from '../services/files.js'
 import { isValidRne, matriculeMatches, normalizeRne } from '../services/rneService.js'
 import { audit } from '../services/record.js'
+import { moveUser, latestDecision } from '../services/workflow.js'
 
 const SLOTS = { cin: ['cinFront', 'cinBack'], passport: ['passport'] }
 const today = () => new Date().toISOString().slice(0, 10)
@@ -47,10 +48,15 @@ export async function uploadIdentity(req, res) {
     else if (!ext || ext === 'webp') fields[slot] = 'fileType' // JPEG, PNG or PDF only, checked by content
     else files[slot] = { buffer: stripMetadata(f.buffer, ext), ext }
   }
+  // A company investor needs the company (RNE) on file before the ID goes to review.
+  if (req.user.role === 'investor') {
+    const profile = await InvestorProfile.findByPk(req.user.id)
+    if (profile?.kind === 'company' && !profile.companyId) fields.company = 'required'
+  }
   if (Object.keys(fields).length) throw new ApiError(422, 'VALIDATION_ERROR', fields)
 
   const previous = await latestIdentity(req.user.id)
-  if (previous?.status === 'verified') throw new ApiError(409, 'ALREADY_VERIFIED')
+  if (previous?.status === 'verified' || req.user.verificationStatus === 'verified') throw new ApiError(409, 'ALREADY_VERIFIED')
 
   const keys = {}
   for (const [slot, f] of Object.entries(files)) keys[slot] = await storage.put('private', f.buffer, f.ext)
@@ -62,7 +68,45 @@ export async function uploadIdentity(req, res) {
     doc = await previous.update(values)
   } else doc = await IdentityDocument.create({ ...values, userId: req.user.id })
   await audit(req.user.id, 'identity.submitted', 'identity_document', doc.id, { type })
-  res.status(201).json({ identity: publicIdentity(doc) })
+  await moveUser(req.user, 'pending', { actor: req.user })
+  res.status(201).json({ identity: publicIdentity(doc), user: req.user })
+}
+
+// Timeline steps the owner/investor may see (no admin names, no files).
+const TIMELINE_ACTIONS = ['identity.submitted', 'verification.pending', 'verification.changes_requested', 'verification.verified', 'verification.rejected']
+
+/** GET /me/verification: status, ID review, company, latest decision (with flagged fields) and the timeline. */
+export async function myVerification(req, res) {
+  const user = req.user
+  const [identity, decision, profile, companies, events] = await Promise.all([
+    latestIdentity(user.id),
+    latestDecision(user.role, user.id),
+    user.role === 'investor' ? InvestorProfile.findByPk(user.id) : null,
+    Company.findAll({ where: { ownerUserId: user.id }, attributes: ['id', 'legalName', 'legalForm', 'rne', 'matriculeFiscal', 'address', 'governorate', 'creationDate', 'managerName', 'activity', 'rneStatus'], raw: true }),
+    AuditLog.findAll({ where: { subjectType: ['user', 'identity_document'], action: TIMELINE_ACTIONS }, order: [['id', 'ASC']], raw: true }),
+  ])
+  const mine = events.filter((e) => (e.subjectType === 'user' ? e.subjectId === String(user.id) : identity && e.subjectId === String(identity.id)))
+  res.json({
+    status: user.verificationStatus,
+    identity: publicIdentity(identity),
+    decision,
+    investor: profile && { kind: profile.kind, companyId: profile.companyId, ticketMin: profile.ticketMin, ticketMax: profile.ticketMax },
+    companies,
+    timeline: [{ action: 'account.created', at: user.createdAt }, ...mine.map((e) => ({ action: e.action, at: e.at }))],
+  })
+}
+
+/** Investor: individual or company (company details + RNE, same rules as owners). */
+export async function updateInvestorProfile(req, res) {
+  const { kind, company } = req.body
+  if (req.user.verificationStatus === 'verified' || req.user.verificationStatus === 'pending') throw new ApiError(409, 'INVALID_TRANSITION')
+  await sequelize.transaction(async (transaction) => {
+    const [profile] = await InvestorProfile.findOrCreate({ where: { userId: req.user.id }, defaults: { joinedAt: new Date() }, transaction })
+    let companyId = null
+    if (kind === 'company') companyId = (await companyFor(req.user, company, transaction)).id
+    await profile.update({ kind, companyId }, { transaction })
+  })
+  res.json({ ok: true })
 }
 
 /**

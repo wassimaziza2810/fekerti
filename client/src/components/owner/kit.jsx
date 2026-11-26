@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Clock3, CheckCircle2, XCircle } from 'lucide-react'
+import { Clock3, CheckCircle2, XCircle, PenLine } from 'lucide-react'
 import { sectorById, governorateById } from '../../services/projectService'
 import { pick } from '../../services/format'
 
@@ -26,14 +26,18 @@ export function Khatam({ className = '' }) {
 }
 
 const STATUS = {
-  pending: ['bg-gold-100 text-sand-900', Clock3],
-  active: ['bg-emerald-100 text-emerald-800', CheckCircle2],
+  draft: ['bg-ink-100 text-ink-700', Clock3],
+  submitted: ['bg-gold-100 text-sand-900', Clock3],
+  in_review: ['bg-gold-100 text-sand-900', Clock3],
+  changes_requested: ['bg-gold-200 text-sand-900', PenLine],
+  approved: ['bg-emerald-100 text-emerald-800', CheckCircle2],
   rejected: ['bg-terracotta-100 text-terracotta-800', XCircle],
+  unfunded: ['bg-ink-100 text-ink-700', XCircle],
 }
 
 export function StatusPill({ status, className = '' }) {
   const { t } = useTranslation()
-  const [tone, Icon] = STATUS[status] || STATUS.pending
+  const [tone, Icon] = STATUS[status] || STATUS.in_review
   return (
     <span className={`pill ${tone} ${className}`}>
       <Icon className="h-3.5 w-3.5" aria-hidden />

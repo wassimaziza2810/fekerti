@@ -266,7 +266,7 @@ export default function InvestorProject() {
   const { t } = useTranslation()
   const { id } = useParams()
   const { data, loading } = useAsync(() => projectService.getById(id), [id])
-  const found = data && data.status === 'active' ? data : null
+  const found = data && data.status === 'approved' ? data : null
   useTitle(found ? found.name : t('pages.investorProject.title'))
 
   if (loading)

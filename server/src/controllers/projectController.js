@@ -5,6 +5,8 @@ import { notify, audit, track } from '../services/record.js'
 import { storage } from '../services/storage.js'
 import { imageFromDataUrl } from '../services/files.js'
 import { companyFor } from './verificationController.js'
+import { sequelize, Company, Verification } from '../models/index.js'
+import { moveProject, PROJECT_FIELDS } from '../services/workflow.js'
 
 /** Logo data URL from the Launch pad -> public file key (null when absent). */
 async function saveLogo(dataUrl) {
@@ -55,21 +57,37 @@ export async function launch(req, res) {
     tagline: text(d.tagline || d.pitch.slice(0, 60)),
     pitch: text(d.pitch), problem: text(d.problem), solution: text(d.solution), useOfFunds: text(d.useOfFunds),
     sector: d.sector, governorate: d.governorate, stage: d.stage, amountNeeded: Number(d.amountNeeded), rne: company.rne, companyId: company.id,
-    status: 'pending',
+    status: 'draft',
     team: [{ name: me.fullName, role: text('Fondateur·rice') }, ...(d.team || []).filter((m) => m?.name).map((m) => ({ name: String(m.name).slice(0, 120), role: text(String(m.role || '').slice(0, 80)) }))],
     logo: { shape: 'spark', tone: 'terracotta' },
     logoKey,
     documents: [{ name: 'Business plan.pdf', size: '—' }],
   })
-  await audit(me.id, 'project.submitted', 'project', project.id)
+  // ponytail: submitted right away; Phase 6 keeps it a draft until the project fee is paid.
+  await moveProject(project, 'submitted', { actor: me })
   track('project_submitted', me.id, { sector: project.sector, governorate: project.governorate })
   const [view] = await loadProjects(me, { id: project.id })
   res.status(201).json({ project: view })
 }
 
-/** Rejected -> edit & resubmit: back to pending with the edited fields. */
+const COMPANY_KEYS = ['legalName', 'legalForm', 'matriculeFiscal', 'address', 'creationDate', 'managerName', 'activity']
+
+/**
+ * Owner sends the project back to review. changes_requested: only the fields the admin flagged may change.
+ * rejected: a new submission, every field may change.
+ */
 export async function resubmit(req, res) {
   const p = await ownedProject(req)
+  if (!['changes_requested', 'rejected'].includes(p.status)) throw new ApiError(409, 'INVALID_TRANSITION')
+  let allowed = PROJECT_FIELDS
+  if (p.status === 'changes_requested') {
+    const v = await Verification.findOne({ where: { subjectType: 'project', subjectId: p.id }, order: [['id', 'DESC']] })
+    allowed = v?.requestedChanges || []
+  }
+  const sent = Object.keys(req.body).filter((k) => req.body[k] !== undefined && k !== 'company')
+  const sentCompany = Object.keys(req.body.company || {})
+  const outside = [...sent.map((k) => (k === 'logoDataUrl' ? 'logo' : k)), ...sentCompany].filter((k) => !allowed.includes(k))
+  if (outside.length) throw new ApiError(422, 'VALIDATION_ERROR', Object.fromEntries(outside.map((k) => [k, 'notRequested'])))
   const patch = {}
   for (const [k, v] of Object.entries(req.body)) {
     if (TEXT_FIELDS.includes(k)) patch[k] = text(v)
@@ -81,12 +99,19 @@ export async function resubmit(req, res) {
     patch.logoKey = await saveLogo(req.body.logoDataUrl)
     if (old) await storage.remove('public', old)
   }
-  if (req.body.rne || req.body.company) {
-    const company = await companyFor(req.user, { ...req.body.company, rne: req.body.rne ?? req.body.company?.rne })
+  if (req.body.rne) {
+    const current = p.companyId ? await Company.findByPk(p.companyId, { raw: true }) : {}
+    const company = await companyFor(req.user, { ...current, ...req.body.company, rne: req.body.rne })
     Object.assign(patch, { rne: company.rne, companyId: company.id })
+  } else if (sentCompany.length && p.companyId) {
+    const company = await Company.findByPk(p.companyId)
+    const merged = { ...company.get(), ...Object.fromEntries(COMPANY_KEYS.filter((k) => k in req.body.company).map((k) => [k, req.body.company[k]])) }
+    await companyFor(req.user, merged) // same validation as at launch; updates the details while the RNE is unchecked
   }
-  await p.update({ ...patch, status: 'pending', rejectionReason: null })
-  await audit(req.user.id, 'project.resubmitted', 'project', p.id)
+  await sequelize.transaction(async (transaction) => {
+    await p.update(patch, { transaction })
+    await moveProject(p, 'submitted', { actor: req.user, transaction })
+  })
   res.json({ ok: true })
 }
 
@@ -163,16 +188,12 @@ export async function top5(req, res) {
   res.json({ items: rows.filter((r) => map[r.projectId]).map((r) => ({ project: map[r.projectId], stars: r.stars })) })
 }
 
-/** Admin moderation: active | rejected (reason required). */
+/** Admin decision on a project: in_review | approved | changes_requested (flagged fields) | rejected (reason required). */
 export async function moderate(req, res) {
   const { status, reason = '' } = req.body
-  if (status === 'rejected' && !reason.trim()) throw new ApiError(422, 'REASON_REQUIRED')
   const p = await Project.findByPk(req.params.id)
   if (!p) throw new ApiError(404, 'NOT_FOUND')
-  await p.update({ status, rejectionReason: status === 'rejected' ? text(reason.trim()) : null, ...(status === 'active' && !p.publishedAt && { publishedAt: new Date() }) })
-  await audit(req.user.id, `project.${status === 'active' ? 'approved' : 'rejected'}`, 'project', p.id, status === 'rejected' ? { reason: reason.trim() } : null)
-  await notify(p.ownerId, status === 'active' ? 'projectApproved' : 'projectRejected', { projectId: p.id })
-  if (status === 'active') track('project_approved', p.ownerId, { sector: p.sector })
+  await sequelize.transaction((transaction) => moveProject(p, status, { actor: req.user, note: reason, requestedChanges: req.body.requestedChanges || null, transaction }))
   const [view] = await loadProjects(req.user, { id: p.id })
   res.json({ project: view })
 }

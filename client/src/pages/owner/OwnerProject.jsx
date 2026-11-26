@@ -105,7 +105,18 @@ export default function OwnerProject() {
             </button>
           </section>
         )}
-        {p.status === 'pending' && (
+        {p.status === 'changes_requested' && (
+          <section className="rounded-3xl border border-gold-300 bg-gold-50 p-5 sm:p-6 lg:col-span-3">
+            <h2 className="text-lg text-sand-900">{t('owner.project.changesTitle')}</h2>
+            {p.review?.note && <p className="mt-1 text-sand-900">{t('shared.verify.decisionNote', { note: p.review.note })}</p>}
+            <p className="mt-1 text-sm text-sand-900">{t('shared.verify.toFix')}: {(p.review?.requestedChanges || []).map((f) => t(`shared.verify.fields.${f}`)).join(', ')}</p>
+            <button type="button" onClick={() => setEditing(true)} className="btn-owner mt-4">
+              <RotateCcw className="h-4 w-4" aria-hidden />
+              {t('owner.board.fix')}
+            </button>
+          </section>
+        )}
+        {['draft', 'submitted', 'in_review'].includes(p.status) && (
           <p className="flex items-start gap-2 rounded-3xl bg-gold-100 p-4 text-sand-900 lg:col-span-3">
             <Clock3 className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
             {t('owner.project.pendingNote')}

@@ -1,91 +1,112 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { motion } from 'framer-motion'
-import { BadgeCheck, Check, Clock, CreditCard, FileImage, Lock, ShieldQuestion, Trash2, Upload, Users } from 'lucide-react'
+import { BadgeCheck, Building2, Clock, IdCard, BookUser, Lock, Send, UserRound, Users } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
 import { PageHead, useTitle } from '../../components/shared/SharedUI'
+import { useAsync, Skeleton } from '../../components/ui'
+import FileDrop from '../../components/FileDrop'
+import VerificationTimeline from '../../components/VerificationTimeline'
+import { verificationService } from '../../services/verificationService'
 
-// ponytail: the "pending" flag lives in this browser only; a real verification request goes to the API later.
-const requestKey = (userId) => `fekrti:${userId}:verificationRequested`
-const verificationRequest = {
-  get: (userId) => {
-    try {
-      return localStorage.getItem(requestKey(userId))
-    } catch {
-      return null
-    }
-  },
-  set: (userId) => localStorage.setItem(requestKey(userId), new Date().toISOString()),
+const LEGAL_FORMS = ['sarl', 'suarl', 'sa', 'snc', 'sole', 'other']
+const isValidRne = (v) => /^\d{7}[A-HJ-NP-TV-Z]$/.test(v)
+const today = () => new Date().toISOString().slice(0, 10)
+const adult = (iso) => {
+  const limit = new Date()
+  limit.setFullYear(limit.getFullYear() - 18)
+  return new Date(iso) <= limit
 }
 
-const STEPS = ['none', 'pending', 'verified']
-const MAX_MB = 5
-
+/**
+ * Identity verification for owners and investors (brief v3 §3): the admin checks the ID (and, for a company
+ * investor, the company + RNE). Files go to private storage; this page only ever shows the review status.
+ */
 export default function Verification() {
   const { t } = useTranslation()
-  const { user } = useAuth()
+  const { user, updateUser } = useAuth()
   const toast = useToast()
   useTitle(t('pages.verification.title'))
-  const [requested, setRequested] = useState(() => verificationRequest.get(user.id))
-  const status = user.isVerified ? 'verified' : requested ? 'pending' : 'none'
-  const current = STEPS.indexOf(status)
+  const { data, loading, reload } = useAsync(() => verificationService.myVerification(), [user.id])
+  const status = data?.status || user.verificationStatus || 'unverified'
+  const canSend = ['unverified', 'changes_requested', 'rejected'].includes(status)
+  const flagged = new Set(status === 'changes_requested' ? data?.decision?.requestedChanges || [] : [])
 
-  const [docType, setDocType] = useState('cin')
-  const [files, setFiles] = useState({})
-  const [error, setError] = useState('')
-  const slots = docType === 'cin' ? ['front', 'back'] : ['passport']
-  const ready = slots.every((s) => files[s])
+  const [form, setForm] = useState({ type: 'cin', cinFront: null, cinBack: null, passport: null, documentNumber: '', fullNameOnId: user.fullName, birthDate: '', expiryDate: '' })
+  const [kind, setKind] = useState(null) // investor: individual | company (null = keep what is on file)
+  const [company, setCompany] = useState({ rne: '', legalName: '', legalForm: '', matriculeFiscal: '', address: '' })
+  const [errors, setErrors] = useState({})
+  const [fileErrors, setFileErrors] = useState({})
+  const [busy, setBusy] = useState(false)
+  const investorKind = kind || data?.investor?.kind || 'individual'
+  const set = (k, v) => setForm((f) => ({ ...f, [k]: v }))
+  const setC = (k, v) => setCompany((c) => ({ ...c, [k]: v }))
 
-  function onFile(slot, file) {
-    if (!file) return
-    if (!file.type.startsWith('image/')) return setError(t('shared.verification.upload.typeError'))
-    if (file.size > MAX_MB * 1024 * 1024) return setError(t('shared.verification.upload.sizeError', { max: MAX_MB }))
-    setError('')
-    const reader = new FileReader()
-    reader.onload = () => setFiles((f) => ({ ...f, [slot]: { name: file.name, url: reader.result } }))
-    reader.readAsDataURL(file)
+  function validate() {
+    const e = {}
+    const slots = form.type === 'cin' ? ['cinFront', 'cinBack'] : ['passport']
+    slots.forEach((s) => !form[s] && (e[s] = t('owner.errors.required')))
+    if (form.type === 'cin' && !/^\d{8}$/.test(form.documentNumber)) e.documentNumber = t('owner.errors.cin')
+    if (form.type === 'passport' && !/^[A-Z0-9]{6,9}$/i.test(form.documentNumber)) e.documentNumber = t('owner.errors.passportNumber')
+    if (form.fullNameOnId.trim().length < 2) e.fullNameOnId = t('owner.errors.required')
+    if (!form.birthDate) e.birthDate = t('owner.errors.required')
+    else if (!adult(form.birthDate)) e.birthDate = t('owner.errors.adult')
+    if (form.type === 'passport' && (!form.expiryDate || form.expiryDate <= today())) e.expiryDate = t(form.expiryDate ? 'owner.errors.expired' : 'owner.errors.required')
+    if (user.role === 'investor' && investorKind === 'company' && !data?.investor?.companyId) {
+      if (!isValidRne(company.rne)) e.rne = t('owner.errors.rne')
+      if (company.legalName.trim().length < 2) e.legalName = t('owner.errors.required')
+      if (!company.legalForm) e.legalForm = t('owner.errors.choose')
+      if (company.matriculeFiscal && company.matriculeFiscal.replace(/[^0-9A-Z]/gi, '').toUpperCase().slice(0, 8) !== company.rne) e.matriculeFiscal = t('owner.errors.matricule')
+    }
+    return e
   }
 
-  function submit(e) {
-    e.preventDefault()
-    if (!ready) return setError(t('shared.verification.upload.missing'))
-    verificationRequest.set(user.id)
-    setRequested(new Date().toISOString())
-    setFiles({})
-    toast(t('shared.verification.submitted'), 'success')
+  async function submit(ev) {
+    ev.preventDefault()
+    const e = validate()
+    setErrors(e)
+    if (Object.keys(e).length) return
+    setBusy(true)
+    try {
+      if (user.role === 'investor' && (kind || (investorKind === 'company' && !data?.investor?.companyId))) {
+        await verificationService.updateInvestorProfile(investorKind, investorKind === 'company' ? company : undefined)
+      }
+      const files = form.type === 'cin' ? { cinFront: form.cinFront, cinBack: form.cinBack } : { passport: form.passport }
+      const sent = await verificationService.uploadIdentity({ ...form, expiryDate: form.type === 'passport' ? form.expiryDate : '', files })
+      updateUser(sent.user)
+      toast(t('shared.verify.sent'), 'success')
+      reload()
+    } catch (err) {
+      if (err.code === 'RNE_TAKEN') setErrors({ rne: t('errors.RNE_TAKEN') })
+      else if (err.code === 'VALIDATION_ERROR' && err.fields) setErrors(Object.fromEntries(Object.entries(err.fields).map(([k, v]) => [k, t(`owner.errors.${v}`, { defaultValue: t('errors.VALIDATION_ERROR') })])))
+      toast(t(`errors.${err.code || 'SERVER_ERROR'}`), 'error')
+    } finally {
+      setBusy(false)
+    }
   }
+
+  const ring = (k) => (flagged.has(k) ? 'rounded-2xl ring-2 ring-gold-400 ring-offset-4 ring-offset-white' : '')
+  const err = (k) => errors[k] && <p id={`vf-${k}-err`} className="field-error">{errors[k]}</p>
+  const input = (k, label, props = {}, value = form[k], onChange = (v) => set(k, v)) => (
+    <div className={ring(k)}>
+      <label htmlFor={`vf-${k}`} className="label">
+        {label}
+        {flagged.has(k) && <span className="ms-2 pill bg-gold-100 text-sand-900">{t('shared.verify.toFix')}</span>}
+      </label>
+      <input id={`vf-${k}`} value={value} onChange={(e) => onChange(e.target.value)} aria-invalid={!!errors[k]} aria-describedby={errors[k] ? `vf-${k}-err` : undefined} className={`input ${errors[k] ? 'input-error' : ''}`} {...props} />
+      {err(k)}
+    </div>
+  )
 
   return (
     <div className="container-page max-w-3xl py-8 md:py-12">
       <PageHead title={t('pages.verification.title')} text={t('shared.verification.intro')} />
 
-      {/* Status stepper */}
-      <ol className="card mt-8 grid gap-4 p-5 sm:grid-cols-3 sm:gap-2 sm:p-6" aria-label={t('shared.verification.stepperLabel')}>
-        {STEPS.map((s, i) => {
-          const done = i < current
-          const here = i === current
-          const Icon = s === 'none' ? ShieldQuestion : s === 'pending' ? Clock : BadgeCheck
-          return (
-            <li key={s} aria-current={here ? 'step' : undefined} className="relative flex items-center gap-3 sm:flex-col sm:items-start">
-              <motion.span
-                initial={here ? { scale: 0.8 } : false}
-                animate={{ scale: 1 }}
-                transition={{ duration: 0.25 }}
-                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${here ? (s === 'verified' ? 'bg-emerald-600 text-white' : 'bg-navy-900 text-white') : done ? 'bg-emerald-100 text-emerald-800' : 'bg-ink-100 text-ink-500'}`}
-              >
-                {done ? <Check className="h-5 w-5" aria-hidden /> : <Icon className="h-5 w-5" aria-hidden />}
-              </motion.span>
-              {i < STEPS.length - 1 && <span aria-hidden="true" className={`absolute start-[3.25rem] top-[1.375rem] hidden h-0.5 w-[calc(100%-3.75rem)] sm:block ${done ? 'bg-emerald-500' : 'bg-ink-100'}`} />}
-              <span>
-                <span className={`block font-semibold ${here ? 'text-navy-900' : 'text-ink-700'}`}>{t(`shared.verification.status.${s}`)}</span>
-                <span className="block text-sm text-ink-600">{t(`shared.verification.stepText.${s}`)}</span>
-              </span>
-            </li>
-          )
-        })}
-      </ol>
+      <section className="card mt-8 p-5 sm:p-6" aria-labelledby="vf-status">
+        <h2 id="vf-status" className="mb-4 text-lg">{t('shared.verify.timelineTitle')}</h2>
+        {loading && !data ? <Skeleton className="h-20 w-full" /> : <VerificationTimeline data={data} showCta={false} />}
+      </section>
 
       <div className="mt-5 flex items-start gap-3 rounded-2xl bg-navy-50 p-4 text-sm text-navy-900">
         <Users className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
@@ -110,57 +131,75 @@ export default function Verification() {
         </div>
       )}
 
-      {status === 'none' && (
-        <form onSubmit={submit} noValidate className="card mt-5 p-5 sm:p-6">
-          <h2 className="text-lg">{t('shared.verification.upload.title')}</h2>
-          <fieldset className="mt-4">
-            <legend className="label">{t('shared.verification.upload.docType')}</legend>
+      {canSend && !loading && (
+        <form onSubmit={submit} noValidate className="card mt-5 grid gap-6 p-5 sm:p-6">
+          {user.role === 'investor' && (
+            <fieldset className={ring('company')}>
+              <legend className="label">{t('shared.verify.kindTitle')}</legend>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {[['individual', UserRound], ['company', Building2]].map(([k, Icon]) => (
+                  <label key={k} className={`flex min-h-[56px] cursor-pointer items-center gap-3 rounded-xl border-2 px-4 ${investorKind === k ? 'border-navy-900 bg-navy-50' : 'border-ink-100 hover:border-navy-300'}`}>
+                    <input type="radio" name="kind" value={k} checked={investorKind === k} onChange={() => setKind(k)} className="h-4 w-4 accent-navy-900" />
+                    <Icon className="h-5 w-5 text-navy-800" aria-hidden />
+                    <span className="font-medium">{t(`shared.verify.kind.${k}`)}</span>
+                  </label>
+                ))}
+              </div>
+              {investorKind === 'company' && data?.investor?.companyId && <p className="mt-2 text-sm text-emerald-800">{t('shared.verify.companyOnFile')}</p>}
+              {investorKind === 'company' && !data?.investor?.companyId && (
+                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                  {input('rne', t('owner.launch.company.rne'), { dir: 'ltr', maxLength: 8, autoComplete: 'off' }, company.rne, (v) => setC('rne', v.toUpperCase().replace(/[^0-9A-Z]/g, '').slice(0, 8)))}
+                  {input('legalName', t('owner.launch.company.legalName'), { autoComplete: 'organization' }, company.legalName, (v) => setC('legalName', v))}
+                  <div>
+                    <label htmlFor="vf-legalForm" className="label">{t('owner.launch.company.legalForm')}</label>
+                    <select id="vf-legalForm" value={company.legalForm} onChange={(e) => setC('legalForm', e.target.value)} className={`input ${errors.legalForm ? 'input-error' : ''}`}>
+                      <option value="">{t('owner.launch.project.choose')}</option>
+                      {LEGAL_FORMS.map((f) => <option key={f} value={f}>{t(`owner.launch.company.forms.${f}`)}</option>)}
+                    </select>
+                    {err('legalForm')}
+                  </div>
+                  {input('matriculeFiscal', t('owner.launch.company.matricule'), { dir: 'ltr', maxLength: 20 }, company.matriculeFiscal, (v) => setC('matriculeFiscal', v))}
+                  <div className="sm:col-span-2">{input('address', t('owner.launch.company.address'), { maxLength: 255 }, company.address, (v) => setC('address', v))}</div>
+                </div>
+              )}
+            </fieldset>
+          )}
+
+          <fieldset className={ring('type')}>
+            <legend className="label">{t('owner.launch.identity.type')}</legend>
             <div className="grid gap-2 sm:grid-cols-2">
-              {['cin', 'passport'].map((d) => (
-                <label key={d} className={`flex min-h-[56px] cursor-pointer items-center gap-3 rounded-xl border-2 px-4 ${docType === d ? 'border-navy-900 bg-navy-50' : 'border-ink-100 hover:border-navy-300'}`}>
-                  <input type="radio" name="docType" value={d} checked={docType === d} onChange={() => (setDocType(d), setFiles({}), setError(''))} className="h-4 w-4 accent-navy-900" />
-                  <CreditCard className="h-5 w-5 text-navy-800" aria-hidden />
-                  <span className="font-medium">{t(`shared.verification.upload.${d}`)}</span>
+              {[['cin', IdCard], ['passport', BookUser]].map(([k, Icon]) => (
+                <label key={k} className={`flex min-h-[56px] cursor-pointer items-center gap-3 rounded-xl border-2 px-4 ${form.type === k ? 'border-navy-900 bg-navy-50' : 'border-ink-100 hover:border-navy-300'}`}>
+                  <input type="radio" name="type" value={k} checked={form.type === k} onChange={() => set('type', k)} className="h-4 w-4 accent-navy-900" />
+                  <Icon className="h-5 w-5 text-navy-800" aria-hidden />
+                  <span className="font-medium">{t(`owner.launch.identity.${k}`)}</span>
                 </label>
               ))}
             </div>
           </fieldset>
 
-          <div className={`mt-5 grid gap-3 ${slots.length > 1 ? 'sm:grid-cols-2' : ''}`}>
-            {slots.map((slot) => (
-              <div key={slot}>
-                <p className="label">{t(`shared.verification.upload.${slot}`)}</p>
-                {files[slot] ? (
-                  <div className="relative overflow-hidden rounded-2xl border border-ink-100 bg-ink-50">
-                    <img src={files[slot].url} alt={t('shared.verification.upload.previewAlt', { side: t(`shared.verification.upload.${slot}`) })} className="aspect-[3/2] w-full object-cover" />
-                    <div className="flex items-center justify-between gap-2 bg-white px-3 py-2">
-                      <span className="flex min-w-0 items-center gap-2 text-sm text-ink-700">
-                        <FileImage className="h-4 w-4 shrink-0" aria-hidden />
-                        <span className="truncate">{files[slot].name}</span>
-                      </span>
-                      <button type="button" onClick={() => setFiles((f) => ({ ...f, [slot]: null }))} className="icon-btn text-terracotta-700 hover:bg-terracotta-50" aria-label={t('shared.verification.upload.remove')}>
-                        <Trash2 className="h-4 w-4" aria-hidden />
-                      </button>
-                    </div>
-                  </div>
-                ) : (
-                  <label className="flex aspect-[3/2] cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-ink-200 bg-white p-4 text-center text-sm text-ink-600 transition-colors hover:border-navy-300 focus-within:ring-2 focus-within:ring-navy-700">
-                    <Upload className="h-6 w-6 text-navy-700" aria-hidden />
-                    <span className="font-medium text-navy-900">{t('shared.verification.upload.choose')}</span>
-                    <span>{t('shared.verification.upload.formats', { max: MAX_MB })}</span>
-                    <input type="file" accept="image/*" className="sr-only" onChange={(e) => onFile(slot, e.target.files?.[0])} />
-                  </label>
-                )}
-              </div>
-            ))}
+          <div className={`grid gap-4 ${form.type === 'cin' ? 'sm:grid-cols-2' : 'sm:max-w-sm'}`}>
+            {(form.type === 'cin' ? ['cinFront', 'cinBack'] : ['passport']).map((k) => {
+              const label = t(`owner.launch.identity.${k === 'cinFront' ? 'front' : k === 'cinBack' ? 'back' : 'passportPage'}`)
+              return <FileDrop key={k} id={`vf-${k}`} label={label} alt={label} value={form[k]} onChange={(v) => set(k, v)} error={errors[k] || fileErrors[k]} flagged={flagged.has(k)} onError={(m) => setFileErrors((f) => ({ ...f, [k]: m }))} />
+            })}
           </div>
-          {error && <p role="alert" className="field-error">{error}</p>}
 
-          <p className="mt-5 flex items-start gap-2 rounded-xl bg-sand-100 px-4 py-3 text-sm text-sand-900">
+          <div className="grid gap-4 sm:grid-cols-2">
+            {input('documentNumber', t('owner.launch.identity.number'), { dir: 'ltr', autoComplete: 'off', maxLength: form.type === 'cin' ? 8 : 9, inputMode: form.type === 'cin' ? 'numeric' : 'text' }, form.documentNumber, (v) => set('documentNumber', v.toUpperCase().replace(form.type === 'cin' ? /\D/g : /[^0-9A-Z]/g, '')))}
+            {input('fullNameOnId', t('owner.launch.identity.nameOnId'), { autoComplete: 'name' })}
+            {input('birthDate', t('owner.launch.identity.birthDate'), { type: 'date', max: today() })}
+            {form.type === 'passport' && input('expiryDate', t('owner.launch.identity.expiryDate'), { type: 'date', min: today() })}
+          </div>
+
+          <p className="flex items-start gap-2 rounded-xl bg-sand-100 px-4 py-3 text-sm text-sand-900">
             <Lock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-            {t('shared.verification.upload.localOnly')}
+            {t('owner.launch.identity.privacy')}
           </p>
-          <button type="submit" className="btn-primary mt-5">{t('shared.verification.upload.submit')}</button>
+          <button type="submit" disabled={busy} className="btn-primary justify-self-start">
+            <Send className="h-4 w-4 flip-x" aria-hidden />
+            {busy ? t('shared.verify.sending') : t('shared.verify.submit')}
+          </button>
         </form>
       )}
     </div>

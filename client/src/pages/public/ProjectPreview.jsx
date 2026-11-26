@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, FileText, Lock } from 'lucide-react'
-import { useAsync, Skeleton } from '../../components/ui'
+import { useAsync, Skeleton, VerifiedBadge } from '../../components/ui'
 import ProjectLogo, { ProjectCover } from '../../components/ProjectLogo'
 import Avatar from '../../components/Avatar'
 import StatusPage from './StatusPage'
@@ -59,7 +59,7 @@ export default function ProjectPreview() {
   const { id } = useParams()
   const { t } = useTranslation()
   const { data: p, loading } = useAsync(() => projectService.getById(id), [id])
-  usePageTitle(p?.status === 'active' ? p.name : t('pages.projectPreview.title'))
+  usePageTitle(p?.status === 'approved' ? p.name : t('pages.projectPreview.title'))
 
   if (loading)
     return (
@@ -69,7 +69,7 @@ export default function ProjectPreview() {
         <Skeleton className="mt-3 h-4 w-2/3" />
       </div>
     )
-  if (!p || p.status !== 'active') return <StatusPage code={404} />
+  if (!p || p.status !== 'approved') return <StatusPage code={404} />
 
   const sector = sectorById(p.sector)
   const facts = [
@@ -87,7 +87,7 @@ export default function ProjectPreview() {
           <ProjectLogo project={p} size="xl" className="ring-4 ring-white" />
           <div className="pb-1">
             <h1 className="text-3xl md:text-4xl">{p.name}</h1>
-            <p className="mt-1 text-ink-600">{t('public.preview.owner', { name: p.ownerName })}</p>
+            <p className="mt-1 flex items-center gap-1.5 text-ink-600">{t('public.preview.owner', { name: p.ownerName })}{p.ownerVerified && <VerifiedBadge className="h-4 w-4 shrink-0" />}</p>
           </div>
         </div>
       </div>

@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { useAuth } from '../../context/AuthContext'
 import { motion } from 'framer-motion'
-import { Search, X, Radar, Heart, Star, SearchX, ChevronRight, ChevronDown, ChevronsUp } from 'lucide-react'
+import { Search, X, Radar, Heart, Star, SearchX, ChevronRight, ChevronDown, ChevronsUp, ShieldAlert } from 'lucide-react'
 import { useAsync, CardSkeletons, EmptyState, StarRating, Skeleton } from '../../components/ui'
 import ProjectLogo from '../../components/ProjectLogo'
 import { ContactDock } from '../../components/Contact'
@@ -239,6 +240,7 @@ function Favorites({ version }) {
 }
 
 export default function InvestorHome() {
+  const { user } = useAuth()
   const { t } = useTranslation()
   useTitle(t('pages.investorHome.title'))
   const location = useLocation()
@@ -274,6 +276,12 @@ export default function InvestorHome() {
       <Hero q={q} onQuery={(v) => update({ q: v }, true)} inputRef={inputRef} />
 
       <div className="container-page space-y-14 py-10 md:space-y-20 md:py-14">
+        {user && !user.isVerified && (
+          <div className="flex flex-col items-start gap-3 rounded-2xl bg-gold-50 p-4 text-sand-900 ring-1 ring-gold-200 sm:flex-row sm:items-center sm:justify-between" role="status">
+            <p className="flex items-start gap-2 text-sm"><ShieldAlert className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />{t(user.verificationStatus === 'pending' ? 'shared.verify.gate.pending' : 'shared.verify.gate.text')}</p>
+            {user.verificationStatus !== 'pending' && <Link to="/settings/verification" className="btn-primary shrink-0">{t('shared.verify.gate.cta')}</Link>}
+          </div>
+        )}
         <div id="results" className="scroll-mt-20 space-y-6">
           <FiltersBar
             sector={sector}

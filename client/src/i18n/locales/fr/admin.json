@@ -122,7 +122,9 @@
     "decisionText": {
       "pending": "Ce projet attend votre examen. Il devient visible des investisseurs une fois approuvé.",
       "active": "Ce projet est en ligne. Vous pouvez encore le refuser avec un motif.",
-      "rejected": "Ce projet est refusé. Vous pouvez l'approuver si le porteur a corrigé le problème."
+      "rejected": "Ce projet est refusé. Le porteur peut envoyer une nouvelle version.",
+      "in_review": "Ce projet attend votre examen. Il devient visible des investisseurs une fois approuvé et son porteur vérifié.",
+      "approved": "Ce projet est en ligne. Vous pouvez encore le retirer avec un motif."
     },
     "approve": "Approuver le projet",
     "reject": "Refuser le projet",

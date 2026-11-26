@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Bell, BellOff, CheckCheck, CircleCheck, CircleX, Handshake, HeartHandshake, MessageCircle, PartyPopper, Sparkles, Star, ThumbsDown } from 'lucide-react'
+import { BadgeCheck, Bell, BellOff, CheckCheck, CircleCheck, CircleX, Handshake, HeartHandshake, MessageCircle, PartyPopper, PenLine, Send, ShieldAlert, Sparkles, Star, ThumbsDown, Hourglass } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
 import { notificationService } from '../../services/notificationService'
@@ -19,11 +19,18 @@ const ICONS = {
   newMessage: [MessageCircle, 'bg-navy-50 text-navy-800'],
   welcome: [PartyPopper, 'bg-sand-100 text-terracotta-600'],
   planChanged: [Sparkles, 'bg-navy-50 text-navy-800'],
+  projectSubmitted: [Send, 'bg-sand-100 text-terracotta-700'],
+  projectChangesRequested: [PenLine, 'bg-gold-100 text-sand-900'],
+  projectUnfunded: [Hourglass, 'bg-ink-100 text-ink-600'],
+  verificationApproved: [BadgeCheck, 'bg-emerald-50 text-emerald-700'],
+  verificationChangesRequested: [PenLine, 'bg-gold-100 text-sand-900'],
+  verificationRejected: [ShieldAlert, 'bg-terracotta-50 text-terracotta-700'],
 }
 
 function linkFor(n, role) {
   if (n.type === 'newMessage') return '/messages'
   if (n.type === 'planChanged') return '/settings'
+  if (n.type.startsWith('verification')) return '/settings/verification'
   if (n.type === 'welcome') return role === 'owner' ? '/owner/profile' : role === 'investor' ? '/investor' : '/admin'
   if (role === 'owner') return n.type === 'interestReceived' ? '/owner/profile#interets' : n.projectId ? `/owner/projects/${n.projectId}` : '/owner/profile'
   if (role === 'investor') return n.projectId ? `/investor/projects/${n.projectId}` : '/investor'

@@ -122,7 +122,9 @@
     "decisionText": {
       "pending": "This project is waiting for your review. Investors see it once approved.",
       "active": "This project is live. You can still reject it with a reason.",
-      "rejected": "This project is rejected. Approve it if the owner fixed the issue."
+      "rejected": "This project is rejected. The owner can send a new version.",
+      "in_review": "This project is waiting for your review. Investors see it once it is approved and its owner is verified.",
+      "approved": "This project is live. You can still take it down with a reason."
     },
     "approve": "Approve project",
     "reject": "Reject project",

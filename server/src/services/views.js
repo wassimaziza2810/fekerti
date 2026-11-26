@@ -1,6 +1,6 @@
 // Builds the JSON shapes the client services already used in v2 (same field names), from DB rows.
 import { Op, fn, col } from 'sequelize'
-import { Project, User, InvestorProfile, Like, Rating, Investment } from '../models/index.js'
+import { Project, User, InvestorProfile, Like, Rating, Investment, Company, Verification } from '../models/index.js'
 
 const API_PUBLIC_URL = (process.env.API_PUBLIC_URL || `http://localhost:${process.env.PORT || 5000}/api`).replace(/\/$/, '')
 export const logoUrl = (key) => `${API_PUBLIC_URL}/logos/${key}`
@@ -8,7 +8,7 @@ export const logoUrl = (key) => `${API_PUBLIC_URL}/logos/${key}`
 const OWNER_ATTRS = ['id', 'fullName', 'email', 'subscriptionPlan', 'isVerified']
 
 /** A project is public only when it is active AND its owner is verified (brief v3 §3.1). */
-export const PUBLIC_PROJECT = { status: 'active', '$owner.isVerified$': true }
+export const PUBLIC_PROJECT = { status: 'approved', '$owner.isVerified$': true }
 
 export function visibleWhere(viewer) {
   if (viewer?.role === 'admin') return {}
@@ -42,6 +42,14 @@ export async function serializeProjects(rows, viewer) {
     Rating.findAll({ where: { projectId: ids, [Op.or]: [{ status: 'approved' }, ...(viewer ? [{ investorId: viewer.id }] : [])] }, raw: true }),
     Investment.findAll({ where: { projectId: ids, confirmedByOwner: true, confirmedByInvestor: true }, include: [{ model: User, as: 'investor', attributes: ['id', 'fullName'] }], order: [['date', 'ASC']] }),
   ])
+  // Owner/admin extras: the company details and the latest admin decision (flagged fields to fix).
+  const ownIds = rows.filter((p) => viewer && (viewer.role === 'admin' || viewer.id === p.ownerId)).map((p) => p.id)
+  const [companies, decisions] = ownIds.length
+    ? await Promise.all([
+        Company.findAll({ where: { id: rows.filter((p) => ownIds.includes(p.id) && p.companyId).map((p) => p.companyId) }, raw: true }),
+        Verification.findAll({ where: { subjectType: 'project', subjectId: ownIds }, order: [['id', 'DESC']], raw: true }),
+      ])
+    : [[], []]
   const likes = Object.fromEntries(likeCounts.map((r) => [r.projectId, Number(r.n)]))
   const liked = new Set(myLikes.map((l) => l.projectId))
   return rows.map((p) => {
@@ -65,6 +73,10 @@ export async function serializeProjects(rows, viewer) {
       // The viewer's own like is not in `likes`: the client adds it back optimistically.
       likes: (p.likesBase || 0) + (likes[p.id] || 0) - (liked.has(p.id) ? 1 : 0), liked: liked.has(p.id), ratings: histogram, ratingAvg: stats.average, ratingCount: stats.count, myRating,
       investments: inv,
+      ...(own && {
+        company: (({ legalName, legalForm, rne, matriculeFiscal, address, governorate, creationDate, managerName, activity, rneStatus }) => ({ legalName, legalForm, rne, matriculeFiscal, address, governorate, creationDate, managerName, activity, rneStatus }))(companies.find((c) => c.id === p.companyId) || {}),
+        review: (({ status, decisionNote, requestedChanges, decidedAt } = {}) => (status ? { status, note: decisionNote, requestedChanges: requestedChanges || [], at: decidedAt } : null))(decisions.find((d) => d.subjectId === p.id)),
+      }),
     }
   })
 }

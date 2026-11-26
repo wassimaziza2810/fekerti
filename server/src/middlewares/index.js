@@ -31,6 +31,9 @@ export async function requireAuth(req, _res, next) {
 /** Public routes that personalise when a token is sent (liked, myRating, own projects). */
 export const optionalAuth = (req, res, next) => (req.headers.authorization ? requireAuth(req, res, next) : next())
 
+/** Actions that need an admin-verified account (interest, messages, ratings, investments). */
+export const requireVerified = (req, _res, next) => (req.user?.isVerified ? next() : next(new ApiError(403, 'NOT_VERIFIED')))
+
 export const requireRole = (...roles) => (req, _res, next) => (roles.includes(req.user.role) ? next() : next(new ApiError(403, 'FORBIDDEN')))
 
 export function validate(req, _res, next) {

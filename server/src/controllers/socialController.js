@@ -33,7 +33,7 @@ export const listInterests = async (req, res) => res.json({ interests: await int
 export async function expressInterest(req, res) {
   const { projectId, message = '' } = req.body
   const project = await Project.findByPk(projectId)
-  if (!project || project.status !== 'active') throw new ApiError(404, 'NOT_FOUND')
+  if (!project || project.status !== 'approved') throw new ApiError(404, 'NOT_FOUND')
   const [interest, created] = await Interest.findOrCreate({ where: { projectId, investorId: req.user.id }, defaults: { message: text(message), status: 'pending' } })
   const renewed = !created && interest.status === 'declined' // a declined investor may ask again
   if (renewed) await interest.update({ message: text(message), status: 'pending' })

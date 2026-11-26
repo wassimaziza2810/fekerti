@@ -4,8 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { LayoutGroup, motion } from 'framer-motion'
 import {
   IdCard, ScrollText, FolderKanban, Trophy, Star, HandHeart, MessagesSquare, Gem,
-  ShieldCheck, UserRound, FileCheck2, Lock, Handshake, Scale, Flag, CheckCircle2, Rocket, RotateCcw, Check, ArrowUpCircle, MessageCircle,
-} from 'lucide-react'
+  ShieldCheck, UserRound, FileCheck2, Lock, Handshake, Scale, Flag, CheckCircle2, Rocket, RotateCcw, Check, ArrowUpCircle, MessageCircle, PenLine } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
 import { useAsync, Skeleton, EmptyState, Modal, ProgressBar, StarRating } from '../../components/ui'
@@ -15,9 +14,11 @@ import PlanCards, { PlanBadge } from '../../components/Plans'
 import Passport from '../../components/owner/Passport'
 import MessageRoom from '../../components/owner/MessageRoom'
 import ResubmitModal from '../../components/owner/ResubmitModal'
+import VerificationTimeline from '../../components/VerificationTimeline'
+import { verificationService } from '../../services/verificationService'
 import { StatusPill, sectorLabel, useDocumentTitle } from '../../components/owner/kit'
 import { usePlanSelect } from '../../components/owner/usePlanSelect'
-import { projectService } from '../../services/projectService'
+import { projectService, statusGroup } from '../../services/projectService'
 import { ratingService } from '../../services/ratingService'
 import { interestService } from '../../services/interestService'
 import { userService } from '../../services/userService'
@@ -112,13 +113,13 @@ function Charte() {
 function Board({ projects, loading, onResubmit }) {
   const { t } = useTranslation()
   const { user } = useAuth()
-  const cols = ['pending', 'active', 'rejected']
+  const cols = ['in_review', 'approved', 'rejected']
   return (
     <Card id="projets" icon={FolderKanban} title={t('owner.board.title')} text={t('owner.board.text')} className="lg:col-span-12">
       <LayoutGroup>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {cols.map((col) => {
-            const items = (projects || []).filter((p) => p.status === col)
+            const items = (projects || []).filter((p) => statusGroup(p.status) === col)
             return (
               <div key={col} className="rounded-2xl bg-sand-50 p-3">
                 <h3 className="mb-3 flex items-center justify-between px-1 text-sm font-semibold">
@@ -139,7 +140,19 @@ function Board({ projects, loading, onResubmit }) {
                             <p className="truncate text-xs tabular-nums text-ink-500">{t('owner.board.needed', { amount: formatCompactTND(p.amountNeeded) })}</p>
                           </div>
                         </Link>
-                        {col === 'rejected' && (
+                        {p.status !== statusGroup(p.status) && <StatusPill status={p.status} className="mt-2" />}
+                        {p.status === 'changes_requested' && (
+                          <div className="mt-3 rounded-lg bg-gold-50 p-2.5 text-sm ring-1 ring-gold-200">
+                            <p className="font-medium text-sand-900">{t('owner.board.changes')}</p>
+                            {p.review?.note && <p className="mt-0.5 text-sand-900">{p.review.note}</p>}
+                            <p className="mt-0.5 text-xs text-sand-900">{(p.review?.requestedChanges || []).map((f) => t(`shared.verify.fields.${f}`)).join(', ')}</p>
+                            <button type="button" onClick={() => onResubmit(p)} className="btn mt-2 min-h-[40px] w-full bg-white px-3 text-navy-900 ring-1 ring-gold-300 hover:bg-gold-100">
+                              <PenLine className="h-4 w-4" aria-hidden />
+                              {t('owner.board.fix')}
+                            </button>
+                          </div>
+                        )}
+                        {p.status === 'rejected' && (
                           <div className="mt-3 rounded-lg bg-terracotta-50 p-2.5 text-sm">
                             <p className="font-medium text-terracotta-800">{t('owner.board.reason')}</p>
                             <p className="mt-0.5 text-terracotta-900">{pick(p.rejectionReason)}</p>
@@ -426,6 +439,7 @@ export default function Atelier() {
   const projects = useAsync(() => projectService.byOwner(user.email), [user.email])
   const ratings = useAsync(() => ratingService.receivedBy(user.email), [user.email])
   const interests = useAsync(() => interestService.forOwner(user.email), [user.email])
+  const verification = useAsync(() => (user.verificationStatus === 'verified' ? Promise.resolve(null) : verificationService.myVerification()), [user.verificationStatus])
   const [unlocked, setUnlocked] = useState(false)
   useEffect(() => {
     interestService.hasAccepted(user).then(setUnlocked, () => {})
@@ -460,6 +474,11 @@ export default function Atelier() {
       </nav>
 
       <div className="container-page mt-4 grid gap-4 lg:grid-cols-12 lg:gap-5">
+        {user.verificationStatus !== 'verified' && (
+          <Card id="verification" icon={ShieldCheck} title={t('shared.verify.atelierTitle')} text={t('shared.verify.atelierText')} className="lg:col-span-12">
+            {verification.loading && !verification.data ? <Skeleton className="h-20 w-full" /> : <VerificationTimeline data={verification.data} />}
+          </Card>
+        )}
         <section id="passport" aria-label={t('owner.passport.title')} className="scroll-mt-36 lg:col-span-7 lg:row-span-2 lg:scroll-mt-24">
           <Passport rating={ratings.data} />
         </section>

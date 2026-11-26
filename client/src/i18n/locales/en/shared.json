@@ -55,7 +55,13 @@
       "projectRejected": "{{project}} wasn't approved. Check the reason and resubmit.",
       "newMessage": "New message from {{actor}} about {{project}}.",
       "welcome": "Welcome to Fekrti! Complete your profile to get started.",
-      "planChanged": "Your plan was updated."
+      "planChanged": "Your plan was updated.",
+      "projectSubmitted": "{{project}} is submitted and goes to review.",
+      "projectChangesRequested": "{{project}}: the Fekrti team asks for changes.",
+      "projectUnfunded": "{{project}} found no funding within the deadline.",
+      "verificationApproved": "Your identity is verified. The Verified badge now shows on your profile.",
+      "verificationChangesRequested": "Your identity check needs changes.",
+      "verificationRejected": "Your identity check was rejected. See the reason."
     }
   },
   "settings": {
@@ -135,6 +141,77 @@
       "missing": "Add every requested side before sending.",
       "localOnly": "Preview only: your photos stay in this browser and are not sent to any server.",
       "submit": "Request verification"
+    }
+  },
+  "verify": {
+    "timelineTitle": "Where your verification stands",
+    "steps": {
+      "created": "Account created",
+      "submitted": "Documents sent",
+      "review": "Fekrti review",
+      "verified": "Identity verified",
+      "changes_requested": "Changes requested",
+      "rejected": "Verification rejected"
+    },
+    "stepText": {
+      "created": "",
+      "submitted": "Send your ID.",
+      "review": "Usually under 48 h.",
+      "verified": "The Verified badge shows.",
+      "changes_requested": "Fix the flagged items.",
+      "rejected": "Send new documents."
+    },
+    "decisionNote": "Message from the Fekrti team: {{note}}",
+    "toFix": "To fix",
+    "fields": {
+      "type": "Document type",
+      "documentNumber": "Document number",
+      "fullNameOnId": "Name on the document",
+      "birthDate": "Date of birth",
+      "expiryDate": "Expiry date",
+      "cinFront": "CIN front",
+      "cinBack": "CIN back",
+      "passport": "Passport photo page",
+      "company": "Company details",
+      "name": "Project name",
+      "tagline": "Tagline",
+      "pitch": "Pitch",
+      "problem": "Problem",
+      "solution": "Solution",
+      "useOfFunds": "Use of funds",
+      "amountNeeded": "Amount asked",
+      "sector": "Sector",
+      "governorate": "Governorate",
+      "stage": "Stage",
+      "logo": "Logo",
+      "rne": "RNE identifier",
+      "legalName": "Legal name",
+      "legalForm": "Legal form",
+      "matriculeFiscal": "Tax ID",
+      "address": "Registered address",
+      "creationDate": "Creation date",
+      "managerName": "Manager name",
+      "activity": "Activity"
+    },
+    "fixCta": "Fix my documents",
+    "restartCta": "Send new documents",
+    "startCta": "Verify my identity",
+    "atelierTitle": "Your verification",
+    "atelierText": "Your projects become visible once your identity is verified and the project approved.",
+    "kindTitle": "You invest as",
+    "kind": {
+      "individual": "An individual",
+      "company": "A company"
+    },
+    "companyOnFile": "Your company details are on file.",
+    "submit": "Send for verification",
+    "sending": "Sending…",
+    "sent": "Documents received. The Fekrti team is reviewing them.",
+    "gate": {
+      "text": "Verify your identity to express interest, rate and talk with project owners.",
+      "pending": "Your identity is being checked. You can contact owners as soon as it is verified.",
+      "cta": "Verify my identity",
+      "toast": "Verify your identity first to rate a project."
     }
   }
 }

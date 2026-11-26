@@ -166,7 +166,9 @@
     "columnEmpty": {
       "pending": "Nothing waiting for moderation.",
       "active": "No visible project yet.",
-      "rejected": "No rejected project."
+      "rejected": "No rejected project.",
+      "in_review": "Nothing in review.",
+      "approved": "No live project yet."
     },
     "reason": "Reason for rejection",
     "resubmit": "Edit and resubmit",
@@ -175,7 +177,9 @@
     "lockedTile": "Launch locked",
     "lockedTileText": "Accept the Fekrti Charter to launch a project.",
     "lockedTileLink": "Read the Charter",
-    "needed": "{{amount}} sought"
+    "needed": "{{amount}} sought",
+    "changes": "Changes requested",
+    "fix": "Fix and resubmit"
   },
   "resubmit": {
     "title": "Edit and resubmit",
@@ -188,7 +192,9 @@
     "send": "Resubmit for moderation",
     "sending": "Sending…",
     "cancel": "Cancel",
-    "done": "Project resubmitted. It's waiting for moderation again."
+    "done": "Project resubmitted. It's waiting for moderation again.",
+    "changesTitle": "Fix the flagged fields",
+    "changesIntro": "Only the fields the Fekrti team flagged can change. Fix them, then send the project back to review."
   },
   "trophies": {
     "title": "Funding wall",
@@ -435,6 +441,8 @@
     "rejected": "Project rejected",
     "pendingNote": "Under moderation. The team is checking your file, usually in under 48 hours.",
     "rne": "RNE {{rne}}",
-    "createdAt": "Launched on {{date}}"
+    "createdAt": "Launched on {{date}}",
+    "changesTitle": "The Fekrti team asks for changes",
+    "inReviewNote": "Under moderation. The team is checking your file, usually in under 48 hours."
   }
 }

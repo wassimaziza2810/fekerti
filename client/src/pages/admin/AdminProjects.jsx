@@ -2,30 +2,30 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { ChevronRight, FolderSearch, Search } from 'lucide-react'
-import { projectService, sectorById } from '../../services/projectService'
+import { projectService, sectorById, statusGroup } from '../../services/projectService'
 import { formatCompactTND, pick, timeAgo } from '../../services/format'
 import { useAsync, Skeleton, EmptyState } from '../../components/ui'
 import ProjectLogo from '../../components/ProjectLogo'
 import { ErrorState, FilterTabs, PageHead, useTitle } from '../../components/shared/SharedUI'
 import { StatusPill, placeOf, useDebounced } from '../../components/admin/AdminUI'
 
-const STATUSES = ['pending', 'active', 'rejected', 'all']
+const STATUSES = ['in_review', 'approved', 'rejected', 'all']
 
 export default function AdminProjects() {
   const { t } = useTranslation()
   useTitle(t('pages.adminProjects.title'))
   const { data, loading, error, reload } = useAsync(() => projectService.listAll(), [])
-  const [status, setStatus] = useState('pending')
+  const [status, setStatus] = useState('in_review')
   const [q, setQ] = useState('')
   const needle = useDebounced(q.trim().toLowerCase(), 200)
   const all = data || []
 
   const list = all
-        .filter((p) => status === 'all' || p.status === status)
+        .filter((p) => status === 'all' || statusGroup(p.status) === status)
         .filter((p) => !needle || [p.name, p.ownerName, p.ownerEmail, p.rne].join(' ').toLowerCase().includes(needle))
         // Oldest pending first (first in, first reviewed); otherwise newest first.
-        .sort((a, b) => (status === 'pending' ? 1 : -1) * (new Date(a.createdAt) - new Date(b.createdAt)))
-  const tabs = STATUSES.map((s) => ({ id: s, label: s === 'all' ? t('admin.projects.all') : t(`ui.status.${s}`), count: s === 'all' ? all.length : all.filter((p) => p.status === s).length }))
+        .sort((a, b) => (status === 'in_review' ? 1 : -1) * (new Date(a.createdAt) - new Date(b.createdAt)))
+  const tabs = STATUSES.map((s) => ({ id: s, label: s === 'all' ? t('admin.projects.all') : t(`ui.status.${s}`), count: s === 'all' ? all.length : all.filter((p) => statusGroup(p.status) === s).length }))
 
   return (
     <div className="container-page py-8 md:py-12">
@@ -45,7 +45,7 @@ export default function AdminProjects() {
         ) : loading && !data ? (
           <div className="space-y-2">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-20 w-full rounded-2xl" />)}</div>
         ) : !list.length ? (
-          <EmptyState icon={FolderSearch} title={t(status === 'pending' && !needle ? 'admin.projects.queueEmpty' : 'admin.projects.emptyTitle')} text={t(status === 'pending' && !needle ? 'admin.projects.queueEmptyText' : 'admin.projects.emptyText')} />
+          <EmptyState icon={FolderSearch} title={t(status === 'in_review' && !needle ? 'admin.projects.queueEmpty' : 'admin.projects.emptyTitle')} text={t(status === 'pending' && !needle ? 'admin.projects.queueEmptyText' : 'admin.projects.emptyText')} />
         ) : (
           <ul className="card divide-y divide-ink-100">
             {list.map((p) => (

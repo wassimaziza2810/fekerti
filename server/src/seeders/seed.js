@@ -18,6 +18,7 @@ const DEMO = [
 ]
 const HASH_PLANS = ['basic', 'pro', 'proplus'] // v2 plan of the non-demo dummy owners (keeps the ranking identical)
 const LEGAL_FORMS = ['sarl', 'suarl', 'sa', 'sarl', 'sole']
+const STATUS = { active: 'approved', pending: 'in_review', rejected: 'rejected' } // v2 dataset -> v3 state machine
 
 if (!process.env.SEED_ADMIN_PASSWORD || !process.env.SEED_DEMO_PASSWORD) {
   console.error('Set SEED_ADMIN_PASSWORD and SEED_DEMO_PASSWORD before seeding.')
@@ -29,7 +30,7 @@ const demoHash = await bcrypt.hash(process.env.SEED_DEMO_PASSWORD, 12)
 const users = {} // email -> User
 
 async function upsertUser(u) {
-  const values = { isVerified: true, ...u, passwordHash: u.role === 'admin' ? adminHash : demoHash }
+  const values = { isVerified: true, verificationStatus: 'verified', ...u, passwordHash: u.role === 'admin' ? adminHash : demoHash }
   const [user, created] = await User.findOrCreate({ where: { email: u.email }, defaults: values })
   if (!created) await user.update(values)
   users[u.email] = user
@@ -66,7 +67,7 @@ await Project.bulkCreate(
     const createdAt = new Date(p.createdAt)
     return {
       id: p.id, ownerId: users[p.ownerEmail].id, name: p.name, tagline: p.tagline, pitch: p.pitch, problem: p.problem, solution: p.solution, useOfFunds: p.useOfFunds,
-      sector: p.sector, governorate: p.governorate, stage: p.stage, amountNeeded: p.amountNeeded, rne: p.rne, status: p.status, rejectionReason: p.rejectionReason,
+      sector: p.sector, governorate: p.governorate, stage: p.stage, amountNeeded: p.amountNeeded, rne: p.rne, status: STATUS[p.status], rejectionReason: p.rejectionReason,
       team: p.team, logo: p.logo, documents: p.documents, likesBase: p.likes, seedRatings, createdAt, updatedAt: createdAt,
       publishedAt: p.status === 'active' ? createdAt : null,
       fundingDeadline: null, // ponytail: seeded projects predate the v3 fee, so they have no funding window or refund

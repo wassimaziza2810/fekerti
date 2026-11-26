@@ -29,7 +29,7 @@ const FEATURES = [
   ['discount', (p, t) => t('ui.plans.features.discount', { value: p.discount })],
   ['ranking', (p, t) => t('ui.plans.features.ranking', { value: p.topRank })],
   ['newsletter'],
-  ['verified'],
+  ['priorityReview'], // the Verified badge comes only from the admin's identity check, never from a plan
   ['noAds'],
   ['offers'],
 ]

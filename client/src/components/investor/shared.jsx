@@ -2,7 +2,9 @@ import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Sprout, UtensilsCrossed, Palmtree, Cpu, Sun, HeartPulse, GraduationCap, Gem, Shirt, Truck, Wallet, Recycle, MapPin, Check, Hourglass, CircleX, Send } from 'lucide-react'
 import { Modal, ProgressBar } from '../ui'
+import { Link } from 'react-router-dom'
 import { useToast } from '../../context/ToastContext'
+import { useAuth } from '../../context/AuthContext'
 import { projectService, sectorById, governorateById } from '../../services/projectService'
 import { ratingService } from '../../services/ratingService'
 import { interestService } from '../../services/interestService'
@@ -75,6 +77,8 @@ export function FundingBar({ project, compact = false }) {
 export function useProjectActions(project, onChange) {
   const { t } = useTranslation()
   const toast = useToast()
+  const { user } = useAuth()
+  const verified = Boolean(user?.isVerified)
   const [liked, setLiked] = useState(project.liked)
   const [myRating, setMyRating] = useState(project.myRating || 0)
   const [status, setStatus] = useState('none')
@@ -105,6 +109,7 @@ export function useProjectActions(project, onChange) {
   }
 
   const rate = (stars) => {
+    if (!verified) return toast(t('shared.verify.gate.toast'), 'info')
     const prev = myRating
     setMyRating(stars)
     ratingService
@@ -126,7 +131,14 @@ export function useProjectActions(project, onChange) {
 /** "Express interest" button that reflects the interest status, plus its modal. */
 export function InterestAction({ project, status, onExpress, className = '' }) {
   const { t } = useTranslation()
+  const { user } = useAuth()
   const [open, setOpen] = useState(false)
+  if (status === 'none' && user?.role === 'investor' && !user.isVerified)
+    return (
+      <Link to="/settings/verification" className={`btn-outline ${className}`}>
+        {t('shared.verify.gate.cta')}
+      </Link>
+    )
   if (status !== 'none') {
     const look = {
       pending: ['bg-gold-100 text-sand-900', Hourglass],

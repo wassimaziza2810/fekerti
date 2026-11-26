@@ -55,7 +55,13 @@
       "projectRejected": "{{project}} n'a pas été validé. Consultez le motif et renvoyez-le.",
       "newMessage": "Nouveau message de {{actor}} à propos de {{project}}.",
       "welcome": "Bienvenue sur Fekrti ! Complétez votre profil pour commencer.",
-      "planChanged": "Votre offre a été mise à jour."
+      "planChanged": "Votre offre a été mise à jour.",
+      "projectSubmitted": "{{project}} est envoyé. Il passe en examen.",
+      "projectChangesRequested": "{{project}} : l'équipe Fekrti demande des corrections.",
+      "projectUnfunded": "{{project}} n'a pas trouvé de financement dans le délai.",
+      "verificationApproved": "Votre identité est vérifiée. Le badge Vérifié apparaît sur votre profil.",
+      "verificationChangesRequested": "Votre vérification d'identité demande des corrections.",
+      "verificationRejected": "Votre vérification d'identité est refusée. Consultez le motif."
     }
   },
   "settings": {
@@ -135,6 +141,77 @@
       "missing": "Ajoutez toutes les faces demandées avant d'envoyer.",
       "localOnly": "Aperçu uniquement : vos photos restent dans ce navigateur et ne sont envoyées à aucun serveur.",
       "submit": "Demander la vérification"
+    }
+  },
+  "verify": {
+    "timelineTitle": "Où en est votre vérification",
+    "steps": {
+      "created": "Compte créé",
+      "submitted": "Pièces envoyées",
+      "review": "Examen par Fekrti",
+      "verified": "Identité vérifiée",
+      "changes_requested": "Corrections demandées",
+      "rejected": "Vérification refusée"
+    },
+    "stepText": {
+      "created": "",
+      "submitted": "Envoyez votre pièce d’identité.",
+      "review": "Souvent en moins de 48 h.",
+      "verified": "Le badge Vérifié apparaît.",
+      "changes_requested": "Corrigez les éléments signalés.",
+      "rejected": "Envoyez de nouvelles pièces."
+    },
+    "decisionNote": "Message de l'équipe Fekrti : {{note}}",
+    "toFix": "À corriger",
+    "fields": {
+      "type": "Type de pièce",
+      "documentNumber": "Numéro de la pièce",
+      "fullNameOnId": "Nom sur la pièce",
+      "birthDate": "Date de naissance",
+      "expiryDate": "Date d'expiration",
+      "cinFront": "Recto de la CIN",
+      "cinBack": "Verso de la CIN",
+      "passport": "Page photo du passeport",
+      "company": "Informations de l'entreprise",
+      "name": "Nom du projet",
+      "tagline": "Accroche",
+      "pitch": "Pitch",
+      "problem": "Problème",
+      "solution": "Solution",
+      "useOfFunds": "Utilisation des fonds",
+      "amountNeeded": "Montant demandé",
+      "sector": "Secteur",
+      "governorate": "Gouvernorat",
+      "stage": "Stade",
+      "logo": "Logo",
+      "rne": "Identifiant RNE",
+      "legalName": "Raison sociale",
+      "legalForm": "Forme juridique",
+      "matriculeFiscal": "Matricule fiscal",
+      "address": "Adresse du siège",
+      "creationDate": "Date de création",
+      "managerName": "Nom du gérant",
+      "activity": "Activité"
+    },
+    "fixCta": "Corriger mes pièces",
+    "restartCta": "Envoyer de nouvelles pièces",
+    "startCta": "Vérifier mon identité",
+    "atelierTitle": "Votre vérification",
+    "atelierText": "Vos projets deviennent visibles quand votre identité est vérifiée et le projet approuvé.",
+    "kindTitle": "Vous investissez en tant que",
+    "kind": {
+      "individual": "Particulier",
+      "company": "Société"
+    },
+    "companyOnFile": "Les informations de votre société sont enregistrées.",
+    "submit": "Envoyer pour vérification",
+    "sending": "Envoi…",
+    "sent": "Pièces reçues. L'équipe Fekrti les examine.",
+    "gate": {
+      "text": "Vérifiez votre identité pour exprimer votre intérêt, noter et échanger avec les porteurs.",
+      "pending": "Votre identité est en cours de vérification. Vous pourrez contacter les porteurs dès qu'elle est validée.",
+      "cta": "Vérifier mon identité",
+      "toast": "Vérifiez d'abord votre identité pour noter un projet."
     }
   }
 }

@@ -1,6 +1,7 @@
 import { Op } from 'sequelize'
 import User from '../models/User.js'
 import { ApiError } from '../middlewares/index.js'
+import { moveUser } from '../services/workflow.js'
 
 export async function listUsers(req, res) {
   const { role, q } = req.query
@@ -21,6 +22,18 @@ export async function getUser(req, res) {
 export async function verifyUser(req, res) {
   const user = await User.findByPk(req.params.id)
   if (!user) throw new ApiError(404, 'NOT_FOUND')
-  await user.update({ isVerified: req.body.isVerified !== false })
+  if (user.role === 'admin') throw new ApiError(409, 'INVALID_TRANSITION')
+  // Quick toggle from the users list; the Verification Room uses /verification with a checklist.
+  const to = req.body.isVerified === false ? 'rejected' : 'verified'
+  if (to === 'verified' && user.verificationStatus !== 'pending') await moveUser(user, 'pending', { actor: req.user })
+  await moveUser(user, to, { actor: req.user, note: to === 'rejected' ? 'Verification revoked' : '' })
+  res.json({ user })
+}
+
+/** Admin decision on an owner/investor: verified | changes_requested (flagged ID fields) | rejected (reason required). */
+export async function decideUser(req, res) {
+  const user = await User.findByPk(req.params.id)
+  if (!user || user.role === 'admin') throw new ApiError(404, 'NOT_FOUND')
+  await moveUser(user, req.body.status, { actor: req.user, note: req.body.note || '', requestedChanges: req.body.requestedChanges || null })
   res.json({ user })
 }

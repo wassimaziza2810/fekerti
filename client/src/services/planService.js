@@ -2,9 +2,9 @@
 export const LAUNCH_FEE_TND = 150 // lowest base, shown as "from" on public pages
 
 export const PLANS = [
-  { id: 'basic', baseFee: 150, discount: 10, topRank: 50, newsletter: true, verified: false, noAds: false, offers: false },
-  { id: 'pro', baseFee: 200, discount: 20, topRank: 20, newsletter: true, verified: true, noAds: true, offers: false, popular: true },
-  { id: 'proplus', baseFee: 250, discount: 30, topRank: 10, newsletter: true, verified: true, noAds: true, offers: true },
+  { id: 'basic', baseFee: 150, discount: 10, topRank: 50, newsletter: true, priorityReview: false, noAds: false, offers: false },
+  { id: 'pro', baseFee: 200, discount: 20, topRank: 20, newsletter: true, priorityReview: true, noAds: true, offers: false, popular: true },
+  { id: 'proplus', baseFee: 250, discount: 30, topRank: 10, newsletter: true, priorityReview: true, noAds: true, offers: true },
 ]
 
 export const planById = (id) => PLANS.find((p) => p.id === id) || PLANS[0]

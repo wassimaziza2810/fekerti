@@ -1,7 +1,7 @@
 import { Router } from 'express'
 import { body, param, query } from 'express-validator'
 import rateLimit from 'express-rate-limit'
-import { asyncH, optionalAuth, requireAuth, requireRole, validate } from '../middlewares/index.js'
+import { asyncH, optionalAuth, requireAuth, requireRole, requireVerified, validate } from '../middlewares/index.js'
 import { GOVERNORATES, LANGUAGES, PLANS, ROLES } from '../config/db.js'
 import * as auth from '../controllers/authController.js'
 import * as users from '../controllers/userController.js'
@@ -46,6 +46,8 @@ router.patch('/users/me/password', requireAuth, body('currentPassword').isString
 const rneLimiter = rateLimit({ windowMs: 60 * 1000, limit: 40, standardHeaders: true, legacyHeaders: false, message: { code: 'TOO_MANY_REQUESTS' } })
 router.get('/me/identity', requireAuth, requireRole('owner', 'investor'), asyncH(verification.myIdentity))
 router.post('/me/identity', requireAuth, requireRole('owner', 'investor'), identityUpload, asyncH(verification.uploadIdentity))
+router.get('/me/verification', requireAuth, requireRole('owner', 'investor'), asyncH(verification.myVerification))
+router.patch('/me/investor-profile', requireAuth, requireRole('investor'), body('kind').isIn(['individual', 'company']).withMessage('required'), body('company').optional().isObject(), validate, asyncH(verification.updateInvestorProfile))
 router.get('/companies/rne-available', requireAuth, requireRole('owner', 'investor'), rneLimiter, asyncH(verification.rneAvailable))
 router.get('/admin/files/:id', asyncH(verification.adminFile)) // admin-only check inside: 403 for anyone else, token or not
 router.get('/logos/:key', param('key').matches(/^[a-f0-9]{32}\.(png|jpg|webp)$/), validate, asyncH(verification.logo))
@@ -75,7 +77,7 @@ router.post(
 router.patch('/projects/:id', ...owner, pid, validate, asyncH(projects.resubmit))
 router.post('/projects/:id/like', requireAuth, pid, validate, asyncH(projects.toggleLike))
 router.post('/projects/:id/report', requireAuth, pid, body('reason').isIn(['fraud', 'misleading', 'inappropriate', 'duplicate', 'other']).withMessage('reason'), body('details').optional().isString().isLength({ max: 1000 }), validate, asyncH(projects.report))
-router.post('/projects/:id/rating', ...investor, pid, body('stars').isInt({ min: 0, max: 5 }).toInt(), body('comment').optional({ values: 'null' }).isString().isLength({ max: 1000 }), validate, asyncH(projects.rate))
+router.post('/projects/:id/rating', ...investor, requireVerified, pid, body('stars').isInt({ min: 0, max: 5 }).toInt(), body('comment').optional({ values: 'null' }).isString().isLength({ max: 1000 }), validate, asyncH(projects.rate))
 router.get('/ratings/mine', ...investor, asyncH(projects.myRatings))
 router.get('/ratings/received', requireAuth, requireRole('owner', 'admin'), asyncH(projects.received))
 
@@ -85,22 +87,23 @@ router.get('/investors/me/top5', ...investor, asyncH(projects.top5))
 router.get('/investors/:id', param('id').isInt(), validate, asyncH(social.investor))
 
 router.get('/interests', requireAuth, asyncH(social.listInterests))
-router.post('/interests', ...investor, body('projectId').isString().isLength({ min: 1, max: 24 }), body('message').optional().isString().isLength({ max: 1000 }), validate, asyncH(social.expressInterest))
+router.post('/interests', ...investor, requireVerified, body('projectId').isString().isLength({ min: 1, max: 24 }), body('message').optional().isString().isLength({ max: 1000 }), validate, asyncH(social.expressInterest))
 router.patch('/interests/:id', ...owner, param('id').isInt(), body('accept').isBoolean().toBoolean(), validate, asyncH(social.respondInterest))
 
 router.get('/conversations', requireAuth, requireRole('owner', 'investor'), asyncH(social.listConversations))
 router.get('/conversations/:id', requireAuth, requireRole('owner', 'investor'), param('id').isInt(), validate, asyncH(social.getConversation))
-router.post('/conversations/:id/messages', requireAuth, requireRole('owner', 'investor'), param('id').isInt(), str('text', 4000), validate, asyncH(social.sendMessage))
+router.post('/conversations/:id/messages', requireAuth, requireRole('owner', 'investor'), requireVerified, param('id').isInt(), str('text', 4000), validate, asyncH(social.sendMessage))
 
 router.get('/notifications', requireAuth, asyncH(social.notifications))
 router.post('/notifications/read-all', requireAuth, asyncH(social.readAllNotifications))
 
-router.patch('/admin/projects/:id/status', ...adminOnly, pid, body('status').isIn(['active', 'rejected']).withMessage('status'), body('reason').optional().isString().isLength({ max: 1000 }), validate, asyncH(projects.moderate))
+router.patch('/admin/projects/:id/status', ...adminOnly, pid, body('status').isIn(['in_review', 'approved', 'changes_requested', 'rejected']).withMessage('status'), body('reason').optional().isString().isLength({ max: 1000 }), body('requestedChanges').optional().isArray({ max: 20 }), validate, asyncH(projects.moderate))
 router.get('/admin/reports', ...adminOnly, asyncH(projects.reports))
 router.patch('/admin/reports/:id', ...adminOnly, param('id').isInt(), body('status').isIn(['open', 'dismissed', 'resolved', 'hidden']).withMessage('status'), validate, asyncH(projects.setReportStatus))
 
 router.get('/admin/users',requireAuth, requireRole('admin'), query('role').optional().isIn(ROLES), validate, asyncH(admin.listUsers))
 router.get('/admin/users/:id', requireAuth, requireRole('admin'), param('id').isInt(), validate, asyncH(admin.getUser))
+router.patch('/admin/users/:id/verification', requireAuth, requireRole('admin'), param('id').isInt(), body('status').isIn(['verified', 'changes_requested', 'rejected']).withMessage('status'), body('note').optional().isString().isLength({ max: 1000 }), body('requestedChanges').optional().isArray({ max: 20 }), validate, asyncH(admin.decideUser))
 router.patch('/admin/users/:id/verify', requireAuth, requireRole('admin'), param('id').isInt(), body('isVerified').optional().isBoolean().toBoolean(), validate, asyncH(admin.verifyUser))
 
 export default router

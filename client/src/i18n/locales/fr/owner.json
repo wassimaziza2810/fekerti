@@ -166,7 +166,9 @@
     "columnEmpty": {
       "pending": "Rien en attente de modération.",
       "active": "Aucun projet visible pour l'instant.",
-      "rejected": "Aucun projet refusé."
+      "rejected": "Aucun projet refusé.",
+      "in_review": "Rien en cours d’examen.",
+      "approved": "Aucun projet en ligne pour l’instant."
     },
     "reason": "Motif du refus",
     "resubmit": "Modifier et renvoyer",
@@ -175,7 +177,9 @@
     "lockedTile": "Lancement verrouillé",
     "lockedTileText": "Acceptez la Charte Fekrti pour lancer un projet.",
     "lockedTileLink": "Lire la Charte",
-    "needed": "{{amount}} recherchés"
+    "needed": "{{amount}} recherchés",
+    "changes": "Corrections demandées",
+    "fix": "Corriger et renvoyer"
   },
   "resubmit": {
     "title": "Modifier et renvoyer",
@@ -188,7 +192,9 @@
     "send": "Renvoyer en modération",
     "sending": "Envoi…",
     "cancel": "Annuler",
-    "done": "Projet renvoyé. Il est de nouveau en attente de modération."
+    "done": "Projet renvoyé. Il est de nouveau en attente de modération.",
+    "changesTitle": "Corriger les champs signalés",
+    "changesIntro": "Seuls les champs signalés par l'équipe Fekrti peuvent changer. Corrigez-les puis renvoyez le projet en examen."
   },
   "trophies": {
     "title": "Mur des financements",
@@ -435,6 +441,8 @@
     "rejected": "Projet refusé",
     "pendingNote": "En cours de modération. L'équipe vérifie votre dossier, souvent en moins de 48 h.",
     "rne": "RNE {{rne}}",
-    "createdAt": "Lancé le {{date}}"
+    "createdAt": "Lancé le {{date}}",
+    "changesTitle": "L'équipe Fekrti demande des corrections",
+    "inReviewNote": "En cours de modération. L'équipe vérifie votre dossier, souvent en moins de 48 h."
   }
 }

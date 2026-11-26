@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { motion } from 'framer-motion'
 import { ChevronRight, Flag, FolderClock, Inbox, UserCheck } from 'lucide-react'
 import { adminService } from '../../services/userService'
-import { projectService, referenceData } from '../../services/projectService'
+import { projectService, referenceData, statusGroup } from '../../services/projectService'
 import { adminDataService } from '../../services/adminDataService'
 import { formatCompactTND, formatNumber, pick, timeAgo } from '../../services/format'
 import { useAsync, Skeleton } from '../../components/ui'
@@ -24,8 +24,8 @@ export default function AdminOverview() {
   const p = projects.data || []
   const u = users.data || []
   const r = reports.data || []
-  const byStatus = (s) => p.filter((x) => x.status === s)
-  const pending = byStatus('pending')
+  const byStatus = (s) => p.filter((x) => statusGroup(x.status) === s)
+  const pending = byStatus('in_review')
   const openReports = r.filter((x) => x.status === 'open')
   const unverified = u.filter((x) => !x.isVerified && x.role !== 'admin')
   const raised = p.reduce((s, x) => s + (x.amountRaised || 0), 0)
@@ -96,7 +96,7 @@ export default function AdminOverview() {
             {projects.loading && !projects.data ? (
               <Skeleton className="h-24 w-full" />
             ) : (
-              <SegmentBar title={t('admin.overview.statusChart')} segments={['pending', 'active', 'rejected'].map((s) => ({ id: s, label: t(`ui.status.${s}`), value: byStatus(s).length, tone: PROJECT_STATUS[s].fill, dot: PROJECT_STATUS[s].dot, icon: PROJECT_STATUS[s].icon }))} />
+              <SegmentBar title={t('admin.overview.statusChart')} segments={['in_review', 'approved', 'rejected'].map((s) => ({ id: s, label: t(`ui.status.${s}`), value: byStatus(s).length, tone: PROJECT_STATUS[s].fill, dot: PROJECT_STATUS[s].dot, icon: PROJECT_STATUS[s].icon }))} />
             )}
           </div>
         </section>

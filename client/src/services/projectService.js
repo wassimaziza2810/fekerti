@@ -19,9 +19,15 @@ function matches(p, { sector, q, place }) {
   }
   return true
 }
-const active = (list, filters = {}) => list.filter((p) => p.status === 'active' && matches(p, filters))
+const active = (list, filters = {}) => list.filter((p) => p.status === 'approved' && matches(p, filters))
 
 export const referenceData = { SECTORS, GOVERNORATES, STAGES }
+
+/**
+ * Project state machine (brief v3 §3.2): draft -> submitted -> in_review -> changes_requested -> submitted ... -> approved | rejected (+ unfunded).
+ * statusGroup() folds it into the 3 columns the boards and admin tabs show.
+ */
+export const statusGroup = (status) => ({ approved: 'approved', rejected: 'rejected', unfunded: 'rejected' })[status] || 'in_review'
 export const sectorById = (id) => SECTORS.find((s) => s.id === id)
 export const governorateById = (id) => GOVERNORATES.find((g) => g.id === id)
 
@@ -36,7 +42,7 @@ export const projectService = {
   similarTo: (email, limit = 8) =>
     allProjects().then((all) => {
       const mySectors = new Set(all.filter((p) => p.ownerEmail === email).map((p) => p.sector))
-      const others = all.filter((p) => p.ownerEmail !== email && p.status === 'active')
+      const others = all.filter((p) => p.ownerEmail !== email && p.status === 'approved')
       return [...others.filter((p) => mySectors.has(p.sector)), ...others.filter((p) => !mySectors.has(p.sector))].slice(0, limit)
     }),
   stats: () => api.get('/stats').then((r) => r.data),
