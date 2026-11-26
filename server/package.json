@@ -9,7 +9,8 @@
     "seed": "node src/seeders/seed.js",
     "migrate": "sequelize-cli db:migrate --config src/config/cli.cjs --migrations-path src/migrations",
     "migrate:undo": "sequelize-cli db:migrate:undo --config src/config/cli.cjs --migrations-path src/migrations",
-    "selfcheck": "node src/selfcheck.js"
+    "selfcheck": "node src/selfcheck.js",
+    "test:api": "node thunder-tests/run.mjs"
   },
   "keywords": [],
   "type": "module",

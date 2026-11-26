@@ -21,6 +21,30 @@
     {
       "name": "adminPassword",
       "value": "Admin#Fekrti2026"
+    },
+    {
+      "name": "ownerToken",
+      "value": ""
+    },
+    {
+      "name": "investorToken",
+      "value": ""
+    },
+    {
+      "name": "adminToken",
+      "value": ""
+    },
+    {
+      "name": "projectId",
+      "value": ""
+    },
+    {
+      "name": "paymentId",
+      "value": ""
+    },
+    {
+      "name": "registeredEmail",
+      "value": ""
     }
   ]
 }

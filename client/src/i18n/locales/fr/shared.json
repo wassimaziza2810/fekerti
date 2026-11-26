@@ -69,7 +69,8 @@
       "planExpired": "Votre formule est terminée : vous êtes repassé en Basic.",
       "investmentRecorded": "{{actor}} a enregistré un investissement dans {{project}}. Confirmez-le.",
       "investmentConfirmed": "{{actor}} a confirmé votre investissement dans {{project}}.",
-      "conversationClosed": "La conversation sur {{project}} est fermée : le compte de {{actor}} a été supprimé."
+      "conversationClosed": "La conversation sur {{project}} est fermée : le compte de {{actor}} a été supprimé.",
+      "projectInReview": "{{project}} est en cours d’examen par l’équipe Fekrti."
     }
   },
   "settings": {

@@ -41,7 +41,7 @@
       "params": [],
       "body": {
         "type": "json",
-        "raw": "{\n  \"fullName\": \"Nour Ayari\",\n  \"email\": \"nour.ayari@example.tn\",\n  \"password\": \"Secret123\",\n  \"role\": \"owner\",\n  \"governorate\": \"bizerte\",\n  \"phone\": \"+216 22 000 111\",\n  \"preferredLanguage\": \"fr\",\n  \"acceptRules\": true\n}",
+        "raw": "{\n  \"fullName\": \"Nour Ayari\",\n  \"email\": \"{{#email}}\",\n  \"password\": \"Secret123\",\n  \"role\": \"owner\",\n  \"governorate\": \"bizerte\",\n  \"phone\": \"+216 22 000 111\",\n  \"preferredLanguage\": \"fr\",\n  \"acceptRules\": true\n}",
         "form": []
       },
       "tests": [
@@ -56,6 +56,12 @@
           "custom": "json.token",
           "action": "setto",
           "value": "{{token}}"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.user.email",
+          "action": "setto",
+          "value": "{{registeredEmail}}"
         }
       ]
     },
@@ -73,7 +79,7 @@
       "params": [],
       "body": {
         "type": "json",
-        "raw": "{\n  \"fullName\": \"Nour Ayari\",\n  \"email\": \"nour.ayari@example.tn\",\n  \"password\": \"Secret123\",\n  \"role\": \"owner\"\n}",
+        "raw": "{\n  \"fullName\": \"Nour Ayari\",\n  \"email\": \"{{registeredEmail}}\",\n  \"password\": \"Secret123\",\n  \"role\": \"owner\"\n}",
         "form": []
       },
       "tests": [
@@ -409,6 +415,856 @@
           "custom": "",
           "action": "equal",
           "value": "401"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-v3-1",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "v3 · Login owner (demo)",
+      "url": "{{baseUrl}}/auth/login",
+      "method": "POST",
+      "sortNum": 1010,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"owner.pro@fekrti.tn\",\n  \"password\": \"{{demoPassword}}\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.token",
+          "action": "setto",
+          "value": "{{ownerToken}}"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-v3-2",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "v3 · Login investor (demo)",
+      "url": "{{baseUrl}}/auth/login",
+      "method": "POST",
+      "sortNum": 1020,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"investor.one@fekrti.tn\",\n  \"password\": \"{{demoPassword}}\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.token",
+          "action": "setto",
+          "value": "{{investorToken}}"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-v3-3",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "v3 · Login admin",
+      "url": "{{baseUrl}}/auth/login",
+      "method": "POST",
+      "sortNum": 1030,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"admin@fekrti.tn\",\n  \"password\": \"{{adminPassword}}\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.token",
+          "action": "setto",
+          "value": "{{adminToken}}"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-v3-4",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "v3 · Projects (public, approved + verified owner)",
+      "url": "{{baseUrl}}/projects",
+      "method": "GET",
+      "sortNum": 1040,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-v3-5",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "v3 · Pricing",
+      "url": "{{baseUrl}}/pricing",
+      "method": "GET",
+      "sortNum": 1050,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-v3-6",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "v3 · RNE available? (taken by a seed company)",
+      "url": "{{baseUrl}}/companies/rne-available?rne=1587342K",
+      "method": "GET",
+      "sortNum": 1060,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ownerToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-v3-7",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "v3 · RNE available? bad format (letter O)",
+      "url": "{{baseUrl}}/companies/rne-available?rne=1234567O",
+      "method": "GET",
+      "sortNum": 1070,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ownerToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "422"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-v3-8",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "v3 · Launch project (draft until the fee is paid)",
+      "url": "{{baseUrl}}/projects",
+      "method": "POST",
+      "sortNum": 1080,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ownerToken}}"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"Thunder Test\",\n  \"pitch\": \"A pitch long enough for the Thunder test\",\n  \"problem\": \"problem text\",\n  \"solution\": \"solution text\",\n  \"useOfFunds\": \"use of funds\",\n  \"sector\": \"tech\",\n  \"governorate\": \"tunis\",\n  \"stage\": \"idea\",\n  \"amountNeeded\": 300000,\n  \"rne\": \"1587342K\",\n  \"company\": {\n    \"legalName\": \"DataSouk SA\",\n    \"legalForm\": \"sa\"\n  }\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.project.id",
+          "action": "setto",
+          "value": "{{projectId}}"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-v3-9",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "v3 · Investor cannot launch a project -> 403",
+      "url": "{{baseUrl}}/projects",
+      "method": "POST",
+      "sortNum": 1090,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{investorToken}}"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"name\": \"x\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-v3-10",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "v3 · Start fee payment",
+      "url": "{{baseUrl}}/payments",
+      "method": "POST",
+      "sortNum": 1100,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ownerToken}}"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"purpose\": \"projectFee\",\n  \"projectId\": \"{{projectId}}\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "201"
+        },
+        {
+          "type": "set-env-var",
+          "custom": "json.payment.id",
+          "action": "setto",
+          "value": "{{paymentId}}"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-v3-11",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "v3 · Pay with a non-test card -> refused",
+      "url": "{{baseUrl}}/payments/{{paymentId}}/pay",
+      "method": "POST",
+      "sortNum": 1110,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ownerToken}}"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"number\": \"4111 1111 1111 1111\",\n  \"expiry\": \"12/30\",\n  \"cvc\": \"123\",\n  \"name\": \"Test\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "422"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-v3-12",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "v3 · Pay with test card 4242",
+      "url": "{{baseUrl}}/payments/{{paymentId}}/pay",
+      "method": "POST",
+      "sortNum": 1120,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ownerToken}}"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"number\": \"4242 4242 4242 4242\",\n  \"expiry\": \"12/30\",\n  \"cvc\": \"123\",\n  \"name\": \"Test\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-v3-13",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "v3 · Pay twice -> ALREADY_PAID",
+      "url": "{{baseUrl}}/payments/{{paymentId}}/pay",
+      "method": "POST",
+      "sortNum": 1130,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ownerToken}}"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"number\": \"4242 4242 4242 4242\",\n  \"expiry\": \"12/30\",\n  \"cvc\": \"123\",\n  \"name\": \"Test\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "409"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-v3-14",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "v3 · My payments",
+      "url": "{{baseUrl}}/payments/mine",
+      "method": "GET",
+      "sortNum": 1140,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ownerToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-v3-15",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "v3 · My verification status + timeline",
+      "url": "{{baseUrl}}/me/verification",
+      "method": "GET",
+      "sortNum": 1150,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ownerToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-v3-16",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "v3 · Rating without comment -> 422",
+      "url": "{{baseUrl}}/projects/p02/rating",
+      "method": "POST",
+      "sortNum": 1160,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{investorToken}}"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"stars\": 4,\n  \"comment\": \"short\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "422"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-v3-17",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "v3 · Rating (pending until the admin approves)",
+      "url": "{{baseUrl}}/projects/p02/rating",
+      "method": "POST",
+      "sortNum": 1170,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{investorToken}}"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"stars\": 4,\n  \"comment\": \"Clear plan and a credible team, the numbers add up.\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-v3-18",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "v3 · Room counts",
+      "url": "{{baseUrl}}/admin/verifications/counts",
+      "method": "GET",
+      "sortNum": 1180,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{adminToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-v3-19",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "v3 · Room queue: projects",
+      "url": "{{baseUrl}}/admin/verifications?tab=projects",
+      "method": "GET",
+      "sortNum": 1190,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{adminToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-v3-20",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "v3 · Room queue: ratings",
+      "url": "{{baseUrl}}/admin/verifications?tab=ratings",
+      "method": "GET",
+      "sortNum": 1200,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{adminToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-v3-21",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "v3 · Room case: project (starts review)",
+      "url": "{{baseUrl}}/admin/verifications/projects/{{projectId}}",
+      "method": "GET",
+      "sortNum": 1210,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{adminToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-v3-22",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "v3 · Room decision: request changes on the address",
+      "url": "{{baseUrl}}/admin/verifications/projects/{{projectId}}/decision",
+      "method": "POST",
+      "sortNum": 1220,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{adminToken}}"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"status\": \"changes_requested\",\n  \"note\": \"Address incomplete\",\n  \"requestedChanges\": [\n    \"address\"\n  ],\n  \"checklist\": {\n    \"address\": {\n      \"mark\": \"problem\"\n    }\n  }\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-v3-23",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "v3 · Owner resubmits only the address",
+      "url": "{{baseUrl}}/projects/{{projectId}}",
+      "method": "PATCH",
+      "sortNum": 1230,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ownerToken}}"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"company\": {\n    \"address\": \"12 avenue Habib Bourguiba, Tunis\"\n  }\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-v3-24",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "v3 · Room queue non-admin -> 403",
+      "url": "{{baseUrl}}/admin/verifications",
+      "method": "GET",
+      "sortNum": 1240,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ownerToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-v3-25",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "v3 · ID file without admin token -> 403",
+      "url": "{{baseUrl}}/admin/files/1-cinFront",
+      "method": "GET",
+      "sortNum": 1250,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-v3-26",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "v3 · ID file with owner token -> 403",
+      "url": "{{baseUrl}}/admin/files/1-cinFront",
+      "method": "GET",
+      "sortNum": 1260,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ownerToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-v3-27",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "v3 · Refunds due (admin)",
+      "url": "{{baseUrl}}/admin/payments?status=refund_due",
+      "method": "GET",
+      "sortNum": 1270,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{adminToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-v3-28",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "v3 · Insights (admin)",
+      "url": "{{baseUrl}}/admin/insights",
+      "method": "GET",
+      "sortNum": 1280,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{adminToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-v3-29",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "v3 · Export my data (JSON, no ID files)",
+      "url": "{{baseUrl}}/me/export",
+      "method": "GET",
+      "sortNum": 1290,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{investorToken}}"
+        }
+      ],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "200"
+        }
+      ]
+    },
+    {
+      "_id": "fekrti-v3-30",
+      "colId": "fekrti-col",
+      "containerId": "",
+      "name": "v3 · Admin cannot delete the account",
+      "url": "{{baseUrl}}/me",
+      "method": "DELETE",
+      "sortNum": 1300,
+      "created": "2026-11-26T00:00:00.000Z",
+      "modified": "2026-11-26T00:00:00.000Z",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{adminToken}}"
+        }
+      ],
+      "params": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"confirmEmail\": \"admin@fekrti.tn\"\n}",
+        "form": []
+      },
+      "tests": [
+        {
+          "type": "res-code",
+          "custom": "",
+          "action": "equal",
+          "value": "403"
         }
       ]
     }

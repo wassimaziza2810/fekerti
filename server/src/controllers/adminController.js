@@ -25,6 +25,7 @@ export async function verifyUser(req, res) {
   if (user.role === 'admin') throw new ApiError(409, 'INVALID_TRANSITION')
   // Quick toggle from the users list; the Verification Room uses /verification with a checklist.
   const to = req.body.isVerified === false ? 'rejected' : 'verified'
+  if (to === (user.verificationStatus === 'verified' ? 'verified' : 'none')) return res.json({ user }) // already verified: nothing to do
   if (to === 'verified' && user.verificationStatus !== 'pending') await moveUser(user, 'pending', { actor: req.user })
   await moveUser(user, to, { actor: req.user, note: to === 'rejected' ? 'Verification revoked' : '' })
   res.json({ user })

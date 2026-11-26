@@ -69,7 +69,8 @@
       "planExpired": "Your plan ended: you are back on Basic.",
       "investmentRecorded": "{{actor}} recorded an investment in {{project}}. Confirm it.",
       "investmentConfirmed": "{{actor}} confirmed your investment in {{project}}.",
-      "conversationClosed": "The conversation about {{project}} is closed: {{actor}}’s account was deleted."
+      "conversationClosed": "The conversation about {{project}} is closed: {{actor}}’s account was deleted.",
+      "projectInReview": "{{project}} is being reviewed by the Fekrti team."
     }
   },
   "settings": {

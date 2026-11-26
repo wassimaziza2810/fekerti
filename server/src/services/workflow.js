@@ -19,7 +19,7 @@ export const PROJECT_FLOW = {
   approved: ['unfunded', 'rejected'], // unfunded: funding window ended (daily job); rejected: taken down by the admin
   unfunded: [],
 }
-const PROJECT_NOTE = { submitted: 'projectSubmitted', approved: 'projectApproved', changes_requested: 'projectChangesRequested', rejected: 'projectRejected', unfunded: 'projectUnfunded' }
+const PROJECT_NOTE = { submitted: 'projectSubmitted', in_review: 'projectInReview', approved: 'projectApproved', changes_requested: 'projectChangesRequested', rejected: 'projectRejected', unfunded: 'projectUnfunded' }
 const ADMIN_DECISIONS = ['approved', 'changes_requested', 'rejected']
 
 /** Project fields the admin can flag, and that the owner may then change. */
@@ -44,6 +44,7 @@ export async function moveProject(project, to, { actor = null, note = '', reques
     await Verification.create({ subjectType: 'project', subjectId: project.id, status: to, checklist, decisionNote: note.trim() || null, requestedChanges, decidedBy: actor?.id, decidedAt: now }, { transaction })
   }
   await audit(actor?.id, `project.${to}`, 'project', project.id, { from, ...(note && { note }), ...(requestedChanges && { requestedChanges }) }, { transaction })
+  if (!PROJECT_NOTE[to]) throw new Error(`no notification type for ${to}`)
   await notify(project.ownerId, PROJECT_NOTE[to], { projectId: project.id, meta: requestedChanges ? { fields: requestedChanges } : null }, { transaction })
   if (to === 'approved') track('project_approved', project.ownerId, { sector: project.sector })
   // Rejected or unfunded: 50% of the paid project fee comes back (refund_due row, settled by the admin).

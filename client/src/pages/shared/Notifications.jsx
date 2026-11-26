@@ -25,6 +25,7 @@ const ICONS = {
   verificationApproved: [BadgeCheck, 'bg-emerald-50 text-emerald-700'],
   verificationChangesRequested: [PenLine, 'bg-gold-100 text-sand-900'],
   verificationRejected: [ShieldAlert, 'bg-terracotta-50 text-terracotta-700'],
+  projectInReview: [Hourglass, 'bg-gold-100 text-sand-900'],
   conversationClosed: [MessageCircle, 'bg-ink-100 text-ink-600'],
   refundDue: [Hourglass, 'bg-gold-100 text-sand-900'],
   refundDone: [CircleCheck, 'bg-emerald-50 text-emerald-700'],

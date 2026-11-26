@@ -67,7 +67,8 @@
       "planExpired": "انتهت صيغتك: رجعت لـBasic.",
       "investmentRecorded": "{{actor}} سجّل استثمار في {{project}}. أكّدو.",
       "investmentConfirmed": "{{actor}} أكّد الاستثمار متاعك في {{project}}.",
-      "conversationClosed": "المحادثة على {{project}} تسكّرت: الحساب متاع {{actor}} تفسخ."
+      "conversationClosed": "المحادثة على {{project}} تسكّرت: الحساب متاع {{actor}} تفسخ.",
+      "projectInReview": "{{project}} قاعد يتراجع من فريق فكرتي."
     }
   },
   "settings": {
