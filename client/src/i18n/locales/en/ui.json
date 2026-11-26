@@ -78,21 +78,17 @@
   },
   "payment": {
     "title": "Payment",
-    "verifying": "Checking your payment with Flouci…",
+    "verifying": "Checking your payment…",
     "successTitle": "Payment confirmed",
     "planActive": "You are now on {{plan}} for 30 days.",
     "feePaid": "The fee is paid: your project goes to review.",
     "continue": "Continue",
     "failedTitle": "Payment not completed",
-    "failedText": "The payment was cancelled or declined. Fekrti charged nothing.",
+    "failedText": "The payment was declined. Nothing was charged.",
     "pendingTitle": "Payment pending",
-    "pendingText": "Flouci has not confirmed the payment yet. Come back in a few minutes.",
+    "pendingText": "The payment is not finished yet. Complete it on the payment page.",
     "tryAgain": "Try again",
     "back": "Back home",
-    "mockTitle": "Test payment",
-    "mockBanner": "Test mode: no real money is charged.",
-    "mockPay": "Pay (test)",
-    "mockCancel": "Cancel",
     "purpose": {
       "plan": "{{plan}} plan",
       "projectFee": "Project fee {{project}}",
@@ -105,6 +101,27 @@
       "refunded": "Refunded",
       "partially_refunded": "50% refunded",
       "refund_due": "Refund in progress"
+    },
+    "card": {
+      "title": "Card payment",
+      "demo": "Demo payment: no real money. Use a test card:",
+      "success": "payment accepted",
+      "declined": "payment declined",
+      "name": "Name on card",
+      "number": "Card number",
+      "expiry": "Expiry (MM/YY)",
+      "cvc": "CVC",
+      "pay": "Pay {{amount}}",
+      "paying": "Paying…",
+      "noStorage": "Fekrti never keeps your card number: only the card type and the last 4 digits are stored.",
+      "errors": {
+        "cardNumber": "Invalid card number.",
+        "cardNotTest": "Demo mode: use one of the test cards above.",
+        "cardExpiry": "Expected format: MM/YY.",
+        "cardExpired": "This card has expired.",
+        "cardCvc": "Enter the 3-digit CVC.",
+        "required": "This field is required."
+      }
     }
   }
 }

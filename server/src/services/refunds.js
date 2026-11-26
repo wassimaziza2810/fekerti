@@ -1,5 +1,5 @@
 // 50% refund of the project fee when the admin rejects a project or its funding window ends unfunded (brief v3 §7.3).
-// Flouci refunds are full-only, so we record a `refund_due` payment row; the admin pays it back and marks it refunded.
+// We record a `refund_due` payment row (the demo provider moves no money); the admin pays it back and marks it refunded.
 import { Payment } from '../models/index.js'
 import { audit, notify } from './record.js'
 

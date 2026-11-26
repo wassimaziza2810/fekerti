@@ -400,17 +400,17 @@
       "discount": "{{plan}} discount",
       "total": "Total",
       "pay": "Payment coming soon",
-      "payNote": "Card or Flouci wallet. Secure payment on Flouci.",
+      "payNote": "Card payment (demo for now).",
       "launch": "Launch the project",
       "launching": "Launching…",
       "missing": "Some information is missing: go back to the flagged steps.",
       "idReceived": "ID already received",
       "company": "Company",
-      "launchAndPay": "Launch and pay with Flouci"
+      "launchAndPay": "Launch and pay by card"
     },
     "success": {
       "title": "Liftoff",
-      "text": "{{name}} is saved. Taking you to the Flouci payment…",
+      "text": "{{name}} is saved. Taking you to the payment…",
       "cta": "See my projects",
       "home": "Back to the Souk"
     },

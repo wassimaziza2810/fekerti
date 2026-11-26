@@ -400,17 +400,17 @@
       "discount": "Remise {{plan}}",
       "total": "Total",
       "pay": "Paiement bientôt disponible",
-      "payNote": "Carte bancaire ou portefeuille Flouci. Paiement sécurisé sur Flouci.",
+      "payNote": "Paiement par carte bancaire (démonstration pour le moment).",
       "launch": "Lancer le projet",
       "launching": "Lancement…",
       "missing": "Il manque des informations : revenez aux étapes signalées.",
       "idReceived": "Pièce déjà reçue",
       "company": "Entreprise",
-      "launchAndPay": "Lancer et payer avec Flouci"
+      "launchAndPay": "Lancer et payer par carte"
     },
     "success": {
       "title": "Décollage réussi",
-      "text": "{{name}} est enregistré. Direction le paiement Flouci…",
+      "text": "{{name}} est enregistré. Direction le paiement…",
       "cta": "Voir mes projets",
       "home": "Retour au Souk"
     },

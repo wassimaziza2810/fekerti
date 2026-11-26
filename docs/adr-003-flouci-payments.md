@@ -1,6 +1,17 @@
 # ADR-003: Payments with Flouci (plans, project fee, refunds)
 
-**Status:** Accepted · **Date:** 2026-11-26 · **Brief:** `docs/briefs/v3-update.md` §7 · **Docs read:** docs.flouci.com (llms.txt, generate, verify, webhooks, refund, testing)
+**Status:** Superseded on 2026-11-26 by a demo card checkout (see "Update" below). Kept for when Flouci goes live. · **Date:** 2026-11-26 · **Brief:** `docs/briefs/v3-update.md` §7 · **Docs read:** docs.flouci.com (llms.txt, generate, verify, webhooks, refund, testing)
+
+## Update (2026-11-26): demo card payments instead of Flouci
+The product owner asked to drop the Flouci step for now. Payments use a **demo card checkout** on Fekrti itself
+(`/payments/checkout`, `server/src/services/cardService.js`):
+- only test cards are accepted: 4242 4242 4242 4242 and 5555 5555 5555 4444 succeed, 4000 0000 0000 0002 is declined;
+  any other (real-looking) number is refused with `cardNotTest`, so the form never collects real card data;
+- only the card brand and last 4 digits are stored on the Payment row;
+- everything else below still holds: server-computed amounts in millimes, `Payment` rows, one locked idempotent
+  `finalize`, plan and project-fee effects, 50% `refund_due` rows settled by the admin.
+To go live, replace `charge()` with a real gateway (Flouci, as designed below, or another) and redirect to its hosted checkout.
+The webhook and mock-mode code was removed.
 
 ## Context
 Owners pay for two things:

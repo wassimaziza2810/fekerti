@@ -94,7 +94,7 @@ export const Investment = define('Investment', 'investments', {
 
 export const Payment = define('Payment', 'payments', {
   userId: T.INTEGER.UNSIGNED, purpose: T.STRING(20), amount: T.INTEGER.UNSIGNED, currency: { type: T.STRING(3), defaultValue: 'TND' },
-  provider: { type: T.STRING(20), defaultValue: 'flouci' }, providerPaymentId: T.STRING(100), status: { type: T.STRING(20), defaultValue: 'pending' },
+  provider: { type: T.STRING(20), defaultValue: 'demo-card' }, providerPaymentId: T.STRING(100), status: { type: T.STRING(20), defaultValue: 'pending' },
   projectId: T.STRING(24), plan: T.STRING(10), refundOf: T.INTEGER.UNSIGNED, rawVerify: json,
 })
 

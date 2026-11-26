@@ -312,7 +312,7 @@
       "activity": "L'activité correspond au secteur du projet",
       "rneFormat": "Format RNE valide",
       "rneUnique": "RNE unique sur Fekrti",
-      "feePaid": "Frais du projet payés (Flouci)",
+      "feePaid": "Frais du projet payés",
       "complete": "Contenu complet",
       "notMisleading": "Contenu non trompeur",
       "sectorAllowed": "Secteur autorisé",
@@ -362,7 +362,7 @@
   },
   "payments": {
     "title": "Paiements",
-    "intro": "Paiements Flouci et remboursements de 50 % à effectuer à la main (Flouci ne rembourse qu’en totalité).",
+    "intro": "Paiements par carte (démonstration) et remboursements de 50 % à effectuer à la main.",
     "filter": "Filtrer par statut",
     "all": "Tous",
     "emptyTitle": "Rien ici",

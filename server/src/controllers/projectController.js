@@ -63,7 +63,7 @@ export async function launch(req, res) {
     logoKey,
     documents: [{ name: 'Business plan.pdf', size: '—' }],
   })
-  // Stays a draft until the project fee is paid through Flouci (POST /api/payments, purpose projectFee).
+  // Stays a draft until the project fee is paid (POST /api/payments, purpose projectFee, demo card checkout).
   await audit(me.id, 'project.draft', 'project', project.id)
   const [view] = await loadProjects(me, { id: project.id })
   res.status(201).json({ project: view })

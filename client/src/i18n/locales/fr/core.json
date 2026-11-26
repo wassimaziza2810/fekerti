@@ -77,7 +77,7 @@
     "CONFLICT": "Cette information existe déjà.",
     "REASON_REQUIRED": "Indiquez une raison.",
     "ALREADY_PAID": "Ces frais sont déjà payés.",
-    "PAYMENT_PROVIDER_ERROR": "Flouci ne répond pas. Réessayez dans un instant.",
+    "PAYMENT_PROVIDER_ERROR": "Le paiement est indisponible. Réessayez dans un instant.",
     "INVALID_TRANSITION": "Cette action n'est pas possible dans l'état actuel.",
     "INTEREST_NOT_ACCEPTED": "Le porteur doit d’abord accepter votre intérêt.",
     "NOT_VERIFIED": "Vérifiez d'abord votre identité.",

@@ -312,7 +312,7 @@
       "activity": "Activity matches the project sector",
       "rneFormat": "RNE format valid",
       "rneUnique": "RNE unique on Fekrti",
-      "feePaid": "Project fee paid (Flouci)",
+      "feePaid": "Project fee paid",
       "complete": "Content complete",
       "notMisleading": "Content not misleading",
       "sectorAllowed": "Allowed sector",
@@ -362,7 +362,7 @@
   },
   "payments": {
     "title": "Payments",
-    "intro": "Flouci payments, and 50% refunds to settle by hand (Flouci only refunds in full).",
+    "intro": "Card payments (demo) and 50% refunds to settle by hand.",
     "filter": "Filter by status",
     "all": "All",
     "emptyTitle": "Nothing here",

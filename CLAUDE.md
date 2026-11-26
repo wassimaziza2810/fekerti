@@ -34,10 +34,9 @@ Decisions: `docs/adr-001-stack.md`, `adr-002-mysql-and-private-storage.md`, `adr
   verification, never from a plan. Every admin decision / status transition writes an AuditLog row + a Notification.
 - **RNE:** `^\d{7}[A-HJ-NP-TV-Z]$` (7 digits + control letter, never I/O/U); matricule fiscal starts with the RNE; `Company.rne` unique
   (`RNE_TAKEN`); the availability check returns only `{ available }`.
-- **Payments (Flouci):** amounts are integer millimes. A Payment is `success` only after a server-side `verify_payment`
-  (`success:true` + `status:"SUCCESS"`, amount matches) or a signature-checked webhook — never from the redirect alone. Effects
-  (plan change, project submitted) apply once, idempotently. Keys only in `server/.env`. 50% refunds = `refund_due` rows (Flouci has
-  no partial refund). AuditLog is append-only.
+- **Payments (demo card, ADR-003):** amounts are integer millimes, always computed on the server. The card checkout accepts only
+  test cards and stores only brand + last 4 (never a card number). Effects (plan change, project submitted) apply once, in a locked
+  transaction. 50% refunds = `refund_due` rows the admin settles. AuditLog is append-only. A real gateway plugs into `services/cardService.js`.
 - The only allowed TODO: `// TODO RNE: real verification against the Registre National des Entreprises API is coming soon`.
 
 ## Run

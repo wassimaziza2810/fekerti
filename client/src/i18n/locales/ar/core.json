@@ -77,7 +77,7 @@
     "CONFLICT": "المعلومة هذي موجودة من قبل.",
     "REASON_REQUIRED": "اكتب السبب.",
     "ALREADY_PAID": "هذا المعلوم مدفوع من قبل.",
-    "PAYMENT_PROVIDER_ERROR": "Flouci لا تجيب. عاود جرّب بعد شوية.",
+    "PAYMENT_PROVIDER_ERROR": "الدفع غير متاح. عاود جرّب بعد شوية.",
     "INVALID_TRANSITION": "العملية هذي موش ممكنة توّا.",
     "INTEREST_NOT_ACCEPTED": "صاحب المشروع لازم يقبل اهتمامك قبل.",
     "NOT_VERIFIED": "ثبّت هويتك قبل.",

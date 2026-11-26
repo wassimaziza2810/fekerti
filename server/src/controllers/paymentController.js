@@ -1,14 +1,15 @@
-// Payments (plans, project fee), Flouci return + webhook, refunds, and investments (funding = confirmed by both sides).
+// Payments (plans, project fee) with demo cards, refunds, and investments (funding = confirmed by both sides).
 import { ApiError } from '../middlewares/index.js'
 import { sequelize, Payment, Project, User, Interest, Investment } from '../models/index.js'
-import * as flouci from '../services/flouciService.js'
+import crypto from 'node:crypto'
+import { charge } from '../services/cardService.js'
 import { PLAN_PRICES, PLAN_DAYS, projectFee, PLAN_DISCOUNT, FEE_RATE, feeMinMillimes } from '../services/pricing.js'
 import { moveProject } from '../services/workflow.js'
 import { audit, notify, track } from '../services/record.js'
 
 const view = (p) => ({ id: p.id, purpose: p.purpose, amount: p.amount, currency: p.currency, status: p.status, plan: p.plan, projectId: p.projectId, refundOf: p.refundOf, createdAt: p.createdAt, updatedAt: p.updatedAt })
 
-export const pricing = (_req, res) => res.json({ plans: PLAN_PRICES, discounts: PLAN_DISCOUNT, feeRate: FEE_RATE, feeMin: feeMinMillimes(), fundingWindowDays: Number(process.env.FUNDING_WINDOW_DAYS) || 90, mode: flouci.mode() })
+export const pricing = (_req, res) => res.json({ plans: PLAN_PRICES, discounts: PLAN_DISCOUNT, feeRate: FEE_RATE, feeMin: feeMinMillimes(), fundingWindowDays: Number(process.env.FUNDING_WINDOW_DAYS) || 90, provider: 'demo-card' })
 
 /** Start a checkout. The amount is always computed here, never taken from the client. */
 export async function create(req, res) {
@@ -28,15 +29,9 @@ export async function create(req, res) {
     amount = projectFee(project.amountNeeded, me.subscriptionPlan).total
   }
   const payment = await Payment.create({ userId: me.id, purpose, amount, status: 'pending', plan: purpose === 'plan' ? plan : null, projectId: project?.id || null })
-  try {
-    const { providerPaymentId, link } = await flouci.generate(payment)
-    await payment.update({ providerPaymentId })
-    await audit(me.id, 'payment.created', 'payment', payment.id, { purpose, amount, mode: flouci.mode() })
-    res.status(201).json({ payment: view(payment), link })
-  } catch (err) {
-    await payment.update({ status: 'failed', rawVerify: { error: err.detail || err.message } })
-    throw new ApiError(502, 'PAYMENT_PROVIDER_ERROR')
-  }
+  await payment.update({ provider: 'demo-card', providerPaymentId: `demo_${crypto.randomBytes(8).toString('hex')}` })
+  await audit(me.id, 'payment.created', 'payment', payment.id, { purpose, amount })
+  res.status(201).json({ payment: view(payment), link: `/payments/checkout?pid=${payment.id}` })
 }
 
 /** Apply a verified result once (row lock + status check), then the effect: plan upgrade or project submitted. */
@@ -68,37 +63,25 @@ async function finalize(paymentId, result) {
   })
 }
 
-/** Called by the return page: the server asks Flouci (never trusts the redirect). */
+/** Payment status for the return page (the effect was already applied when the card was charged). */
 export async function verifyOne(req, res) {
   const p = await Payment.findByPk(req.params.id)
   if (!p || p.userId !== req.user.id) throw new ApiError(404, 'NOT_FOUND')
-  const done = p.status === 'pending' ? await finalize(p.id, await flouci.verify(p)) : p
-  const user = await User.findByPk(req.user.id)
-  res.json({ payment: view(done), user })
+  res.json({ payment: view(p), user: await User.findByPk(req.user.id) })
 }
 
-/** Mock checkout only (FLOUCI_MODE=mock): the fake page records Pay / Cancel for this payment. */
-export async function mockComplete(req, res) {
-  if (flouci.mode() !== 'mock') throw new ApiError(404, 'NOT_FOUND')
+/**
+ * Demo card checkout: test card numbers only (see services/cardService.js). Card data is never stored —
+ * only the brand and last 4 digits. The server decides the amount and applies the effect once.
+ */
+export async function payWithCard(req, res) {
   const p = await Payment.findByPk(req.params.id)
-  if (!p || p.userId !== req.user.id || p.status !== 'pending') throw new ApiError(404, 'NOT_FOUND')
-  await p.update({ rawVerify: { mock: req.body.outcome === 'success' ? 'success' : 'cancel' } })
-  const urls = flouci.returnUrls(p.id)
-  res.json({ redirect: req.body.outcome === 'success' ? urls.success : urls.fail, payment: view(p) })
-}
-
-/** POST /api/payments/webhook (raw body). Signature first, then verify_payment again, then the same idempotent finalize. */
-export async function webhook(req, res) {
-  if (!flouci.validSignature(req.get('X-Flouci-Signature'), req.body)) throw new ApiError(401, 'INVALID_SIGNATURE')
-  let event
-  try {
-    event = JSON.parse(req.body.toString('utf8'))
-  } catch {
-    throw new ApiError(400, 'VALIDATION_ERROR')
-  }
-  const p = event.payment_id && (await Payment.findOne({ where: { providerPaymentId: String(event.payment_id) } }))
-  if (p && p.status === 'pending') await finalize(p.id, await flouci.verify(p))
-  res.json({ received: true }) // 2xx stops Flouci's retries; duplicates are harmless (finalize is idempotent)
+  if (!p || p.userId !== req.user.id) throw new ApiError(404, 'NOT_FOUND')
+  if (p.status !== 'pending') throw new ApiError(409, 'ALREADY_PAID')
+  const result = charge(req.body)
+  if (!result.ok) throw new ApiError(422, 'VALIDATION_ERROR', result.fields)
+  const done = await finalize(p.id, { state: result.state, amount: p.amount, raw: { card: result.card } })
+  res.json({ payment: view(done), user: await User.findByPk(req.user.id) })
 }
 
 export async function mine(req, res) {

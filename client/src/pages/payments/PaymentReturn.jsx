@@ -8,8 +8,8 @@ import { paymentService } from '../../services/paymentService'
 import { usePageTitle } from '../../components/public/shared'
 
 /**
- * Back from Flouci. Never trusts the redirect: the server verifies with Flouci, then shows exactly one state —
- * verifying, success (what changed) or failed/cancelled.
+ * After the card checkout: asks the server for the payment status, then shows exactly one state —
+ * verifying, success (what changed) or failed.
  */
 export default function PaymentReturn() {
   const { t } = useTranslation()
@@ -23,12 +23,10 @@ export default function PaymentReturn() {
   useEffect(() => {
     if (!pid) return setState({ phase: 'failed' })
     let live = true
-    let tries = 0
     const check = () =>
       paymentService.verify(pid).then(
         ({ payment, user }) => {
           if (!live) return
-          if (payment.status === 'pending' && tries++ < 4) return setTimeout(check, 1500) // Flouci may need a moment
           if (user) updateUser(user)
           setState({ phase: payment.status === 'success' ? 'success' : payment.status === 'pending' ? 'pending' : 'failed', payment })
         },
@@ -69,7 +67,7 @@ export default function PaymentReturn() {
             <h1 className="mt-4 text-2xl md:text-3xl">{t(state.phase === 'pending' ? 'ui.payment.pendingTitle' : 'ui.payment.failedTitle')}</h1>
             <p className="mt-2 text-ink-700">{t(state.phase === 'pending' ? 'ui.payment.pendingText' : 'ui.payment.failedText')}</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link to={back} className="btn-primary">{t('ui.payment.tryAgain')}</Link>
+              <Link to={state.phase === 'pending' ? `/payments/checkout?pid=${pid}` : back} className="btn-primary">{t('ui.payment.tryAgain')}</Link>
               <Link to="/" className="btn-outline">{t('ui.payment.back')}</Link>
             </div>
           </>

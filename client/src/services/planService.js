@@ -1,5 +1,5 @@
 // Plans and fees (brief v3 §7). Same constants as server/src/services/pricing.js — the server always recomputes amounts.
-export const PLAN_PRICES_TND = { basic: 0, pro: 29, proplus: 59 } // per month, paid through Flouci
+export const PLAN_PRICES_TND = { basic: 0, pro: 29, proplus: 59 } // per month, paid by card (demo checkout)
 export const FEE_RATE = 0.0001 // 0.01% of the amount asked
 export const FEE_MIN_TND = 25
 export const FUNDING_WINDOW_DAYS = 90

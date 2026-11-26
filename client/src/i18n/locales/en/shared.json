@@ -104,7 +104,7 @@
       "investorNote": "Investor accounts have no subscription: Radar access is included.",
       "adminNote": "Admin accounts have no plan.",
       "until": "Plan active until {{date}}.",
-      "howPaid": "Pro and Pro+ are paid monthly with Flouci (card or wallet). The plan changes once the payment is confirmed."
+      "howPaid": "Pro and Pro+ are paid monthly by card. The plan changes as soon as the payment is accepted."
     },
     "account": {
       "title": "Account",

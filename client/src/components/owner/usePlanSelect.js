@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useToast } from '../../context/ToastContext'
 import { paymentService } from '../../services/paymentService'
 
-/** PlanCards onSelect: start the Flouci checkout for Pro / Pro+. The plan changes only after the payment is verified. */
+/** PlanCards onSelect: start the card checkout for Pro / Pro+. The plan changes only after the payment is verified. */
 export function usePlanSelect() {
   const { t } = useTranslation()
   const toast = useToast()

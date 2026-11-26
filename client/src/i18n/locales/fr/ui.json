@@ -78,21 +78,17 @@
   },
   "payment": {
     "title": "Paiement",
-    "verifying": "Vérification de votre paiement auprès de Flouci…",
+    "verifying": "Vérification de votre paiement…",
     "successTitle": "Paiement confirmé",
     "planActive": "Vous êtes maintenant en formule {{plan}} pour 30 jours.",
     "feePaid": "Les frais sont payés : votre projet passe en examen.",
     "continue": "Continuer",
     "failedTitle": "Paiement non abouti",
-    "failedText": "Le paiement a été annulé ou refusé. Rien n'a été débité par Fekrti.",
+    "failedText": "Le paiement a été refusé. Rien n'a été débité.",
     "pendingTitle": "Paiement en attente",
-    "pendingText": "Flouci n’a pas encore confirmé le paiement. Revenez dans quelques minutes.",
+    "pendingText": "Le paiement n’est pas terminé. Finalisez-le sur la page de paiement.",
     "tryAgain": "Réessayer",
     "back": "Retour à l'accueil",
-    "mockTitle": "Paiement de test",
-    "mockBanner": "Mode test : aucun argent réel n'est débité.",
-    "mockPay": "Payer (test)",
-    "mockCancel": "Annuler",
     "purpose": {
       "plan": "Formule {{plan}}",
       "projectFee": "Frais du projet {{project}}",
@@ -105,6 +101,27 @@
       "refunded": "Remboursé",
       "partially_refunded": "Remboursé à 50 %",
       "refund_due": "Remboursement en cours"
+    },
+    "card": {
+      "title": "Paiement par carte",
+      "demo": "Paiement de démonstration : aucun argent réel. Utilisez une carte de test :",
+      "success": "paiement accepté",
+      "declined": "paiement refusé",
+      "name": "Nom sur la carte",
+      "number": "Numéro de carte",
+      "expiry": "Expiration (MM/AA)",
+      "cvc": "CVC",
+      "pay": "Payer {{amount}}",
+      "paying": "Paiement…",
+      "noStorage": "Fekrti ne conserve jamais le numéro de carte : seuls le type de carte et les 4 derniers chiffres sont gardés.",
+      "errors": {
+        "cardNumber": "Numéro de carte invalide.",
+        "cardNotTest": "Mode démo : utilisez une des cartes de test ci-dessus.",
+        "cardExpiry": "Format attendu : MM/AA.",
+        "cardExpired": "Cette carte est expirée.",
+        "cardCvc": "Entrez les 3 chiffres du CVC.",
+        "required": "Ce champ est obligatoire."
+      }
     }
   }
 }

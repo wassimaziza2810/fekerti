@@ -77,7 +77,7 @@
     "CONFLICT": "This information already exists.",
     "REASON_REQUIRED": "Give a reason.",
     "ALREADY_PAID": "This fee is already paid.",
-    "PAYMENT_PROVIDER_ERROR": "Flouci is not answering. Try again in a moment.",
+    "PAYMENT_PROVIDER_ERROR": "Payment is unavailable. Try again in a moment.",
     "INVALID_TRANSITION": "This action is not possible right now.",
     "INTEREST_NOT_ACCEPTED": "The owner must accept your interest first.",
     "NOT_VERIFIED": "Verify your identity first.",

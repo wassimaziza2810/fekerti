@@ -103,13 +103,13 @@ router.patch('/admin/projects/:id/status', ...adminOnly, pid, body('status').isI
 router.get('/admin/reports', ...adminOnly, asyncH(projects.reports))
 router.patch('/admin/reports/:id', ...adminOnly, param('id').isInt(), body('status').isIn(['open', 'dismissed', 'resolved', 'hidden']).withMessage('status'), validate, asyncH(projects.setReportStatus))
 
-// ---- payments (Flouci) and investments ----
+// ---- payments (demo card) and investments ----
 const payLimiter = rateLimit({ windowMs: 60 * 1000, limit: 20, standardHeaders: true, legacyHeaders: false, message: { code: 'TOO_MANY_REQUESTS' } })
 router.get('/pricing', payments.pricing)
 router.post('/payments', requireAuth, requireRole('owner'), payLimiter, body('purpose').isIn(['plan', 'projectFee']).withMessage('purpose'), body('plan').optional().isIn(['pro', 'proplus']), body('projectId').optional().isString().isLength({ max: 24 }), validate, asyncH(payments.create))
 router.get('/payments/mine', requireAuth, asyncH(payments.mine))
 router.get('/payments/:id/verify', requireAuth, payLimiter, param('id').isInt(), validate, asyncH(payments.verifyOne))
-router.post('/payments/:id/mock', requireAuth, param('id').isInt(), body('outcome').isIn(['success', 'cancel']), validate, asyncH(payments.mockComplete))
+router.post('/payments/:id/pay', requireAuth, requireRole('owner'), payLimiter, param('id').isInt(), body('number').isString().isLength({ max: 30 }), body('expiry').isString().isLength({ max: 7 }), body('cvc').isString().isLength({ max: 4 }), body('name').isString().isLength({ max: 120 }), validate, asyncH(payments.payWithCard))
 router.get('/admin/payments', requireAuth, requireRole('admin'), query('status').optional().isIn(['pending', 'success', 'failed', 'refunded', 'partially_refunded', 'refund_due']), validate, asyncH(payments.adminList))
 router.patch('/admin/payments/:id/refunded', requireAuth, requireRole('admin'), param('id').isInt(), body('note').optional().isString().isLength({ max: 500 }), validate, asyncH(payments.markRefunded))
 router.get('/investments', requireAuth, requireRole('owner', 'investor'), asyncH(payments.myInvestments))

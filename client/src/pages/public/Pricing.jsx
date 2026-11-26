@@ -68,7 +68,7 @@ export default function Pricing() {
                 <p className="mt-1 text-ink-700">{t('ui.fee.refundRule', { days: FUNDING_WINDOW_DAYS })}</p>
               </div>
             </div>
-            <p className="mt-4 flex items-start gap-2 text-sm text-ink-600"><CreditCard className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />{t('public.pricing.fee.flouci')}</p>
+            <p className="mt-4 flex items-start gap-2 text-sm text-ink-600"><CreditCard className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />{t('public.pricing.fee.card')}</p>
           </div>
           <div className="rounded-2xl bg-sand-50 p-5">
             <p className="font-semibold text-navy-900">{t('public.pricing.fee.example', { amount: formatTND(EXAMPLE) })}</p>

@@ -1,10 +1,9 @@
 // Self-check for the money rules that are hard to reach by hand: `npm run selfcheck` (uses the local DB, leaves it as it was
-// except one test payment row per run). Checks: fee maths, webhook signature, unfunded job + 50% refund_due.
+// except one test payment row per run). Checks: fee maths, demo cards, unfunded job + 50% refund_due.
 import 'dotenv/config'
 import assert from 'node:assert/strict'
-import crypto from 'node:crypto'
 import { projectFee } from './services/pricing.js'
-import { validSignature } from './services/flouciService.js'
+import { charge } from './services/cardService.js'
 import { sequelize, Project, Payment, Investment } from './models/index.js'
 import { markUnfunded } from './jobs.js'
 
@@ -13,15 +12,12 @@ assert.equal(projectFee(400000, 'basic').total, 36000)
 assert.equal(projectFee(100000, 'pro').total, 20000) // 10 TND < 25 TND minimum -> 25 TND - 20%
 assert.equal(projectFee(10000000, 'proplus').total, 700000) // 1000 TND - 30%
 
-// Webhook signature (HMAC-SHA256 of "<t>.<raw body>" with the private key, 5-minute window).
-process.env.FLOUCI_PRIVATE_KEY = 'test-private-key'
-const body = Buffer.from(JSON.stringify({ payment_id: 'abc', event: 'payment.succeeded' }))
-const t = Math.floor(Date.now() / 1000)
-const sig = (ts, b = body) => `t=${ts},v1=${crypto.createHmac('sha256', 'test-private-key').update(`${ts}.`).update(b).digest('hex')}`
-assert.equal(validSignature(sig(t), body), true)
-assert.equal(validSignature(sig(t), Buffer.from('{"payment_id":"evil"}')), false)
-assert.equal(validSignature(sig(t - 600), body), false)
-assert.equal(validSignature('t=1,v1=zz', body), false)
+// Demo cards: test numbers only, real-looking numbers refused, nothing but brand + last 4 kept.
+const good = { number: '4242 4242 4242 4242', expiry: '12/35', cvc: '123', name: 'Test' }
+assert.deepEqual(charge(good), { ok: true, state: 'success', card: { brand: 'visa', last4: '4242' } })
+assert.equal(charge({ ...good, number: '4000000000000002' }).state, 'failed')
+assert.equal(charge({ ...good, number: '4111111111111111' }).fields.number, 'cardNotTest')
+assert.equal(charge({ ...good, expiry: '01/20' }).fields.expiry, 'cardExpired')
 
 // Unfunded job: an approved project past its deadline with no confirmed investment -> unfunded + refund_due (50%).
 let p = null

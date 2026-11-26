@@ -240,7 +240,7 @@ export default function LaunchPad() {
       projectService.clearDraft()
       setLaunched(project)
       if (!reduce) confetti({ particleCount: 160, spread: 80, origin: { y: 0.55 }, colors: CONFETTI, disableForReducedMotion: true })
-      // 3. The project waits as a draft until the fee is paid: straight to the Flouci checkout.
+      // 3. The project waits as a draft until the fee is paid: straight to the card checkout.
       await paymentService.payProjectFee(project.id)
     } catch (err) {
       if (err.code === 'RNE_TAKEN') {

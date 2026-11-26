@@ -221,8 +221,8 @@
       "soonTitle": "Paiement en ligne bientôt disponible",
       "soonText": "Aucun montant n'est prélevé aujourd'hui. Vous serez prévenu avant l'ouverture du paiement.",
       "refundTitle": "Remboursement de 50 %",
-      "flouci": "Paiement par carte ou portefeuille Flouci. Fekrti ne stocke jamais vos données bancaires.",
-      "example": "Exemple pour un projet qui demande {{amount}}"
+      "example": "Exemple pour un projet qui demande {{amount}}",
+      "card": "Paiement par carte bancaire. Fekrti ne conserve jamais vos données de carte."
     }
   },
   "rne": {

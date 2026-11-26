@@ -6,7 +6,7 @@ const EDITABLE = ['fullName', 'phone', 'governorate', 'preferredLanguage', 'avat
 
 export async function updateMe(req, res) {
   const patch = Object.fromEntries(EDITABLE.filter((k) => k in req.body).map((k) => [k, req.body[k]]))
-  // The plan changes only after a verified Flouci payment (POST /api/payments), never through this route.
+  // The plan changes only after a successful payment (POST /api/payments), never through this route.
   if (req.body.acceptRules === true && !req.user.acceptedRulesAt) patch.acceptedRulesAt = new Date()
   await req.user.update(patch)
   res.json({ user: req.user })

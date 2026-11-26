@@ -221,8 +221,8 @@
       "soonTitle": "Online payment coming soon",
       "soonText": "Nothing is charged today. You will be told before payment opens.",
       "refundTitle": "50% refund",
-      "flouci": "Pay by card or Flouci wallet. Fekrti never stores your bank details.",
-      "example": "Example for a project asking {{amount}}"
+      "example": "Example for a project asking {{amount}}",
+      "card": "Pay by bank card. Fekrti never keeps your card details."
     }
   },
   "rne": {

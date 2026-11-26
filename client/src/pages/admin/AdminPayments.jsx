@@ -9,7 +9,7 @@ import { useTitle } from '../../components/shared/SharedUI'
 
 const FILTERS = ['refund_due', 'success', 'pending', 'failed', 'refunded', '']
 
-/** Payments, and the 50% refunds to settle by hand (Flouci refunds are full-only — ADR-003). */
+/** Payments, and the 50% refunds to settle by hand (the demo card provider moves no money — ADR-003). */
 export default function AdminPayments() {
   const { t } = useTranslation()
   useTitle(t('admin.payments.title'))
