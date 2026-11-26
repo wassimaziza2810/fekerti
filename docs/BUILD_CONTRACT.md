@@ -1,7 +1,7 @@
 # Build contract for page builders
 
-Read first: `CLAUDE.md` (rules), `design-system/fekrti/MASTER.md` (visual system), the original brief at
-`C:\Users\leobo\Downloads\FEKRTI_CLAUDE_CODE_PROMPT.md` (sections for your area), and `client/src/index.css` (component classes).
+Read first: `CLAUDE.md` (rules), `design-system/fekrti/MASTER.md` (visual system), the briefs `docs/briefs/v2-brief.md` (the app)
+and `docs/briefs/v3-update.md` (trust, verification, payments; wins over v2 where they differ), the ADRs in `docs/`, and `client/src/index.css` (component classes).
 
 ## Hard rules
 - JavaScript + React 19, React Router 6, Tailwind 3 tokens only (navy, emerald, sand, terracotta, gold, ink). No raw hex in JSX.
