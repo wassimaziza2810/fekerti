@@ -1,13 +1,13 @@
 // Plans and fees (brief v3 §7). Same constants as server/src/services/pricing.js — the server always recomputes amounts.
-export const PLAN_PRICES_TND = { basic: 0, pro: 29, proplus: 59 } // per month, paid by card (demo checkout)
+export const PLAN_PRICES_TND = { basic: 70, pro: 120, proplus: 160 } // per month, paid by card (demo checkout)
 export const FEE_RATE = 0.0001 // 0.01% of the amount asked
 export const FEE_MIN_TND = 25
 export const FUNDING_WINDOW_DAYS = 90
 
 export const PLANS = [
-  { id: 'basic', price: 0, discount: 10, topRank: 50, newsletter: true, priorityReview: false, noAds: false, offers: false },
-  { id: 'pro', price: 29, discount: 20, topRank: 20, newsletter: true, priorityReview: true, noAds: true, offers: false, popular: true },
-  { id: 'proplus', price: 59, discount: 30, topRank: 10, newsletter: true, priorityReview: true, noAds: true, offers: true },
+  { id: 'basic', price: 70, discount: 10, topRank: 50, newsletter: true, priorityReview: false, noAds: false, offers: false },
+  { id: 'pro', price: 120, discount: 20, topRank: 20, newsletter: true, priorityReview: true, noAds: true, offers: false, popular: true },
+  { id: 'proplus', price: 160, discount: 30, topRank: 10, newsletter: true, priorityReview: true, noAds: true, offers: true },
 ]
 
 export const planById = (id) => PLANS.find((p) => p.id === id) || PLANS[0]
